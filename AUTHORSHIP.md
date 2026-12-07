@@ -40,6 +40,7 @@ Kept current as the thesis develops. Check your institution's rules on AI assist
 | 2026-12-07 | AI assistant (LLM) | The chapter outline in `thesis/chapters/` (shown in *guide* blocks) and the draft abstract (marked for rewriting) | Thesis prose outside guide blocks |
 | 2026-12-07 | Claude (Anthropic) | Repository scaffolding and build tooling (`tools/`, CI) | Thesis prose |
 | 2026-12-07 | — | The AI-assisted draft abstract was replaced by the author's own abstract (commit `88b69af`) | — |
+| 2026-12-07 | Claude (Anthropic) | A draft of Chapter 1 (Introduction), written from the author's abstract and kept in guide blocks for the author to rewrite | Final thesis prose |
 
 Guide blocks are removed from the final PDF, and the final build refuses to run while any `[YOU WRITE]` marker remains, so AI-drafted scaffolding cannot pass for finished text by accident.
 

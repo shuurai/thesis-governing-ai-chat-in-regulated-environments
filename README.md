@@ -13,7 +13,7 @@ A thesis written in the open. This repository is the public record of the work: 
 <!-- STATUS:START -->
 | File | Chapter | Own words | Write | Experiment | Source | State |
 |---|---|---:|---:|---:|---:|---|
-| [`00-abstract.md`](thesis/chapters/00-abstract.md) | Abstract | 526 | 0 | 0 | 0 | drafted |
+| [`00-abstract.md`](thesis/chapters/00-abstract.md) | Abstract | 606 | 0 | 0 | 0 | drafted |
 | [`00a-acknowledgements.md`](thesis/chapters/00a-acknowledgements.md) | Acknowledgements | 160 | 1 | 0 | 0 | in progress |
 | [`01-introduction.md`](thesis/chapters/01-introduction.md) | Introduction | 0 | 5 | 0 | 1 | not started |
 | [`02-background.md`](thesis/chapters/02-background.md) | Background and Related Work | 0 | 5 | 0 | 2 | not started |
@@ -32,7 +32,7 @@ A thesis written in the open. This repository is the public record of the work: 
 | [`99-references.md`](thesis/chapters/99-references.md) | References | 0 | 0 | 0 | 0 | drafted |
 | [`a-deliverables.md`](thesis/appendices/a-deliverables.md) | Research Deliverables Checklist | 99 | 0 | 0 | 0 | drafted |
 | [`b-tools.md`](thesis/appendices/b-tools.md) | Open-Source Tools Referenced | 49 | 0 | 0 | 1 | not started |
-| | **Total** | **856** | | | | **57 open markers** |
+| | **Total** | **936** | | | | **57 open markers** |
 <!-- STATUS:END -->
 
 *Own words* excludes guide blocks, comments and markers. Refresh with `make status` (the pre-commit hook does it for you).
