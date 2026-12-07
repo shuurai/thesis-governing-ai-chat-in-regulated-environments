@@ -1,0 +1,7 @@
+# Copy to .private-terms (gitignored) and list anything that must never be published.
+# One term per line, matched case-insensitively as a whole word.
+# Prefix with re: for a regular expression.
+#
+# internal-codename
+# internal.example.com
+# re:\bTENANT-[0-9]{4}\b

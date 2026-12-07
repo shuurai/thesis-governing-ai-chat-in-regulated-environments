@@ -1,0 +1,52 @@
+# Authorship, provenance and AI use
+
+This repository is meant to show, publicly and verifiably, how this thesis was written and when.
+
+## What serves as evidence
+
+| Evidence | How it is produced | How anyone can check it |
+|---|---|---|
+| Commit history | Small, frequent commits of the chapter sources | `git log --stat -- thesis/chapters/` |
+| Signed commits and tags | Commits and milestone tags signed with the author's key | GitHub shows *Verified*; `git verify-tag v0.1-outline` |
+| Server-side timestamps | GitHub records each push and release independently of the author's clock | Repository activity, release dates |
+| Release fingerprints | CI publishes `SHA256SUMS.txt` beside every release | `sha256sum -c SHA256SUMS.txt` |
+| Build stamp | Each PDF page footer names the tag/commit and build date | Compare the footer with the tag |
+| *Optional* independent timestamp | `ots stamp SHA256SUMS.txt` (OpenTimestamps) anchors a release hash in the Bitcoin chain | `ots verify SHA256SUMS.txt.ots` |
+
+### Turn on signing (once)
+
+```sh
+# SSH signing, using the key you already push with
+git config --global gpg.format ssh
+git config --global user.signingkey ~/.ssh/id_ed25519.pub
+git config --global commit.gpgsign true
+git config --global tag.gpgsign true
+```
+
+Then add the same public key on GitHub under *Settings → SSH and GPG keys* as a **Signing key**.
+
+### Habits that make the record convincing
+
+- Commit as you write (at least once per writing session) rather than in large drops.
+- Write the commit message about the thinking: "Ch. 7: argue tier thresholds instead of a single pass mark".
+- Never rewrite published history (`git push --force` on `main`). Correct with new commits.
+
+## AI-use disclosure
+
+Kept current as the thesis develops. Check your institution's rules on AI assistance and cite them here.
+
+| Date | Tool | Used for | Not used for |
+|---|---|---|---|
+| 2026-12-07 | AI assistant (LLM) | The chapter outline in `thesis/chapters/` (shown in *guide* blocks) and the draft abstract (marked for rewriting) | Thesis prose outside guide blocks |
+| 2026-12-07 | Claude (Anthropic) | Repository scaffolding and build tooling (`tools/`, CI) | Thesis prose |
+
+Guide blocks are removed from the final PDF, and the final build refuses to run while any `[YOU WRITE]` marker remains, so AI-drafted scaffolding cannot pass for finished text by accident.
+
+## Confidentiality
+
+This repository is **public**. The CareVoice case study (Chapter 9) draws on professional work, so:
+
+- Publish only what your employer has cleared. Get that clearance in writing before tagging a release that describes the product.
+- No customer, patient or employee data, internal identifiers, credentials, hostnames, internal document names or unreleased plans.
+- Put such terms in `.private-terms` (gitignored); `make lint`, the pre-commit hook and CI refuse any file that contains one.
+- Keep private working notes outside this repository.

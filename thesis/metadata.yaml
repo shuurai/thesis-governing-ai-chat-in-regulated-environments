@@ -1,0 +1,32 @@
+---
+# Thesis metadata. Edit here; every build reads this file.
+title: "Governing AI Chat in Regulated Environments"
+subtitle: "Edge-First Memory, Privacy Boundaries and Deterministic Safety for Insurance, Finance and Healthcare"
+# Alternative subtitles under consideration (see thesis/chapters/00-abstract.md):
+#   "Architectural Patterns for Compliant Conversational AI in High-Risk Sectors"
+#   "Balancing Generative Fluency and Regulatory Risk via On-Device State and Auditable Guardrails"
+author: "AUTHOR NAME"
+institution: "INSTITUTION / PROGRAMME"
+supervisor: "SUPERVISOR NAME"
+degree: "DEGREE"
+lang: en-GB
+
+bibliography: thesis/references.bib
+# csl: tools/csl/ieee.csl        # optional: drop a CSL file in tools/csl and point to it
+link-citations: true
+
+documentclass: report
+classoption: [a4paper, 11pt, oneside]
+geometry: [margin=2.5cm]
+# Fonts default to Latin Modern. To change, name fonts installed on the build machine:
+# mainfont: "TeX Gyre Pagella"
+fontsize: 11pt
+linestretch: 1.25
+toc: true
+toc-depth: 2
+numbersections: true
+colorlinks: true
+linkcolor: "black"
+urlcolor: "blue!50!black"
+citecolor: "blue!50!black"
+---

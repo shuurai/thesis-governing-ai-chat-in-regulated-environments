@@ -1,0 +1,26 @@
+# Build output (published PDFs live in GitHub Releases, not in git)
+build/
+dist/
+release/
+
+# Local-only list of terms that must never appear in this public repo
+.private-terms
+
+# LaTeX leftovers
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+
+# OS / editor / Python
+.DS_Store
+.vscode/
+.idea/
+__pycache__/
+*.pyc
+.venv/
+
+# Experiment scratch (commit code and summarised results, not raw dumps)
+experiments/**/runs/
+experiments/**/*.tmp
