@@ -81,8 +81,15 @@ Write your prose **outside** the guide blocks; delete a guide block (and its mar
 
 ```sh
 brew install pandoc
-brew install --cask mactex-no-gui     # full TeX Live with XeLaTeX (≈5 GB); restart the terminal after
+brew install --cask basictex          # small TeX with XeLaTeX (~100 MB download); open a new terminal after
+sudo tlmgr update --self
+sudo tlmgr install draftwatermark newunicodechar fancyhdr footnotehyper xurl booktabs \
+  setspace parskip upquote microtype bookmark unicode-math lm lm-math
 ```
+
+That package list is exactly what the build loads (checked with `xelatex -recorder`); `tlmgr` skips any already installed. If a build ever stops with `File 'something.sty' not found`, run `sudo tlmgr install something`.
+
+No TeX at all? `make docx` needs only Pandoc, and GitHub Actions builds the PDF on every push (download it from the run's *Artifacts*).
 
 Linux: `apt install pandoc texlive-xetex texlive-latex-extra texlive-fonts-recommended lmodern`. Pandoc 2.11 or newer is needed for citations.
 

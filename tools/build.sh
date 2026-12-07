@@ -30,7 +30,7 @@ while [[ $# -gt 0 ]]; do
 done
 
 if ! command -v pandoc >/dev/null 2>&1; then
-  echo "pandoc not found. macOS: 'brew install pandoc' and 'brew install --cask mactex-no-gui'. See README." >&2
+  echo "pandoc not found. macOS: 'brew install pandoc' and 'brew install --cask basictex (see README)'. See README." >&2
   exit 1
 fi
 
