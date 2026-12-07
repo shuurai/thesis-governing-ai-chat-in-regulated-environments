@@ -1,14 +1,8 @@
 # Background and Related Work {#sec:background}
 
-**[YOU WRITE]**
+This chapter reviews the four bodies of work the thesis builds on. Section \ref{sec:bg-regulation} sets out the rules that constrain conversational AI in Hong Kong, with the EU and US regimes as points of comparison. Findings are turned into design constraints. Section \ref{sec:bg-architectures} looks at how conversational AI systems are usually solution designed and built, and in particular where they handle short term and long term memory context. Section \ref{sec:bg-privacy-nlp} reviews techniques for detecting and protecting personal data (PII, PHI and others) including both text and numeric values. Section \ref{sec:bg-evaluation} reviews how LLM outputs are evaluated, and introduces the threshold dilemma at the centre of this thesis. Section \ref{sec:bg-summary} combines these discussions together into the gap this thesis addresses.
 
-::: guide
-**AI-assisted draft (2026-12-07), written from the author's abstract and Chapter 1. Rewrite each section in your own words, then delete these blocks.** Every reference in this draft has been checked against its source, but read each one before you rely on it, and check legal points against the primary text. Places marked *[source needed]* still need a citation.
-
-**Draft: chapter opening**
-
-This chapter reviews the four bodies of work the thesis builds on. Section \ref{sec:bg-regulation} sets out the rules that constrain conversational AI in Hong Kong, with the EU and US regimes as points of comparison, and turns them into design constraints. Section \ref{sec:bg-architectures} looks at how conversational AI systems are usually built, and in particular where they keep memory. Section \ref{sec:bg-privacy-nlp} reviews techniques for detecting and protecting personal data in text. Section \ref{sec:bg-evaluation} reviews how LLM outputs are evaluated, and introduces the threshold dilemma at the centre of this thesis. Section \ref{sec:bg-summary} draws these together into the gap this thesis addresses.
-:::
+Starting with Hong Kong, as that has been the primary region of the author's professional experience up til present times.
 
 ## Regulatory landscape {#sec:bg-regulation}
 
