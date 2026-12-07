@@ -2,6 +2,12 @@
 
 Newest first. One entry per milestone or notable decision.
 
+## 2026-12-07 — Case study may name CareVoice
+
+- The CareVoice Limited has given permission to name the company and its products **CareVoiceOS Next** and **PATH** in this thesis. The case study (Chapter 9) uses them as the primary case.
+- Scope of the permission: names and a description of the architecture. Internal identifiers, client or customer data and unreleased plans stay out.
+- Author: Fan Di (Shane), Independent Researcher; reviewer guide and acknowledgements added; author LinkedIn linked.
+
 ## 2026-12-07 — Repository set up (`v0.1-outline`)
 
 - Chapter skeleton created from the thesis framework: 14 numbered chapters, abstract, references, two appendices (deliverables checklist, tools).

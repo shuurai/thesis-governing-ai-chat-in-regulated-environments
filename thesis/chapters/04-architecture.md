@@ -39,5 +39,5 @@
 **[YOU WRITE]**
 
 ::: guide
-How a customer-facing insurance concierge (CareVoice) maps onto this architecture; finance and hospital as comparative scenarios. **Public repository:** describe the case at a level your employer has cleared for publication — see `AUTHORSHIP.md`, section *Confidentiality*.
+How a customer-facing insurance concierge built on CareVoiceOS Next and PATH (The CareVoice Limited) maps onto this architecture; finance and hospital as comparative scenarios. Naming is permitted; keep to architecture and principles, not internal identifiers — see `AUTHORSHIP.md`, *Confidentiality*.
 :::

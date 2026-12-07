@@ -44,9 +44,9 @@ Guide blocks are removed from the final PDF, and the final build refuses to run 
 
 ## Confidentiality
 
-This repository is **public**. The CareVoice case study (Chapter 9) draws on professional work, so:
+This repository is **public**. The case study (Chapter 9) draws on the author's work at **The CareVoice Limited** on **CareVoiceOS Next** and **PATH**. The company has given permission for itself and these products to be named. That permission covers the names, not internal material, so:
 
-- Publish only what your employer has cleared. Get that clearance in writing before tagging a release that describes the product.
+- Describe architecture, principles and publicly shareable behaviour. Keep a record of the permission, and check with the company before a release that describes something new about the products.
 - No customer, patient or employee data, internal identifiers, credentials, hostnames, internal document names or unreleased plans.
 - Put such terms in `.private-terms` (gitignored); `make lint`, the pre-commit hook and CI refuse any file that contains one.
 - Keep private working notes outside this repository.

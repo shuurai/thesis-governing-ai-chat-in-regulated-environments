@@ -2,15 +2,16 @@
 
 **[YOU WRITE]**
 
-## CareVoice (primary case) {#sec:case-carevoice}
+## CareVoice: CareVoiceOS Next and PATH (primary case) {#sec:case-carevoice}
 
 **[YOU WRITE]**
 
 ::: guide
 - Context: insurance super-app — policy view, claims submission, concierge chatbot.
-- Map the proposed architecture to CareVoice's requirements.
+- Introduce The CareVoice Limited and the two products this thesis draws on: **CareVoiceOS Next** and **PATH**. Say in your own words what each one is and which part of the architecture it covers.
+- Map the proposed architecture to their requirements.
 - Workflows: policy Q&A, claims routing, recommendation.
-- **Public repository:** only material cleared for publication. No internal identifiers, customer data, credentials, internal URLs or unreleased product plans. Run `make lint` before every push.
+- **Public repository:** the company and products may be named (permission given). Still no customer or client data, internal identifiers, credentials, internal URLs or unreleased plans. Run `make lint` before every push.
 :::
 
 ## Other regulated settings (comparative sketches) {#sec:case-others}

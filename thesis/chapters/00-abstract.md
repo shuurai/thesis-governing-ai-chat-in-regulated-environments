@@ -17,7 +17,7 @@ The rapid adoption of large language model (LLM) chat interfaces within customer
   1. Where should conversational memory and context reside to satisfy regulatory constraints?
   2. How can PII/PHI/financial data boundaries be enforced at the inference boundary?
   3. How can evaluation pipelines measure safety without collapsing generative flexibility?
-- *Methodology:* architecture design, prototype implementation, empirical evaluation, case study (CareVoice + other domains).
+- *Methodology:* architecture design, prototype implementation, empirical evaluation, case study (The CareVoice Limited: CareVoiceOS Next and PATH; banking and hospital as comparative sketches).
 - *Key contribution:* a reusable compliance-by-design framework for regulated conversational AI.
 - **Do not claim results** ("the results demonstrate…") until Chapter \ref{sec:experiments} has data.
 
