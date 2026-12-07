@@ -9,6 +9,7 @@
 ::: guide
 - Data localisation requirements; prohibition of unrestricted customer data retention.
 - Right to be forgotten [@gdpr2016, Art. 17], audit trail obligations, human-in-the-loop requirements for high-risk decisions (cf. the EU AI Act [@euaiact2024]).
+- Hong Kong: the Digital Policy Office's Generative AI Technical and Application Guideline [@hkdpo-genai2025], which sets out governance principles and practical advice for generative AI developers, service providers and users.
 - Sector specifics: insurance (policy data, claims), finance (transaction data), healthcare (PHI [@hipaa-privacy]).
 - Cite primary texts: GDPR, HIPAA, the applicable local insurance authority guidelines for the jurisdictions you discuss.
 :::
