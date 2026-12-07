@@ -7,7 +7,9 @@ Thank the reviewers by name, and only with their permission. Say what each one l
 
 | Reviewer | Background | Reviewed | Consent to be named |
 |---|---|---|---|
-| *Name* | *e.g. Data Protection Officer, insurance* | *Chapters 2, 8* | *yes, on date* |
+| *Sebastien Gaudin* | *CEO, Pharma, Fintech* | *Chapters 2, 8* | *yes, on date* |
+| *Person 2* | *....* | *Chapters 2, 8* | *yes, on date* |
+| *Person 3* | *....* | *Chapters 2, 8* | *yes, on date* |
 
 Reviewers gave feedback. All remaining errors, and every decision on what to change, are the author's.
 :::

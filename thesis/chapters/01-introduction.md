@@ -1,78 +1,70 @@
 # Introduction {#sec:intro}
 
-**[YOU WRITE]**
+The author (Shane Di) have worked in a government department in Australia, a global insurer in Hong Kong and have engaged many MNC firms from a variety of industries while acting as technology director roles in consulting and an insurance oriented fintech startup. 
 
-::: guide
-**AI-assisted draft (2026-12-07), written from the author's abstract. Rewrite each section in your own words, then delete these blocks.** Check every legal reference against the primary text before you keep it. Places marked *[source needed]* need a citation or your own evidence.
-:::
+Digital customer engagement has always been the most sought topic yet weakly value perceived due to data, security and regulatory boundaries. A customer opens their insurer's app and asks whether a physiotherapy session is covered, then two messages later asks how much of the limit is left. To answer well, the assistant has to remember the first question, know which policy the customer holds and keep track of what it has already said. In most industries that memory is an engineering detail. In insurance, banking and healthcare it is regulated personal data, and keeping it on a server, sending the message to a LLM through its outer inference API, brings obligations on retention, erasure, audit and in the AI jargon - explainability that many organisations are not prepared to take on for a new and unproven feature.
 
-::: guide
-**Draft: chapter opening** (sits before 1.1, no heading of its own)
+This thesis asks whether that trade-off can be scaled in a managed manner. It argues that conversational memory can stay on the customer's own device (aka. on edge), that the backend can remain stateless for conversational content, but stateful for approved content, while still being fully auditable, and that output checks can be calibrated to the risk of each kind of answer rather than set to a single test result pass rate. The thesis proposes this as an edge-first architecture, tests parts of this solution design through controlled experiments. 
 
-A customer opens their insurer's app and asks whether a physiotherapy session is covered, then two messages later asks how much of the limit is left. To answer well, the assistant has to remember the first question, know which policy the customer holds and keep track of what it has already said. In most industries that memory is an engineering detail. In insurance, banking and healthcare it is regulated personal data, and keeping it on a server brings obligations on retention, erasure and audit that many organisations are not prepared to take on for a new and unproven feature.
-
-This thesis asks whether that trade-off is unavoidable. It argues that conversational memory can stay on the customer's own device, that the backend can remain stateless for conversational content while still being fully auditable, and that output checks can be calibrated to the risk of each kind of answer rather than set to a single pass mark. It develops this as an edge-first architecture, tests its parts through controlled experiments, and applies it to CareVoiceOS Next and PATH by The CareVoice Limited.
+The architecture is applied to various solutions by the author in his professional work. Please note that while the key principles tested in this thesis is intended as point of reference applicable to any company under regulatory scrutiny like retail banking, asset management and others, the initial foot prints, samples and experiments detailed in this thesis are founded primarily on insurance scenarios.
 
 This chapter sets out the motivation (Section \ref{sec:intro-motivation}), the gap in existing work (Section \ref{sec:intro-gap}), the research objectives and scope (Section \ref{sec:intro-objectives}) and the structure of the thesis (Section \ref{sec:intro-structure}).
-:::
 
 ## Motivation {#sec:intro-motivation}
 
-**[YOU WRITE]**
+Enterprises in insurance, retail banking and healthcare are under pressure to show what large language models (LLMs) can achieve for their customers. The visible experience is usually a chat bot like UI/UX embedded in an existing customer-facing app. For insurance as an example, it can be a concierge that answers policy questions, explains a bill or helps with appointment booking. These projects tend to run under broad strategic mandates such as "GenAI", "chatbot" or "agentic AI", and they are judged against the general-purpose assistants, or rule based FAQs that customers already use every day. Internal adoption of AI on operational and actuarial needs such as underwriting is outside the scope of this discussion. 
 
-::: guide
-**Draft**
+Such projects trying to adopt LLM, will run into an architectural friction from day one due to data governance, security converns and human safety controls. A chat assistant only becomes useful when it is able to remember: what the customer said three turns ago; which policy they hold; what they asked last week. Additionally, because of generally available AI chat agents available on the market, general chit chats raises the bar and bare minimal perceived value with user intents like the following but not limited to: *how are you?*; *what day is today?*; *what can I eat tonight?*; *how much saving do I have left?*. Very often, these context is built from the customer's own information provided by the holding medium (mobile app, customer website, portals). In regulated sectors such as Insurance, Financial and Health, regulatory policies from GDPR, HIPAA, restrict exactly these simple intents:
 
-Enterprises in insurance, banking and healthcare are under pressure to show what large language models (LLMs) can do for their customers. The visible result is usually a chat interface inside an existing customer-facing app: a concierge that answers policy questions, explains a bill or helps book an appointment. These projects tend to run under broad strategic mandates such as "GenAI", "chatbot" or "agentic AI", and they are judged against the general-purpose assistants customers already use every day.
-
-Such projects run into an architectural tension early. A chat assistant becomes useful when it remembers: what the customer said three turns ago, which policy they hold, what they asked last week. That context is built from the customer's own data. Regulated sectors restrict exactly that: how much personal data may be collected and how long it may be kept [@gdpr2016, Art. 5(1)(c) and (e)], the duty to erase it on request [@gdpr2016, Art. 17], the expectation that only the minimum necessary health information is used [@hipaa-privacy], and sector and local rules on insurance, banking and generative AI [@hkdpo-genai2025]. The EU AI Act adds obligations where AI is used for risk assessment and pricing in life and health insurance or for creditworthiness [@euaiact2024].
+1. how much personal data may be collected and how long it may be kept [@gdpr2016, Art. 5(1)(c) and (e)], 
+2. the duty to erase it on request [@gdpr2016, Art. 17], 
+3. the expectation that only the minimum necessary health information is used [@hipaa-privacy], 
+4. sector and local rules on insurance, banking and generative AI [@hkdpo-genai2025]. 
+5. EU AI Act adds obligations where AI is used for risk assessment and pricing in life and health insurance or for creditworthiness [@euaiact2024].
 
 From practice, this tension often ends one of two ways *[source needed: your own observation, or industry reports]*. The project stalls before launch because compliance cannot approve how conversation data is stored. Or it launches with settings so strict (no memory, narrow scripted answers) that customers find it worse than the free tools they already know. Either way the return on investment falls short, and the next AI initiative becomes harder to fund.
 
-The alternatives are expensive. Giving every customer an isolated, fully agentic runtime in a dedicated virtual machine contains the data, but the cost and operational complexity are hard to justify when the value of the feature cannot yet be measured.
-:::
+Some alternative solution approaches, are too expensive to be viable. For example, it is possible to give every customer an isolated, fully agentic runtime in a dedicated virtual machine with its own segregated data source, containing the customer's data, model control and processing priviledges, but the cost and operational complexity are hard to justify when today the value of the feature cannot yet be measured.
 
-::: guide
-Original note: rapid adoption of LLM chat interfaces inside insurance, banking and hospitals; the tension between user experience and compliance obligations (GDPR [@gdpr2016], HIPAA [@hipaa-privacy], local insurance regulations, banking data rules).
-:::
 
 ## Gap in current literature {#sec:intro-gap}
 
-**[YOU WRITE]** **[DATA / SOURCE NEEDED]**
+Most published chatbot architectures, and most of the frameworks practitioners build on variations of RAG, require that conversation history and context memory to be held on the server: in a database or graph or vector store, managed by the application backend. Example frameworks include *LangChain, Pinecone, LlamaIndex, RAGFlow, etc*. Research on on-device language models focuses mainly on running the model itself on the phone, which is a different problem from keeping the *state* on the device while the model runs elsewhere. *EworkOS* [https://github.com/MisaZhu/ewokos] is an example of a microkernal os for edge coputing and AI. 
 
-::: guide
-**Draft**
+Work on PII detection and de-identification is extensive, but it is mostly evaluated on server-side pipelines and rarely under the size and latency limits of a mobile device. Work on LLM evaluation treats safety and quality as scores to maximise, and says little about how to set an *acceptable* failure rate for different kinds of answer in a regulated service. Popular NER models and approaches are DeBERTa and BERT variants and what is discussed in this thesis, specialized lightweight PII NER models that are available on hugging face such as:
 
-Most published chatbot architectures, and most of the frameworks practitioners build on, assume that conversation history and memory are held on the server: in a database, a vector store or a graph, managed by the application backend *[source needed: 3–5 representative papers or framework docs]*. Research on on-device language models focuses mainly on running the model itself on the phone, which is a different problem from keeping the *state* on the device while the model runs elsewhere *[source needed]*. Work on PII detection and de-identification is extensive, but it is mostly evaluated on server-side pipelines and rarely under the size and latency limits of a mobile device *[source needed]*. Work on LLM evaluation treats safety and quality as scores to maximise, and says little about how to set an *acceptable* failure rate for different kinds of answer in a regulated service *[source needed]*.
+1. [https://huggingface.co/AI-Enthusiast11/pii-entity-extractor]
+2. newmean-ai pii-small: about 15 MB, 54 languages, Apache-2.0 licence. The plan's first choice.
+3. Desert Ant Labs redact: EU languages only, needs a commercial licence at scale.
+Rampart: small, European languages only.
+4. OpenMed: clinical, mostly English.
+5. GLiNER and Presidio: too heavy for a phone; gateway or offline testing only.
 
-What is missing is an end-to-end pattern that combines these pieces for regulated customer-facing chat: state kept on the device, a backend that is stateless for conversational content, privacy controls at the point where data leaves the device, and an explicit, risk-tiered position on how strict output checks should be.
-:::
+While there are tools and libraries available for parts of the problem solutions, and by relying on having the customer user to agree on consents so to get around e.g. GDPR Article 5, what is missing is an end-to-end pattern that combines available technologies together to achieve compliancy in a customer-facing chat solution natively. The discussed gap of solutions today is to find a realistic solution that clearly defines and processes regulatorily required states and data before leaving the device; ensure the backend counterpart and LLM, is a processor only, hence stateless for conversational content; adding redaction strategy layers using NER based PII redaction tools to strip any data (such as conversational history) of sensitive values before it leaves the device; and finally adding an explicit, risk-tiered position on how strict output checks should be.
 
-::: guide
-Original note: back the claim with a short, honest literature scan (search strings, databases, date range) so it can be defended.
-:::
+Sources:
+1. https://casrai.org/news/gao-spotlight-ai-chatbots-mental-health-regulatory-gaps-2026
+2. https://www.mailspec.com/resources/gdpr-compliant-live-chat-navigating-compliance-with-ease
+3. https://basilai.app/articles/2026-01-06-ai-chatbot-memory-features-expose-sensitive-conversations-enterprise-security-risk.html
+4. https://usercentrics.com/knowledge-hub/gdpr-data-retention/
+5. https://vistainfosec.com/blog/gdpr-data-retention-how-long-to-store-customer-data/
+
 
 ## Research objectives and scope {#sec:intro-objectives}
 
-**[YOU WRITE]**
-
-::: guide
-**Draft**
-
-The aim of this thesis is to design and evaluate an architecture that lets regulated organisations offer conversational AI with useful context, without keeping that context on their servers. The research questions are set out formally in Chapter \ref{sec:problem}. In brief, they ask where conversational memory should reside (RQ1), how personal, health and financial data can be kept inside its boundary at the point of inference (RQ2), how output checks can be strict enough for regulated use without destroying the value of a generative model (RQ3), and whether the result is feasible on ordinary mobile hardware (RQ4).
+The aim of this thesis is to design and evaluate an architecture that lets regulated organisations offer natural conversational AI with useful context, without keeping that context on their servers and without processing data with critical personal data (PII/PHI) including but not limited to policy number, IBAN, credit card, SWIFT code, passport, date of birth, driver license, NHS number, national ID numbers. The research questions are set out formally in Chapter \ref{sec:problem}. In brief, they ask where conversational memory should reside (RQ1), how personal, health and financial data can be kept inside its boundary at the point of inference (RQ2), how output checks can be strict enough for regulated use without destroying the value of a generative model (RQ3), and whether the result is feasible on ordinary mobile hardware (RQ4).
 
 The objectives are to:
 
 1. design an edge-first architecture in which conversation history and memory live on the user's device, and the backend keeps only append-only, hash-based audit events and runs only approved tool chains;
-2. design layered PII redaction: a hybrid on-device redactor (deterministic rules with check digits, plus a small quantised NER model) that tokenises sensitive entities before any request leaves the device, backed by further controls at each step of the server-side flow;
+2. design layered PII redaction: a hybrid on-device redactor (deterministic rules with checks, plus a small quantised NER model) that tokenises sensitive string tokens before any request leaves the device, backed by further controls at each step of the server-side flow;
 3. design a risk-tiered output evaluation framework that combines deterministic rule checks with semantic evaluation by a different LLM from the one that answers;
-4. evaluate these through controlled experiments on synthetic conversations, measuring redaction effectiveness, context assembly strategies, evaluator thresholds across three risk tiers, and end-to-end latency on mobile devices; and
-5. show the architecture in a real setting, CareVoiceOS Next and PATH by The CareVoice Limited, and discuss how it carries over to banking and hospital settings.
+4. evaluate these through controlled experiments on synthetic conversations, measuring redaction effectiveness, context assembly strategies, evaluator thresholds across three risk tiers, and end-to-end latency on mobile devices
+5. show the architecture in a real setting, CareVoiceOS Next and PATH by The CareVoice Limited, and discuss how it maybe able to carry over to retail banking and other healthcare settings.
 
-**Scope.** The thesis covers text-based, customer-facing chat in regulated sectors, with insurance as the primary case. It does not cover training or fine-tuning foundation models, voice or image input (left to future work), or jurisdiction-specific legal advice: the regulations are used to derive design constraints, not to give a legal opinion.
+**Scope.** The thesis covers text-based (limited image input to text), customer-facing chat in regulated sectors, with insurance as the primary case. It does not cover training or fine-tuning foundation models, voice input (left to future work), or jurisdiction-specific legal advice: the regulations are used to derive design constraints, not to give a legal, financial or medical opinion.
 
-**Contributions.** *(Optional subsection.)* (i) An edge-first reference architecture for regulated conversational AI; (ii) a layered PII governance design with an on-device hybrid redactor; (iii) a risk-tiered evaluator framework and an analysis of the threshold dilemma; (iv) an empirical evaluation on synthetic regulated-domain conversations; (v) a case application to an insurance platform, with comparative sketches for banking and healthcare.
-:::
+**Contributions.** *(Optional subsection.)* (i) An edge-first reference architecture for regulated conversational AI; (ii) a layered PII governance design with an on-device hybrid redactor; (iii) a risk-tiered evaluator framework and an analysis of the threshold dilemma; (iv) an empirical evaluation on synthetic regulated-domain conversations; (v) a case application to an insurance platform, with comparative sketches for retail banking and healthcare.
 
 ## Thesis structure {#sec:intro-structure}
 
