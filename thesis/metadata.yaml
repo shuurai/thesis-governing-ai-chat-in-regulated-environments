@@ -6,9 +6,10 @@ subtitle: "Edge-First Memory, Privacy Boundaries and Deterministic Safety for In
 #   "Architectural Patterns for Compliant Conversational AI in High-Risk Sectors"
 #   "Balancing Generative Fluency and Regulatory Risk via On-Device State and Auditable Guardrails"
 author: "Fan Di (Shane)"
-institution: "INSTITUTION / PROGRAMME"
-supervisor: "SUPERVISOR NAME"
-degree: "DEGREE"
+affiliation: "Independent Researcher"
+role: "Applied AI Architect and Technical Product · Finance, Insurance and Consulting"
+# Shown under the author on the title page. Reviewers are thanked in
+# thesis/chapters/00a-acknowledgements.md (only with their permission).
 lang: en-GB
 
 bibliography: thesis/references.bib

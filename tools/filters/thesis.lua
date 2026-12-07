@@ -29,9 +29,34 @@ local function meta_to_string(v)
   return pandoc.utils.stringify(v)
 end
 
+local function latex_escape(s)
+  return (s:gsub("[\\&%%#_{}$]", function(c)
+    if c == "\\" then return "\\textbackslash{}" end
+    return "\\" .. c
+  end))
+end
+
 local function read_meta(m)
   mode = meta_to_string(m.mode) or "draft"
   allow_markers = (meta_to_string(m["allow-markers"]) == "true")
+  -- Title page: affiliation and role under the author's name (LaTeX only;
+  -- the PDF's author metadata keeps just the name).
+  if FORMAT:match("latex") and m.author then
+    local extra = {}
+    for _, key in ipairs({ "affiliation", "role" }) do
+      local v = meta_to_string(m[key])
+      if v and v ~= "" then
+        table.insert(extra, "\\\\[0.4em]{\\small " .. latex_escape(v) .. "}")
+      end
+    end
+    if #extra > 0 then
+      local inl = { pandoc.Str(meta_to_string(m.author)) }
+      table.insert(inl, pandoc.RawInline("latex", table.concat(extra)))
+      m.author = pandoc.MetaInlines(inl)
+      if not m["author-meta"] then m["author-meta"] = meta_to_string(m.author) end
+      return m
+    end
+  end
 end
 
 local function is_latex()
