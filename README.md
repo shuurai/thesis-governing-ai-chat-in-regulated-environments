@@ -2,7 +2,7 @@
 
 *Edge-First Memory, Privacy Boundaries and Deterministic Safety for Insurance, Finance and Healthcare*
 
-**Fan Di (Shane)** · Independent Researcher · Applied AI Architect and Technical Product, Finance, Insurance and Consulting
+**Fan Di (Shane)** · Independent Researcher · Applied AI Architect and Technical Product, Finance, Insurance and Consulting · [LinkedIn](https://www.linkedin.com/in/shanefdi/)
 
 A thesis written in the open. This repository is the public record of the work: every chapter, experiment and figure is versioned here, and each milestone is released as a PDF stamped with the commit it was built from.
 

@@ -1,6 +1,6 @@
 # Reviewing this thesis
 
-Thank you for taking a look. This is independent research by **Fan Di (Shane)** (Applied AI Architect and technical product, finance, insurance and consulting), written in public. Critical review from practitioners and researchers is the main way this work gets checked, and it is welcome.
+Thank you for taking a look. This is independent research by **[Fan Di (Shane)](https://www.linkedin.com/in/shanefdi/)** (Applied AI Architect and technical product, finance, insurance and consulting), written in public. Critical review from practitioners and researchers is the main way this work gets checked, and it is welcome.
 
 ## Where review helps most
 
@@ -21,7 +21,7 @@ The [progress table](README.md#progress) shows which chapters have text yet. Cha
    - **Issue** (no access needed): one issue per point, titled `Ch. 7 — <short summary>`. Quote the sentence and give the page or section.
    - **Discussion**: for open questions and broader critique.
    - **Pull request**: for small fixes such as typos, references or broken links. Suggest a change to prose rather than rewriting it; the author writes the thesis text.
-   - **Privately**: by email to the author, if a point involves something that should not be public.
+   - **Privately**: message the author on [LinkedIn](https://www.linkedin.com/in/shanefdi/) if a point involves something that should not be public.
 3. **Formal review rounds** follow the milestones (`v0.2-background`, `v0.3-architecture`, …). Named reviewers are asked for a review on the matching pull request.
 
 Useful feedback says what is wrong or unclear, why, and where the evidence is. A citation, a counter-example or "this is not how it works in practice, because…" helps more than general approval.
