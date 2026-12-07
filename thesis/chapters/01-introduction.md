@@ -6,6 +6,16 @@
 **AI-assisted draft (2026-12-07), written from the author's abstract. Rewrite each section in your own words, then delete these blocks.** Check every legal reference against the primary text before you keep it. Places marked *[source needed]* need a citation or your own evidence.
 :::
 
+::: guide
+**Draft: chapter opening** (sits before 1.1, no heading of its own)
+
+A customer opens their insurer's app and asks whether a physiotherapy session is covered, then two messages later asks how much of the limit is left. To answer well, the assistant has to remember the first question, know which policy the customer holds and keep track of what it has already said. In most industries that memory is an engineering detail. In insurance, banking and healthcare it is regulated personal data, and keeping it on a server brings obligations on retention, erasure and audit that many organisations are not prepared to take on for a new and unproven feature.
+
+This thesis asks whether that trade-off is unavoidable. It argues that conversational memory can stay on the customer's own device, that the backend can remain stateless for conversational content while still being fully auditable, and that output checks can be calibrated to the risk of each kind of answer rather than set to a single pass mark. It develops this as an edge-first architecture, tests its parts through controlled experiments, and applies it to CareVoiceOS Next and PATH by The CareVoice Limited.
+
+This chapter sets out the motivation (Section \ref{sec:intro-motivation}), the gap in existing work (Section \ref{sec:intro-gap}), the research objectives and scope (Section \ref{sec:intro-objectives}) and the structure of the thesis (Section \ref{sec:intro-structure}).
+:::
+
 ## Motivation {#sec:intro-motivation}
 
 **[YOU WRITE]**
