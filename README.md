@@ -6,14 +6,14 @@
 
 A thesis written in the open. This repository is the public record of the work: every chapter, experiment and figure is versioned here, and each milestone is released as a PDF stamped with the commit it was built from.
 
-> **Status: outline.** The chapter structure and a draft abstract are in place; the prose is still to be written. The table below is generated from the sources.
+> **Status: outline + abstract.** The abstract is written; the chapters are outlined and their prose is still to be written. The table below is generated from the sources.
 
 ## Progress
 
 <!-- STATUS:START -->
 | File | Chapter | Own words | Write | Experiment | Source | State |
 |---|---|---:|---:|---:|---:|---|
-| [`00-abstract.md`](thesis/chapters/00-abstract.md) | Abstract | 24 | 1 | 0 | 0 | not started |
+| [`00-abstract.md`](thesis/chapters/00-abstract.md) | Abstract | 526 | 0 | 0 | 0 | drafted |
 | [`00a-acknowledgements.md`](thesis/chapters/00a-acknowledgements.md) | Acknowledgements | 160 | 1 | 0 | 0 | in progress |
 | [`01-introduction.md`](thesis/chapters/01-introduction.md) | Introduction | 0 | 5 | 0 | 1 | not started |
 | [`02-background.md`](thesis/chapters/02-background.md) | Background and Related Work | 0 | 5 | 0 | 2 | not started |
@@ -32,7 +32,7 @@ A thesis written in the open. This repository is the public record of the work: 
 | [`99-references.md`](thesis/chapters/99-references.md) | References | 0 | 0 | 0 | 0 | drafted |
 | [`a-deliverables.md`](thesis/appendices/a-deliverables.md) | Research Deliverables Checklist | 99 | 0 | 0 | 0 | drafted |
 | [`b-tools.md`](thesis/appendices/b-tools.md) | Open-Source Tools Referenced | 49 | 0 | 0 | 1 | not started |
-| | **Total** | **354** | | | | **58 open markers** |
+| | **Total** | **856** | | | | **57 open markers** |
 <!-- STATUS:END -->
 
 *Own words* excludes guide blocks, comments and markers. Refresh with `make status` (the pre-commit hook does it for you).

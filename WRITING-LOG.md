@@ -2,6 +2,13 @@
 
 Newest first. One entry per milestone or notable decision.
 
+## 2026-12-07 — Abstract written
+
+- Abstract rewritten in the author's own words, replacing the AI-assisted draft. It frames the problem through enterprise GenAI adoption and ROI, places CareVoiceOS Next as the case, and describes layered PII redaction on the device and along the server-side flow.
+- Its text moved out of the guide block so it appears in the final PDF; the guide checklist and title options stay as working notes.
+- Open: the last sentence states results; revisit once Chapter 10 has data.
+- Build: BasicTeX with a minimal package list replaces MacTeX in the setup instructions.
+
 ## 2026-12-07 — Case study may name CareVoice
 
 - The CareVoice Limited has given permission to name the company and its products **CareVoiceOS Next** and **PATH** in this thesis. The case study (Chapter 9) uses them as the primary case.
