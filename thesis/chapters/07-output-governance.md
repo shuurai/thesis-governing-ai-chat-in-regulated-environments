@@ -29,11 +29,59 @@ Every request is placed in one of three tiers, by what an error would cost.
 | 2 Action-routing | Sends the customer somewhere, or proposes a system action | "Show my policy", "How do I start a claim?" | A wrong journey; recoverable, but costs the customer time and trust |
 | 3 Transactional or high-risk | The customer's own entitlements and amounts; eligibility; claims and payments; recommendations; anything clinical or financial in substance | "How much physiotherapy do I have left?" | Financial or health harm, complaints, regulatory breach |
 
-*Assigning the tier.* The first model request performs the classification of the request. Rules then set the tier from that classification, the topic and the data the answer would be allowed to include. The model's label is one input; it does not make any decisions. Where signals disagree, or the request spans tiers, the higher tier applies. A request the rules cannot place is treated as Tier 3.
+### Assigning the tier {#sec:og-assign}
 
-*Recommendations* sit in Tier 3. Advising a customer what to do, as distinct from explaining what something is, is where regulators place the highest expectations of oversight [@hkma-genai2024; @euaiact2024].
+A request is placed in a tier in two steps, and the model takes part only in the first.
 
-*The tier decides three things:* which checks run, how high the acceptance threshold is, and which fallbacks are allowed. It also bears on the tool route of Chapter \ref{sec:pii}: Tier 3 values are shown through a system action or filled as slots, not written by the model.
+*Step 1: the model describes the request.* The first model call (the *understand* step of Section \ref{sec:arch-flow}) reads the customer's message and returns a small set of labels: what kind of request it is, what topic it concerns, and whether it asks for advice or only for an explanation. These labels are a description. They carry no authority.
+
+*Step 2: rules set the tier.* Code then decides the tier from several signals, of which the model's labels are only one:
+
+- **The model's labels** from step 1.
+- **The topic of the approved knowledge that matched.** Each approved article carries a class set by the organisation, for example clinical or financial. This does not depend on the model.
+- **The data the answer would need.** A reply that depends on the customer's own records, such as a balance or a claim, is a different matter from one that is the same for everyone.
+- **Whether an action is involved.** Opening a journey or proposing a system action is more than giving information.
+
+Each signal points to a tier, and the request is given the **highest tier any signal points to**. The rule is deliberately one-sided. A model can mislabel a request, and if its label alone decided, a mistake that placed a serious question in a low tier would relax the checks on exactly the request that most needs them. Under this rule the model's label can raise the tier. It cannot lower it below what the other signals require.
+
+Table 7.3 shows the rule at work.
+
+| Request | Signals | Tier |
+|---|---|---|
+| "What is a deductible?" | General explanation; general knowledge article; no customer data; no action | 1 |
+| "How do I start a claim?" | Explanation with an action; no customer data | 2 |
+| "How much physiotherapy do I have left?" | Customer's own balance | 3 |
+| "What is a deductible, and how much of mine is left this year?" | Two parts: the first alone would be Tier 1, the second needs the customer's own data | 3, because the higher tier applies to the whole request |
+| "Which plan should I move to?" | Asks for advice | 3 |
+| A request the rules cannot place | No clear signal | 3, by default |
+
+Two cases in the table follow from the one-sided rule. A request that spans tiers is treated at the higher one throughout. And a request the rules cannot place is treated as Tier 3: when the system does not know how risky a request is, it assumes the most.
+
+### Why recommendations are Tier 3 {#sec:og-recommendations}
+
+There is a difference between *explaining* and *advising*. "What does the outpatient benefit cover?" asks what something is, and the answer is the same for every customer. "Which plan should I choose?" asks what the customer should do, and a wrong answer can lead a person to a decision that costs them money or cover. The design places every request for advice or a recommendation in Tier 3, whatever its topic.
+
+This follows where regulators have drawn the line. Three sources reviewed in Chapter \ref{sec:background} point the same way, although each addresses a different activity:
+
+- Hong Kong's Securities and Futures Commission treats the use of generative language models to give investment recommendations or advice to clients as a high-risk use, and expects a person to review the output before it is acted on [@sfc-genai2024]. The circular applies to firms it licenses, not to insurers, and is cited here as the clearest statement of the principle.
+- The Hong Kong Monetary Authority names robo-advisers in wealth management and insurance among the customer-facing uses of generative AI it is concerned with, and expects a human to remain in the loop while such applications are at an early stage [@hkma-genai2024].
+- The EU AI Act classifies AI used for risk assessment and pricing in life and health insurance as high-risk, with human oversight required by design [@euaiact2024, Annex III].
+
+None of these says that an assistant may never touch such questions. Each says that where an AI system's output bears on a person's financial or health decisions, the checks must be stricter and a person must be able to intervene. Tier 3 is how the design gives effect to that.
+
+### What the tier decides {#sec:og-tier-effects}
+
+Once the tier is set, it fixes how the rest of the turn is handled. Table 7.4 summarises the differences; the sections that follow explain each column.
+
+| | Tier 1 Informational | Tier 2 Action-routing | Tier 3 Transactional or high-risk |
+|---|---|---|---|
+| Deterministic checks (Section \ref{sec:og-evaluators}) | All | All | All |
+| Judge's threshold (Section \ref{sec:og-score}) | Lowest | Higher | Highest, and three criteria are critical |
+| If the answer is not accepted (Section \ref{sec:og-fallbacks}) | One further attempt, then fallback | One further attempt, then fallback | Fallback at once; no further attempt |
+| The customer's own values (Chapter \ref{sec:pii}) | Not involved | Not involved | Shown by a system action or filled in as slots; never written by the model |
+| A person | On request | On request | On request, and by routing where the organisation requires it |
+
+The deterministic checks do not vary. What varies with the tier is how much doubt the design tolerates in the part of the decision that rests on judgement, and how quickly it gives up on a generated answer in favour of something certain.
 
 ## Safe by construction {#sec:og-construction}
 
