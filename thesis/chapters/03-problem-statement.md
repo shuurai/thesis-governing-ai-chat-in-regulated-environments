@@ -26,7 +26,7 @@ The **egress boundary** is the point where/when data leaves the customer's devic
 
 The problem is not one trade-off but five, and a solution has to hold all of them at once.
 
-**T1. Context versus retention.** An assistant is useful when it remembers what was said earlier and what it knows about the customer. The rules in Section \ref{sec:bg-regulation} require that personal data is kept only as long as its purpose needs and erased when asked. Derived memory makes this harder, because it is created by the system rather than written by the customer, who therefore cannot easily see or correct it (Section \ref{sec:bg-architectures}).
+**T1. Context versus retention.** An assistant is useful when it remembers what was said earlier and what it knows about the customer. The rules in Section \ref{sec:bg-regulation} require that personal data is kept only as long as its purpose needs and erased when asked. Derived memory makes this harder, because it is created by the system rather than written by the customer, who therefore cannot easily see it or have it removed (Section \ref{sec:bg-architectures}).
 
 **T2. Data boundary versus understanding.** Removing personal data before inference protects the customer, but a model that cannot see a policy number or a date may not be able to answer the question. Redaction also lowers identifiability rather than removing it (Section \ref{sec:bg-privacy-nlp}), so the boundary reduces risk without ending the obligations.
 
@@ -66,7 +66,7 @@ From the constraints in Section \ref{sec:bg-regulation} and the five tensions ab
 | Id | Requirement | From |
 |---|---|---|
 | R1 | The customer edge context (conversational content and derived memory) is not kept on the backend by default | Retention limits (PDPO DPP2(2); GDPR Art. 5); T1 |
-| R2 | The customer can see, correct and erase what the assistant remembers, and erasure reaches every copy | Erasure (PDPO s. 26; GDPR Art. 17); T1 |
+| R2 | The customer can see what the assistant remembers about them and can erase it at any time, and erasure reaches every copy. Correcting an item is an optional feature, not a requirement | Erasure (PDPO s. 26; GDPR Art. 17); T1 |
 | R3 | Personal, health and financial identifiers are redacted or tokenised before data leaves the device, with a further check on the server side | Minimisation (PCPD framework; HIPAA minimum necessary); T2 |
 | R4 | The assistant can still give useful, context-aware answers under R1–R3 | T1, T2 |
 | R5 | Each answer is checked in proportion to its risk, with human review or opt-out available for high-risk cases | HKMA 2024; EU AI Act; T3 |

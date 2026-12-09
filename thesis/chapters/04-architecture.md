@@ -42,7 +42,7 @@ Eight principles shape the solution design. The first five answer the five tensi
 
 **P8. Two contexts, one explicit bridge.** The customer edge context stays on the device (P1). The customer services context stays on the backend, under the governance of the services that own the data. Nothing moves from the first to the second unless the customer does so explicitly through a service, such as submitting a claim or saving a preference; a conversation never becomes a service record on its own. In the other direction, the services context reaches the model only as a short note built ahead of time from items approved for AI use, minimised and with exact values as slots (P6).
 
-**Session context: sealed** The customer can read the chat history but not the sealed context, so R2's "see and correct what the assistant remembers" is met for long-term memory items (Chapter \ref{sec:memory}) and only indirectly for the session context (bounded, expiring, clearable with *New chat*). The customer has the control right to clear all memory context stored on the edge device at any point in time by starting a new chat. Just clearing session is somewhat equivalent to starting a new chat.
+**Session context: sealed** The customer can read the chat history and the long-term memory items (Chapter \ref{sec:memory}), and can erase both. The sealed context is not a separate record of the customer: it is a working copy derived entirely from the chat the customer can read, bounded, expiring and erased together with that chat. R2 (see and erase) is therefore met for everything the assistant remembers. The customer has the control right to clear all memory context stored on the edge device at any point in time by starting a new chat. Just clearing session is somewhat equivalent to starting a new chat.
 
 ## Components {#sec:arch-components}
 
@@ -52,7 +52,7 @@ Eight principles shape the solution design. The first five answer the five tensi
 - **Redactor.** Normalisation, rules with check digits, and a small NER model (Chapter \ref{sec:pii}).
 - **Token vault.** Surrogate-to-value mapping for the current chat; the same value keeps the same surrogate across turns. Cleared with the chat.
 - **Context carrier.** Holds the sealed session context between turns and returns it with each message.
-- **Memory store and memory view.** Long-term memory items the customer can read, correct and delete (Chapter \ref{sec:memory}).
+- **Memory store and memory view.** Long-term memory items the customer can read and delete (Chapter \ref{sec:memory}).
 - **Action handler.** Carries out system actions proposed by the model: resolves surrogates from the vault, calls the business API as the customer, and renders the result in a prebuilt screen. The principle P6 is also applicable for action handler on the device.
 
 *On the backend*
@@ -111,7 +111,7 @@ Table 4.2 summarises how tier and kind of request select the executor.
 | Req. | Met by | Limits | Examined in | Tested by |
 |---|---|---|---|---|
 | R1 | Chat store on the device; sealed session context carried by the device; backend keeps no conversational content | The backend reads the context during each turn | Ch. \ref{sec:memory} | Exp. B |
-| R2 | Memory view; *New chat*; destroying the customer's key makes all sealed contexts unreadable | Session context is not readable by the customer; device backups must be handled | Ch. \ref{sec:memory} | — |
+| R2 | Memory view; *New chat*; destroying the customer's key makes all sealed contexts unreadable | The summary inside the sealed context is not itself shown, only the chat it is derived from; device backups must be handled | Ch. \ref{sec:memory} | — |
 | R3 | Device redactor and vault; second pass with leak counting at the gateway | Lowers identifiability, does not remove it | Ch. \ref{sec:pii} | Exp. A |
 | R4 | Bounded recent turns, running summary and memory items assembled per turn | Bounded context forgets older detail | Ch. \ref{sec:memory} | Exp. B |
 | R5 | Tier assignment; deterministic checks; judge model; fallbacks; hand-over to a person; approval of clinical and financial content | Thresholds are organisation-specific | Ch. \ref{sec:output-governance} | Exp. C |

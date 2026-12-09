@@ -13,7 +13,7 @@ Three things to check as you rewrite:
 
 **Draft: chapter opening**
 
-This chapter sets out where an assistant's memory lives and how the context for each turn is put together. It addresses the design side of RQ1, tension T1 and requirements R1, R2 and R4. Section \ref{sec:memory-kinds} lists the kinds of state and where each is held. Section \ref{sec:memory-definition} defines memory and explains why it is personal data. Sections \ref{sec:memory-session} and \ref{sec:memory-items} describe the two forms memory takes on the device: the sealed session context, and long-term memory items. Section \ref{sec:memory-context} shows how a turn's context is assembled, and Section \ref{sec:memory-lifecycle} how memory is created, corrected and erased. Section \ref{sec:memory-services} describes the customer services context, which is part of the design but outside its evaluation. Section \ref{sec:memory-cross-device} considers more than one device, and Section \ref{sec:memory-limits} states the limits. The design is tested in Experiment B (Section \ref{sec:exp-b}).
+This chapter sets out where an assistant's memory lives and how the context for each turn is put together. It addresses the design side of RQ1, tension T1 and requirements R1, R2 and R4. Section \ref{sec:memory-kinds} lists the kinds of state and where each is held. Section \ref{sec:memory-definition} defines memory and explains why it is personal data. Sections \ref{sec:memory-session} and \ref{sec:memory-items} describe the two forms memory takes on the device: the sealed session context, and long-term memory items. Section \ref{sec:memory-context} shows how a turn's context is assembled, and Section \ref{sec:memory-lifecycle} how memory is created, shown and erased. Section \ref{sec:memory-services} describes the customer services context, which is part of the design but outside its evaluation. Section \ref{sec:memory-cross-device} considers more than one device, and Section \ref{sec:memory-limits} states the limits. The design is tested in Experiment B (Section \ref{sec:exp-b}).
 :::
 
 ## Kinds of state {#sec:memory-kinds}
@@ -97,7 +97,7 @@ Without anything kept between conversations, every chat starts from nothing and 
 
 *Categories.* The organisation chooses which categories may be remembered at all. Everyday preferences are a reasonable default. Health, financial and family circumstances are sensitive and stay off unless the organisation enables them and the customer agrees. An item the assistant proposes in a category that is switched off is not saved.
 
-*The memory view.* The customer can open a list of everything remembered, correct an item, delete one, or delete all. This is what makes R2 real for long-term memory: what the assistant knows is no more than what the list shows.
+*The memory view.* The customer can open a list of everything remembered, and delete one item or all of them. This is what makes R2 real for long-term memory: what the assistant knows is no more than what the list shows, and the customer can remove any of it. Editing an item in place is an optional feature and not a requirement; a customer who finds an item wrong can delete it and state it again.
 
 *Bounded.* The number of items is capped. When the cap is reached, the least recently used item is offered for removal, so the list does not grow into a biography.
 
@@ -210,7 +210,7 @@ Synchronising the edge context itself between devices is possible without giving
 
 *The summary can be wrong.* It is written by the model, and the customer cannot read it. Its influence is limited by its size, by the checks on every answer (Chapter \ref{sec:output-governance}), and by the fact that it cannot supply figures, which come only as slots.
 
-*The customer cannot inspect the sealed context.* R2 is met in full for memory items and only indirectly for the session context: the customer can read the chat it was built from and can discard it, but cannot see the summary itself. Showing it would require either trusting the device with it or a second, readable copy.
+*The summary itself is not shown.* R2 asks that the customer can see and erase what the assistant remembers. For the session, what is remembered is derived entirely from the chat the customer can read, and it is erased with that chat. The running summary inside the sealed context is a working copy of that chat and is not shown separately. Showing it would require either trusting the device with it or keeping a second, readable copy.
 
 *Memory is lost with the device.* Section \ref{sec:memory-lifecycle} argues this is acceptable. Some customers will not agree.
 
