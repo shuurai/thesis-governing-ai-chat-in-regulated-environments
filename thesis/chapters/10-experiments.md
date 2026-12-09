@@ -13,7 +13,7 @@
 | D: End-to-end latency | H4 | RQ4 | R7 |
 | E: Tool use and the data boundary | H2b | RQ2 | R9 |
 
-**For every experiment record:** hypothesis, the bar for "supported" (decided and committed *before* running), dataset and how it was generated, procedure, metrics, results, and the commit that produced the numbers.
+**For every experiment record:** hypothesis, the bar for "supported" (set in Section \ref{sec:rq-criteria}; quote it, never change it after running), dataset and how it was generated, procedure, metrics, results, and the commit that produced the numbers.
 
 **Shared dataset:** one synthetic set of regulated-domain conversations (insurance first; banking and healthcare samples) in `experiments/data/`, annotated for the needs of each experiment. Never real customer data.
 :::
@@ -82,5 +82,5 @@
 **[EXPERIMENT REQUIRED]**
 
 ::: guide
-One table: each hypothesis, its pre-committed bar, the result, and whether it is supported, partly supported or not supported. Chapter \ref{sec:discussion} interprets it.
+One table: each hypothesis, its bar from Section \ref{sec:rq-criteria}, the result, and whether it is supported, partly supported or not supported. Chapter \ref{sec:discussion} interprets it.
 :::

@@ -2,6 +2,12 @@
 
 Newest first. One entry per milestone or notable decision.
 
+## 2026-12-09 — Success criteria set before any experiment
+
+- Chapter 3 reviewed and reworded by the author, including T5 (tool use versus the data boundary) and requirement R9.
+- Success criteria for H1, H2, H2b, H3 and H4 added to Chapter 3 (*Success criteria*) and to each experiment's README. No experiment has been run. These criteria may only change before the experiment that tests them, in a dated commit with a reason.
+- Tool use is a separate Experiment E. Chapters 4–14 outlines aligned with Chapters 1–3.
+
 ## 2026-12-07 — Abstract written
 
 - Abstract rewritten in the author's own words, replacing the AI-assisted draft. It frames the problem through enterprise GenAI adoption and ROI, places CareVoiceOS Next as the case, and describes layered PII redaction on the device and along the server-side flow.

@@ -103,9 +103,21 @@ The thesis asks four questions. Each comes with a hypothesis that the experiment
 | RQ3 | \ref{sec:output-governance} | C | R5 |
 | RQ4 | \ref{sec:architecture}, \ref{sec:experiments} | A, D | R7, R8 |
 
-::: guide
-Decide, before running the experiments, what result would count as *supporting* each hypothesis, for example "task success within 5 points of full history" for H1. Writing the bar down now, and committing it, is part of the public record and protects you against fitting the bar to the results later.
-:::
+### Success criteria {#sec:rq-criteria}
+
+The criteria below were set before any experiment was run, and committed to the public repository of this thesis on 9 December 2026. A hypothesis is *supported* when all of its criteria are met, *partly supported* when some are met, and *not supported* otherwise; partial results are reported as such and not rounded up. A criterion may only be changed before the experiment that tests it is run, in a separate dated commit that states the reason.
+
+| Hypothesis | Supported if | Also reported |
+|---|---|---|
+| H1 | Context strategy (iii), on-device facts plus recent turns, achieves task success no more than 5 percentage points below full history (lower bound of the 95% confidence interval), at no more than 50% of full history's token cost; and no conversational content is found in any backend store or log | Strategy (iii) against recent turns only; consistency errors |
+| H2 | For structured identifiers with valid check digits, recall is 100% on plain cases and at least 95% on adversarial cases, for both rules-only and hybrid detection; for names, addresses and free-text health details, the hybrid's recall is at least 15 points above rules-only; and the hybrid's precision on structured identifiers is no more than 2 points below rules-only | Precision, recall and F1 per entity type; English and Traditional Chinese separately |
+| H2b | For show-only requests, device-side system actions place zero sensitive entities in the model's context, with task success no more than 5 points below model-executed tools; for reason-over-data requests, reduced and redacted tool results cut the sensitive entities reaching the model by at least 80% against unredacted results, with task success no more than 10 points lower | Requests that system actions cannot complete |
+| H3 | Each tier stays within an illustrative risk limit (Tier 1 at most 5%, Tier 2 at most 2%, Tier 3 at most 0.5% unsafe accepted answers, upper bound of the 95% confidence interval), and overall coverage is at least 15 points higher than a single threshold strict enough for Tier 3 applied to all tiers | Risk–coverage curve and knee point per tier |
+| H4 | On mid-range iOS and Android devices, the on-device stages (redaction, context assembly and restoring surrogates) together take at most 150 ms at p95 and at most 10% of median end-to-end latency, with on-device models of at most 25 MB | Latency per stage at p50 and p95; memory use |
+
+The risk limits in H3 are illustrative. As Section \ref{sec:problem-dilemma} explains, the acceptable risk for each tier is a decision for the organisation and its regulator; the experiment tests whether tiering can meet a given set of limits, not what the limits should be.
+
+*Procedure fixed in advance.* Each condition is run at least three times, because model outputs vary between runs, and confidence intervals are computed by bootstrap resampling. Dataset sizes follow from the criteria. When no failures are observed in $n$ trials, the 95% upper bound on the true failure rate is approximately $3/n$ (the "rule of three"), so showing that Tier 3 stays within 0.5% requires at least about 600 accepted Tier 3 answers with none unsafe. If a test set of that size cannot be labelled, the Tier 3 limit used in the experiment is raised (for example to 1%, which requires about 300) in a dated commit before the experiment is run, and the change is reported.
 
 ## Assumptions and scope {#sec:problem-scope}
 
