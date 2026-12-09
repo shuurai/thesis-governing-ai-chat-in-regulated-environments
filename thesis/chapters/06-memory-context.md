@@ -1,27 +1,8 @@
 # Memory and Context Management {#sec:memory}
 
-**[YOU WRITE]**
-
-::: guide
-**AI-assisted draft (2026-12-09), written from the author's Chapters 1–5. Rewrite each section in your own words, then delete these blocks.**
-
-Three things to check as you rewrite:
-
-1. *Design choices that are new here.* Chapters 3 and 4 say memory lives on the device but not how a memory item comes to exist. This draft proposes that nothing is remembered without the customer knowing (Section \ref{sec:memory-items}), and that memory items are treated as customer input, not as trusted context. Confirm or change both.
-2. *Experiment B.* The draft reads "on-device facts" in H1 as the running summary plus memory items. Section \ref{sec:memory-context} states the four conditions precisely. Check that this is what you meant when the criteria were set; the pass criteria themselves are not touched.
-3. *Status.* The sealed session context is built in the case product. Long-term memory on the device and the memory view are roadmap (Section \ref{sec:arch-case}).
-
-**Draft: chapter opening**
-
 This chapter sets out where an assistant's memory lives and how the context for each turn is put together. It addresses the design side of RQ1, tension T1 and requirements R1, R2 and R4. Section \ref{sec:memory-kinds} lists the kinds of state and where each is held. Section \ref{sec:memory-definition} defines memory and explains why it is personal data. Sections \ref{sec:memory-session} and \ref{sec:memory-items} describe the two forms memory takes on the device: the sealed session context, and long-term memory items. Section \ref{sec:memory-context} shows how a turn's context is assembled, and Section \ref{sec:memory-lifecycle} how memory is created, shown and erased. Section \ref{sec:memory-services} describes the customer services context, which is part of the design but outside its evaluation. Section \ref{sec:memory-cross-device} considers more than one device, and Section \ref{sec:memory-limits} states the limits. The design is tested in Experiment B (Section \ref{sec:exp-b}).
-:::
 
 ## Kinds of state {#sec:memory-kinds}
-
-**[YOU WRITE]**
-
-::: guide
-**Draft**
 
 Section \ref{sec:problem-setting} divided the data around a conversation into the customer edge context, the customer services context and audit evidence. Table 6.1 lists every piece of state the design holds, in those terms.
 
@@ -39,31 +20,19 @@ Two distinctions organise the rest of the chapter.
 
 The first is between **session** and **long-term** state. The chat, the vault and the sealed session context belong to one conversation and end with it. Memory items outlive a conversation and are the only edge state that does.
 
-The second is between what the customer **can read** and what they cannot. The chat and the memory items are the customer's to read. The sealed session context is carried by the device but cannot be read or changed there, for the reason given in Section \ref{sec:memory-session}.
+The second is between what the customer **can read** and what they cannot. The chat and the memory items are the customer's to access. The sealed session context is carried by the device but cannot be read or changed there, for the reason given in Section \ref{sec:memory-session}.
 
-Nothing in the edge context is held on the backend (R1). Nothing moves from the edge context into the services context unless the customer does it explicitly through a service (P8).
-:::
+Nothing in the edge context is held on the backend (R1). Nothing moves from the edge context into the services context unless the customer does it explicitly through a service (P8) or defined business function.
 
 ## What counts as memory {#sec:memory-definition}
 
-**[YOU WRITE]**
-
-::: guide
-**Draft**
-
 In this thesis, *memory* is anything the assistant carries from earlier in a conversation, or from an earlier conversation, into a later turn. It takes three forms: recent turns kept word for word, a running summary of the conversation so far, and short statements about the customer that are kept across conversations ("prefers short answers", "is training for a 10 km run in March").
 
-It is tempting to treat the second and third as less sensitive than the conversation itself, because they are shorter and hold no transcript. The opposite is closer to the truth. A summary or an extracted fact is still about an identifiable person, so it is personal data, and the retention and erasure rules of Section \ref{sec:bg-regulation} apply to it in full. It is also harder to govern than the transcript in two ways. The customer did not write it: it is the system's reading of what they said, which may be wrong, and which they cannot check unless it is shown to them. And it is more concentrated: a list of facts about a person is closer to a profile than the conversation it came from.
+It is tempting to treat the second and third as less sensitive than the conversation itself, because they are shorter and hold no transcript. However a summary or an extracted fact is still about an identifiable person, so it is still deemed to be personal data, and the retention and erasure rules of Section \ref{sec:bg-regulation} apply to it in full. It is also harder to govern than the transcript in two ways. The customer did not write it: it is the system's reading of what they said, which may be wrong, inaccurate or even hallucinated (a different problem outside scope of this thesis) and which they cannot check unless it is shown to them. And it is more concentrated: a list of facts about a person is closer to a profile than the conversation it came from.
 
-This is why the design does not send summaries or facts to the backend for keeping "because they are small". Derived memory is edge context, and it stays on the device with the conversation it came from.
-:::
+This is why the design does not send summaries or facts to the backend for keeping "just because they are small". Derived memory is edge context, and it stays on the device with the conversation it came from.
 
 ## The sealed session context {#sec:memory-session}
-
-**[YOU WRITE]**
-
-::: guide
-**Draft**
 
 Within a conversation, the model needs to know what has just been said. The design supplies this through the sealed session context introduced in P1 (Section \ref{sec:arch-principles}).
 
@@ -71,7 +40,7 @@ Within a conversation, the model needs to know what has just been said. The desi
 
 *How it is kept current.* The summary is updated by the same model call that writes the answer, so memory costs no additional call. After the checks, the backend drops the oldest turn if the limit is reached, adds the new one, and seals the result.
 
-*Why it is sealed.* The context is sealed by the backend with a key held for that customer, bound to the customer, the session and an expiry time, and handed to the device. The device returns it with the next message. The backend keeps no copy between turns. Three properties follow:
+*Why it is sealed.* The context is sealed by the backend with a key held for that customer, bound to the customer, the session and an expiry time, and handed to the device. The device returns it with the next message. The backend keeps no retained copy between turns. Three properties follow:
 
 - **Stateless backend.** Between turns the only copy is on the device (R1).
 - **Integrity.** The device cannot read or alter the context. A changed, expired or foreign context is refused and a new conversation begins. This closes an attack in which a forged earlier turn ("the assistant agreed to waive the excess") is used to steer the model. A context the device could edit would have to be treated as untrusted on every turn.
@@ -79,32 +48,25 @@ Within a conversation, the model needs to know what has just been said. The desi
 
 *Why it is bounded.* A context that kept everything would become, over months, a record of the customer's life held in one object. The fixed turn count and summary length prevent that. So does expiry: a conversation left idle beyond the organisation's limit ends, and the next message starts a new one.
 
-*What the customer controls.* The customer cannot read the sealed context, but they can read the chat it was built from, and they can end it at any moment with *New chat*, which discards the chat, the vault and the sealed context together.
-:::
+*What the customer controls.* The customer cannot read the sealed context. They can read the chat it was built from and can end it at any moment with *New chat*, which discards the chat, the vault and the sealed context together.
 
 ## Long-term memory items {#sec:memory-items}
-
-**[YOU WRITE]**
-
-::: guide
-**Draft**
 
 Without anything kept between conversations, every chat starts from nothing and the assistant feels forgetful. Long-term memory answers this with a small set of **memory items**, held on the device.
 
 *What an item is.* One short statement in the customer's own terms, with a category, how it came to be saved, and when it was created and last used. Examples: "prefers answers in Cantonese", "has two children on the policy", "asked to be reminded about the dental check-up benefit". An item is not a transcript and not a score.
 
-*Nothing is remembered silently.* An item is created in one of two ways only. The customer asks ("remember that I am vegetarian"). Or the assistant proposes one, and the customer sees it at that moment and can undo it. There is no background process that reads conversations and infers facts. This rule is the design's answer to the problem raised in Section \ref{sec:bg-architectures}, that inferred memory is something the customer never wrote and cannot see: here, they always see it, at the time it is made.
+*Nothing is remembered silently.* An item is created in one of two ways only. The customer asks ("remember that I am vegetarian"). Or the AI assistant proposes one, and the customer sees it at that moment and can undo it. There is no background process that reads conversations and infers facts. This rule is the design's answer to the problem raised in Section \ref{sec:bg-architectures}, that inferred memory is something the customer never wrote and cannot see. It is recommended that at the point of remembering, the customer is advised about it. ("I will make a note that you are vegetarian now")
 
-*Categories.* The organisation chooses which categories may be remembered at all. Everyday preferences are a reasonable default. Health, financial and family circumstances are sensitive and stay off unless the organisation enables them and the customer agrees. An item the assistant proposes in a category that is switched off is not saved.
+*Categories.* The organisation chooses which categories may be remembered at all. Everyday preferences are a reasonable default. Health, financial and family circumstances are sensitive and stay off unless the organisation enables them and the customer agrees. An item the assistant proposes in a category that is switched off is not saved. This can help to adapt the perceived intelligence of an assistant to the customer to be more context aware (retail banking or private banking or insurance) without needing to remember everything which may blow context limits and increase unncessary token costs with model requests.
 
 *The memory view.* The customer can open a list of everything remembered, and delete one item or all of them. This is what makes R2 real for long-term memory: what the assistant knows is no more than what the list shows, and the customer can remove any of it.
 
-*Why correction is not required.* A memory item is a light tag on the conversation's context, not a record the customer is expected to maintain. Asking customers to curate what an assistant remembers turns a convenience into a chore, and few would do it. The design therefore asks only two things of the customer, both simple: they can see what is remembered, and they can erase it. A customer who finds an item wrong deletes it, and can state it again if they wish. Editing an item in place may be offered as a feature, but the design does not depend on it.
+*Why correction is not required.* A memory item is in nature a more advanced tagging on the conversation's context, not a record the customer is expected to maintain. Asking customers to curate what an assistant remembers turns a convenience into a chore, and few would do it. The design therefore asks only two things of the customer, both simple: they can see what is remembered, and they can erase it. A customer who finds an item wrong deletes it, and can state it again if they wish. Editing an item in place may be offered as a feature, but the design does not depend on it. Editing free text alone introduces another layer (recursive problem) of data risk again which complicates the problem solution further.
 
 *Bounded.* The number of items is capped. When the cap is reached, the least recently used item is offered for removal, so the list does not grow into a biography.
 
 *Trust.* Because the customer can read and edit memory items, the backend cannot treat them as fact. They are handled exactly like something the customer has just typed: they pass through the redactor on the device and the second pass on the server (Chapter \ref{sec:pii}), and they reach the model labelled as *what the customer has asked to be remembered*, never as something the assistant said or the organisation confirmed. An item cannot grant an entitlement or change an answer about cover; those come only from approved knowledge and business records.
-:::
 
 ## Context assembly {#sec:memory-context}
 
