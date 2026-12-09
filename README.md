@@ -15,11 +15,11 @@ A thesis written in the open. This repository is the public record of the work: 
 |---|---|---:|---:|---:|---:|---|
 | [`00-abstract.md`](thesis/chapters/00-abstract.md) | Abstract | 626 | 0 | 0 | 0 | drafted |
 | [`00a-acknowledgements.md`](thesis/chapters/00a-acknowledgements.md) | Acknowledgements | 160 | 1 | 0 | 0 | in progress |
-| [`01-introduction.md`](thesis/chapters/01-introduction.md) | Introduction | 1996 | 0 | 0 | 0 | drafted |
+| [`01-introduction.md`](thesis/chapters/01-introduction.md) | Introduction | 2084 | 0 | 0 | 0 | drafted |
 | [`02-background.md`](thesis/chapters/02-background.md) | Background and Related Work | 2250 | 0 | 0 | 0 | drafted |
 | [`03-problem-statement.md`](thesis/chapters/03-problem-statement.md) | Problem Statement and Research Questions | 3043 | 0 | 0 | 0 | drafted |
 | [`04-architecture.md`](thesis/chapters/04-architecture.md) | Proposed Architecture: Edge-First Compliant Chat Framework | 3005 | 0 | 0 | 0 | drafted |
-| [`05-pii-governance.md`](thesis/chapters/05-pii-governance.md) | PII Governance at the Inference Boundary | 0 | 6 | 0 | 1 | not started |
+| [`05-pii-governance.md`](thesis/chapters/05-pii-governance.md) | PII Governance at the Inference Boundary | 0 | 8 | 0 | 2 | not started |
 | [`06-memory-context.md`](thesis/chapters/06-memory-context.md) | Memory and Context Management | 0 | 6 | 0 | 0 | not started |
 | [`07-output-governance.md`](thesis/chapters/07-output-governance.md) | Output Governance: Accuracy, Safety and Evaluators | 6 | 5 | 1 | 0 | not started |
 | [`08-auditability.md`](thesis/chapters/08-auditability.md) | Auditability and Compliance Evidence | 0 | 5 | 0 | 0 | not started |
@@ -32,7 +32,7 @@ A thesis written in the open. This repository is the public record of the work: 
 | [`99-references.md`](thesis/chapters/99-references.md) | References | 0 | 0 | 0 | 0 | drafted |
 | [`a-deliverables.md`](thesis/appendices/a-deliverables.md) | Research Deliverables Checklist | 118 | 0 | 0 | 0 | drafted |
 | [`b-tools.md`](thesis/appendices/b-tools.md) | Open-Source Tools Referenced | 49 | 0 | 0 | 1 | not started |
-| | **Total** | **11269** | | | | **48 open markers** |
+| | **Total** | **11357** | | | | **51 open markers** |
 <!-- STATUS:END -->
 
 *Own words* excludes guide blocks, comments and markers. Refresh with `make status` (the pre-commit hook does it for you).

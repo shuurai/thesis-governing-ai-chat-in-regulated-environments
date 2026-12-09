@@ -48,6 +48,7 @@ Kept current as the thesis develops. Check your institution's rules on AI assist
 | 2026-12-09 | Claude (Anthropic) | A draft of Chapter 4 (Architecture), written from the author's Chapters 1–3 and the author's implementation work; kept in guide blocks for the author to rewrite | Final thesis prose; the design itself |
 | 2026-12-09 | Claude (Anthropic) | Figures 4.1 and 4.2 drawn in TikZ to the author's design and review (`thesis/figures/`) | The design shown |
 | 2026-12-09 | Claude (Anthropic) | Wording for the two-contexts decision (edge and services context) in Chapters 1, 3 and 4, including P8 and R10, to the author's decision; figures updated | The decision itself; review of the wording is the author's |
+| 2026-12-09 | Claude (Anthropic) | A draft of Chapter 5 (PII Governance), written from the author's Chapters 1–4, with six references checked against their sources; kept in guide blocks for the author to rewrite | Final thesis prose |
 | 2026-12-07 | AI assistant (LLM) | A sourced draft of one paragraph in Chapter 1 (the two ways the compliance tension ends), plus four bibliography entries, for the author to rewrite | The rest of the thesis |
 
 Guide blocks are removed from the final PDF, and the final build refuses to run while any `[YOU WRITE]` marker remains, so AI-drafted scaffolding cannot pass for finished text by accident.
