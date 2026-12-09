@@ -1,0 +1,28 @@
+% Shared style for thesis figures. \input by every figure in this folder.
+% Greyscale plus one accent colour, reserved for the egress boundary.
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,backgrounds,calc,fit,shapes.geometric}
+\definecolor{accent}{HTML}{1D4E89}
+\tikzset{
+  every picture/.style={font=\sffamily\footnotesize, line cap=round},
+  % a processing component
+  comp/.style={draw=black!70, fill=white, rounded corners=1.5pt, line width=0.5pt,
+    minimum height=8mm, align=center, inner sep=3pt},
+  % a component that calls the model
+  model/.style={comp, fill=black!10},
+  % a data store
+  store/.style={comp, rounded corners=0pt, cylinder, shape border rotate=90, aspect=0.12,
+    minimum height=9mm, inner sep=2pt},
+  % a party outside the organisation
+  external/.style={comp, dashed},
+  zone/.style={draw=black!30, fill=black!3, rounded corners=3pt, line width=0.4pt},
+  zonetitle/.style={font=\sffamily\small\bfseries, text=black!80},
+  flow/.style={-{Latex[length=2mm,width=1.5mm]}, line width=0.6pt, draw=black!85},
+  both/.style={{Latex[length=2mm,width=1.5mm]}-{Latex[length=2mm,width=1.5mm]}, line width=0.6pt, draw=black!85},
+  quiet/.style={-{Latex[length=1.6mm,width=1.2mm]}, line width=0.4pt, draw=black!55},
+  boundary/.style={draw=accent, dashed, line width=1pt},
+  boundarylabel/.style={font=\sffamily\footnotesize\bfseries, text=accent},
+  badge/.style={circle, draw=black, fill=white, line width=0.5pt, inner sep=0pt,
+    minimum size=4mm, font=\sffamily\scriptsize\bfseries},
+}
+\newcommand{\badge}[1]{\tikz[baseline=(b.base)]\node[badge](b){#1};}

@@ -10,6 +10,10 @@ Reference a figure from a chapter:
 
 Keep the editable source next to the export (for example `architecture.drawio` beside `architecture.pdf`) so the history shows how each figure developed.
 
+## Building the TikZ figures
+
+`architecture.tex` and `turn-sequence.tex` are TikZ sources sharing `style.tex` (greyscale, one accent colour for the egress boundary; cylinders are data stores, dashed boxes are outside the organisation). The compiled PDFs are committed, so the thesis builds without TikZ. After editing a figure, run `tools/figures.sh` (needs the TeX packages `pgf` and `standalone`).
+
 Planned:
 
 - `architecture.*` — Edge ↔ Backend ↔ LLM data flow (Chapter 4)

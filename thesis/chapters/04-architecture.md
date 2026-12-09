@@ -13,23 +13,21 @@ Three things to check as you rewrite:
 
 **Draft: chapter opening**
 
-Chapter \ref{sec:problem} stated the problem as five tensions (T1–T5) and nine requirements (R1–R9). This chapter presents the architecture proposed to meet them. Section \ref{sec:arch-overview} gives the overall picture: where each kind of data lives and what may cross the egress boundary. Section \ref{sec:arch-principles} sets out the design principles, one for each tension. Section \ref{sec:arch-components} describes the components, and Section \ref{sec:arch-flow} follows a single turn through them. Section \ref{sec:arch-requirements} maps the requirements to the components that meet them. Section \ref{sec:arch-case} states which parts are built in the case product and which are proposed. Chapters \ref{sec:pii} to \ref{sec:audit} then examine individual parts in depth.
+Chapter \ref{sec:problem} stated the problem as five tensions (T1–T5) and nine requirements (R1–R9). This chapter presents the architecture proposed to meet them. Section \ref{sec:arch-overview} gives the overall picture: where each kind of data lives and what may cross the egress boundary and the inference boundary. Section \ref{sec:arch-principles} sets out the design principles, one for each tension. Section \ref{sec:arch-components} describes the components, and Section \ref{sec:arch-flow} follows a single turn through them. Section \ref{sec:arch-requirements} maps the requirements to the components that meet them. Section \ref{sec:arch-case} states which parts are built in the case product and which are proposed. Chapters \ref{sec:pii} to \ref{sec:audit} then examine individual parts in depth.
 :::
 
 ## Overview {#sec:arch-overview}
 
 **[YOU WRITE]**
 
-<!-- Figure 4.1, when drawn:
-![Edge-first architecture: device, backend and LLM provider, with the egress boundary.](thesis/figures/architecture.pdf){#fig:architecture width=100%}
--->
+![The proposed edge-first architecture. Three zones of decreasing trust are separated by the egress boundary and the inference boundary. Numbered flows show the form in which data leaves each zone. The figure shows the proposed design; Section \ref{sec:arch-case} states which parts are built.](thesis/figures/architecture.pdf){#fig:architecture width=100%}
 
 ::: guide
-**Figure 4.1 (to draw): the architecture.** Three zones left to right: *customer's device*, *organisation's backend*, *LLM provider*. A heavy dashed line between device and backend labelled *egress boundary*; a second between backend and provider. Inside each zone, the components of Section \ref{sec:arch-components}. Label every arrow that crosses a boundary with the **form** of the data it carries (tokenised text, sealed context, proposed action, hashes), because that is the argument of the chapter. Show both tool paths from T5.
+**Figure \ref{fig:architecture}** is drawn in `thesis/figures/architecture.tex` (AI-assisted, to the author's design; rebuild with `tools/figures.sh`). Review the caption and labels.
 
 **Draft**
 
-The architecture divides the system into three zones of decreasing trust: the customer's device, the organisation's backend, and the LLM provider. The device is the only place where conversational content exists in readable form after a turn has ended. The backend processes each turn and then keeps nothing conversational. The provider sees only what the backend sends for a single inference.
+The architecture divides the system into three zones of decreasing trust: the customer's device, the organisation's backend, and LLM inference (Figure \ref{fig:architecture}). The device is the only place where conversational content exists in readable form after a turn has ended. The backend processes each turn and then keeps nothing conversational. The model sees only what the backend sends for a single inference, whether the organisation hosts it or an external service does.
 
 Table 4.1 places the four kinds of data from Section \ref{sec:problem-setting} in these zones.
 
@@ -98,7 +96,7 @@ Seven principles shape the design. The first five answer the five tensions in or
 
 *Outside*
 
-- **LLM provider.** A no-retention inference endpoint, treated as honest but curious (Section \ref{sec:problem-scope}). It receives tokenised text, slots in place of values, and reduced tool results.
+- **LLM inference.** A model endpoint, self-hosted or external, treated as honest but curious either way (Section \ref{sec:problem-scope}); an external service should offer no retention. It receives tokenised text, slots in place of values, and reduced tool results.
 - **Observability.** Traces with masked payloads and short retention, separate from the audit log.
 :::
 
@@ -106,14 +104,14 @@ Seven principles shape the design. The first five answer the five tensions in or
 
 **[YOU WRITE]**
 
-<!-- Figure 4.2, when drawn:
-![Sequence of one turn, with both tool paths.](thesis/figures/turn-sequence.pdf){#fig:turn width=100%}
--->
+![One turn through the proposed architecture. The two tool paths are optional and occur at different points: a model-executed tool before the answer is written (Path B), and a system action on the device after the reply arrives (Path A).](thesis/figures/turn-sequence.pdf){#fig:turn width=100%}
 
 ::: guide
-**Figure 4.2 (to draw): sequence diagram of one turn.** Lifelines: customer, device, API gateway, turn pipeline, LLM provider, business API, audit log. An `alt` frame for the two tool paths. Annotate each message that crosses the egress boundary with what it carries.
+**Figure \ref{fig:turn}** is drawn in `thesis/figures/turn-sequence.tex` (AI-assisted; rebuild with `tools/figures.sh`). Review the caption and labels.
 
 **Draft**
+
+Figure \ref{fig:turn} shows the sequence; the steps below follow it.
 
 Consider a customer who asks: *"Is physiotherapy covered under policy HK-482913, and how much is left this year?"*
 

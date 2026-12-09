@@ -46,6 +46,7 @@ Kept current as the thesis develops. Check your institution's rules on AI assist
 | 2026-12-09 | Claude (Anthropic) | Revised the guide outlines of Chapters 4–14 to match the author's Chapters 1–3 (outlines only, no thesis prose) | Thesis prose |
 | 2026-12-09 | Claude (Anthropic) | Proposed the success criteria for H1–H4 (Chapter 3, *Success criteria*); reviewed and confirmed by the author before commit | The decision to adopt them |
 | 2026-12-09 | Claude (Anthropic) | A draft of Chapter 4 (Architecture), written from the author's Chapters 1–3 and the author's implementation work; kept in guide blocks for the author to rewrite | Final thesis prose; the design itself |
+| 2026-12-09 | Claude (Anthropic) | Figures 4.1 and 4.2 drawn in TikZ to the author's design and review (`thesis/figures/`) | The design shown |
 | 2026-12-07 | AI assistant (LLM) | A sourced draft of one paragraph in Chapter 1 (the two ways the compliance tension ends), plus four bibliography entries, for the author to rewrite | The rest of the thesis |
 
 Guide blocks are removed from the final PDF, and the final build refuses to run while any `[YOU WRITE]` marker remains, so AI-drafted scaffolding cannot pass for finished text by accident.

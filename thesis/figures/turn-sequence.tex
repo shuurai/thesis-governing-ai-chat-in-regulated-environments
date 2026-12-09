@@ -1,0 +1,70 @@
+% Figure 4.2: sequence of one turn, with both tool paths. Build: tools/figures.sh
+\documentclass[border=4pt]{standalone}
+\input{style.tex}
+\tikzset{
+  head/.style={comp, minimum width=19mm, minimum height=9mm, font=\sffamily\scriptsize},
+  life/.style={draw=black!45, line width=0.4pt},
+  msg/.style={flow},
+  ret/.style={flow, dashed},
+  lbl/.style={font=\sffamily\scriptsize, align=center, inner sep=1.2pt, above=1pt, fill=white},
+  self/.style={draw=black!55, fill=white, line width=0.4pt, rounded corners=1pt,
+    font=\sffamily\scriptsize, align=left, inner sep=2.5pt, anchor=west},
+  frame/.style={draw=black!60, line width=0.5pt},
+  frametag/.style={draw=black!60, fill=black!8, line width=0.5pt, font=\sffamily\scriptsize\bfseries,
+    anchor=north west, inner sep=2.5pt},
+}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+% lifeline x positions
+\def\xC{0.8}\def\xD{2.9}\def\xG{5.9}\def\xP{8.5}\def\xB{11.6}\def\xA{13.8}\def\xL{16.6}
+\def\ybot{-15.9}
+
+% boundaries (behind everything)
+\begin{scope}[on background layer]
+  \draw[boundary] (4.25,0.9) -- (4.25,\ybot);
+  \draw[boundary, draw=black!45, line width=0.7pt] (15.2,0.9) -- (15.2,\ybot);
+\end{scope}
+\node[boundarylabel] at (4.25,1.15) {egress boundary};
+\node[boundarylabel, text=black!60] at (15.2,1.15) {inference boundary};
+
+% heads and lifelines
+\foreach \x/\t/\s in {\xC/Customer/comp, \xD/Device/comp, \xG/API gateway/comp, \xP/Turn pipeline/comp,
+                      \xB/Business\\systems/comp, \xA/Audit log/comp, \xL/LLM/external}
+  { \node[head, \s] at (\x,0) {\t}; \draw[life] (\x,-0.45) -- (\x,\ybot); }
+
+% 1 question
+\draw[msg] (\xC,-1.0) -- node[lbl]{question} (\xD,-1.0);
+\node[self, anchor=east] at (\xD-0.1,-1.75) {redact, tokenise;\\update vault};
+% 2 to gateway
+\draw[msg] (\xD,-2.5) -- node[lbl, pos=0.73]{tokenised text,\\sealed context} (\xG,-2.5);
+\node[self] at (\xG+0.1,-3.0) {second pass;\\count leaks};
+\draw[msg] (\xG,-3.75) -- node[lbl]{forward} (\xP,-3.75);
+\node[self] at (\xP+0.1,-4.3) {open context;\\safety rules};
+% 3 understand
+\draw[msg] (\xP,-5.2) -- node[lbl, pos=0.5]{understand: tokenised text} (\xL,-5.2);
+\draw[ret] (\xL,-5.75) -- node[lbl, pos=0.5]{route, language, search query} (\xP,-5.75);
+\node[self] at (\xP+0.1,-6.35) {rules set route and risk tier;\\retrieve approved passages, values as slots};
+% opt B
+\draw[frame] (7.3,-7.0) rectangle (14.9,-8.65);
+\node[frametag] at (7.3,-7.0) {opt};
+\node[font=\sffamily\scriptsize\itshape, anchor=north west] at (7.95,-7.0) {Path B: the answer must reason over customer data (model-executed tool)};
+\draw[msg] (\xP,-7.85) -- node[lbl]{call through tool gateway} (\xB,-7.85);
+\draw[ret] (\xB,-8.4) -- node[lbl]{declared fields only} (\xP,-8.4);
+% 4 answer
+\draw[msg] (\xP,-9.3) -- node[lbl, pos=0.5]{answer: passages, slots, reduced fields} (\xL,-9.3);
+\draw[ret] (\xL,-9.85) -- node[lbl, pos=0.5]{draft with slots; proposed action} (\xP,-9.85);
+\node[self] at (\xP+0.1,-10.45) {checks and judge by tier;\\fill slots; seal context};
+\draw[msg] (\xP,-11.35) -- node[lbl]{turn record: hashes, versions, outcome} (\xA,-11.35);
+% 5 reply
+\draw[ret] (\xP,-12.3) -- node[lbl, pos=0.245]{reply with surrogates,\\action, sealed context} (\xD,-12.3);
+\node[self, anchor=east] at (\xD-0.1,-12.9) {restore surrogates;\\store turn};
+% opt A
+\draw[frame] (2.0,-13.55) rectangle (14.9,-15.2);
+\node[frametag] at (2.0,-13.55) {opt};
+\node[font=\sffamily\scriptsize\itshape, anchor=north west, fill=white, inner sep=2pt, yshift=-1pt] at (2.7,-13.55) {Path A: the data only needs to be shown (system action on the device)};
+\draw[msg] (\xD,-14.4) -- node[lbl, pos=0.5]{request as the customer, with the real identifier} (\xB,-14.4);
+\draw[ret] (\xB,-14.95) -- node[lbl, pos=0.5]{record, for display only} (\xD,-14.95);
+% 6 show
+\draw[ret] (\xD,-15.65) -- node[lbl]{answer} (\xC,-15.65);
+\end{tikzpicture}
+\end{document}

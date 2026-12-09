@@ -4,7 +4,7 @@ Chapter \ref{sec:background} showed that each part of the problem has partial an
 
 ## Setting and definitions {#sec:problem-setting}
 
-The setting is a customer-facing chat assistant inside a regulated organisation's mobile app, for example an insurer's. Five parties are involved: the **customer**, who owns the device and the conversation; the **device** running the app; the organisation's **backend** including domain **services** and **data stores**, which holds business systems such as policies and claims; an **LLM provider**, which runs inference and may be a third party; and the **regulator**, who may ask the organisation to show how data was handled.
+The setting is a customer-facing chat assistant inside a regulated organisation's mobile app, for example an insurer's. Five parties are involved: the **customer**, who owns the device and the conversation; the **device** running the app; the organisation's **backend** including domain **services** and **data stores**, which holds business systems such as policies and claims; an **LLM inference service**, which runs the model and may be hosted by the organisation itself or provided by a third party; and the **regulator**, who may ask the organisation to show how data was handled.
 
 A **turn** is one customer message and the AI assistant's reply. Four kinds of data arise around this primitive use case:
 
@@ -120,7 +120,7 @@ The risk limits in H3 are illustrative. As Section \ref{sec:problem-dilemma} exp
 
 ## Assumptions and scope {#sec:problem-scope}
 
-*Trust assumptions.* The customer's device is trusted to hold the customer's own data; it is protected by the operating system's storage encryption and app sandbox. The backend, services and the LLM provider are treated as *honest but curious*: they follow the protocol, but anything they receive may be logged, retained or exposed, so the design minimises what they receive. The LLM provider is assumed to offer a no-retention inference endpoint, but the design does not rely on that alone.
+*Trust assumptions.* The customer's device is trusted to hold the customer's own data; it is protected by the operating system's storage encryption and app sandbox. The backend, services and the LLM inference service are treated as *honest but curious*: they follow the protocol, but anything they receive may be logged, retained or exposed, so the design minimises what they receive. This holds whoever runs the model. An external service is assumed to offer a no-retention endpoint, and a self-hosted model still has logs and operators; in neither case does the design rely on that alone.
 
 *Out of scope.* A compromised or rooted device; an attacker who already controls the customer's account; attacks on the model itself such as prompt injection, beyond the output checks of Chapter \ref{sec:output-governance}; voice input, and image input beyond conversion to text; and the training or fine-tuning of foundation models. Regulations are used to derive design constraints, not to give legal advice for any jurisdiction (Section \ref{sec:intro-objectives}).
 

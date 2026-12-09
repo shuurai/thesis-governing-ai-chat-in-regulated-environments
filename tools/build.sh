@@ -49,9 +49,14 @@ STAMP="${MODE} \\textperiodcentered{} ${REV} \\textperiodcentered{} built ${DATE
 
 # ---- Inputs: chapters in file-name order, then appendices
 printf '```{=latex}\n\\appendix\n```\n' > build/appendix-start.md
-INPUTS=(thesis/metadata.yaml thesis/chapters/*.md)
+# A blank separator goes between files, so a chapter that does not end in a
+# newline cannot swallow the next chapter's heading.
+printf '\n' > build/sep.md
+INPUTS=(thesis/metadata.yaml)
+for f in thesis/chapters/*.md; do INPUTS+=("$f" build/sep.md); done
 if compgen -G "thesis/appendices/*.md" >/dev/null; then
-  INPUTS+=(build/appendix-start.md thesis/appendices/*.md)
+  INPUTS+=(build/appendix-start.md)
+  for f in thesis/appendices/*.md; do INPUTS+=("$f" build/sep.md); done
 fi
 
 # ---- Citations: --citeproc on pandoc >= 2.11, pandoc-citeproc filter before that

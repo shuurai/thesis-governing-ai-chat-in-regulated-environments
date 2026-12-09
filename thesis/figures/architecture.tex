@@ -1,0 +1,80 @@
+% Figure 4.1: edge-first architecture. Build: tools/figures.sh
+\documentclass[border=4pt]{standalone}
+\input{style.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+% ---- zones
+\begin{scope}[on background layer]
+  \node[zone, fit={(0,1.2) (3.6,9.6)}, inner sep=0pt] (zdev) {};
+  \node[zone, fit={(5.0,1.2) (13.5,9.6)}, inner sep=0pt] (zbe) {};
+  \node[zone, fit={(14.7,1.2) (17.6,9.6)}, inner sep=0pt] (zllm) {};
+\end{scope}
+\node[zonetitle] at (1.8,9.9) {Customer's device};
+\node[zonetitle] at (9.25,9.9) {Organisation's backend};
+\node[zonetitle] at (16.15,9.9) {LLM inference};
+
+% ---- boundaries
+\draw[boundary] (4.3,0.9) -- (4.3,10.2);
+\node[boundarylabel] at (4.3,10.45) {egress boundary};
+\draw[boundary, draw=black!45, line width=0.7pt] (14.1,0.9) -- (14.1,10.2);
+\node[boundarylabel, text=black!60] at (14.1,10.45) {inference boundary};
+
+% ---- device
+\node[store, minimum width=30mm] (chat)   at (1.8,8.5) {Chat store};
+\node[comp,  minimum width=30mm] (redact) at (1.8,7.3) {Redactor};
+\node[store, minimum width=30mm] (vault)  at (1.8,6.1) {Token vault};
+\node[comp,  minimum width=30mm] (carry)  at (1.8,4.9) {Context carrier};
+\node[store, minimum width=30mm] (memory) at (1.8,3.7) {Memory store and view};
+\node[comp,  minimum width=30mm] (action) at (1.8,2.1) {Action handler};
+\draw[quiet] (chat) -- (redact);
+\draw[quiet, {Latex[length=1.6mm,width=1.2mm]}-{Latex[length=1.6mm,width=1.2mm]}] (redact) -- (vault);
+
+% ---- backend: gateway
+\node[comp, minimum width=15mm, minimum height=52mm] (gw) at (5.9,6.4) {};
+\node[align=center] at (5.9,7.9) {API\\gateway};
+\node[align=center, font=\sffamily\scriptsize, text=black!65] at (5.9,5.9) {authenticate\\[3pt]second\\redaction\\pass\\[3pt]count\\leaks};
+
+% ---- backend: turn pipeline
+\node[comp, minimum width=28mm, minimum height=56mm, fill=black!1] (pipe) at (8.5,6.2) {};
+\node[font=\sffamily\footnotesize\bfseries] at (8.5,8.7) {Turn pipeline};
+\foreach \y/\t/\s in {8.05/Safety rules/comp, 7.35/Understand/model, 6.65/Route and tier/comp,
+                      5.95/Retrieve/comp, 5.25/Answer/model, 4.55/Check/comp, 3.85/{Fill, seal, record}/comp}
+  \node[\s, minimum width=24mm, minimum height=5.5mm, font=\sffamily\scriptsize] at (8.5,\y) {\t};
+
+% ---- backend: supporting components
+\node[store, minimum width=23mm] (know)  at (11.75,8.3) {Knowledge\\and facts};
+\node[comp,  minimum width=23mm] (tools) at (11.75,7.0) {Tool registry\\and gateway};
+\node[comp,  minimum width=23mm] (eval)  at (11.75,5.8) {Evaluators};
+\node[comp,  minimum width=23mm] (keys)  at (11.75,4.75) {Key service};
+\node[store, minimum width=23mm] (audit) at (11.75,3.6) {Audit log};
+\foreach \n in {know,tools,eval,keys,audit}
+  \draw[quiet] (pipe.east |- \n) -- (\n.west);
+
+\node[comp, minimum width=56mm] (biz) at (10.05,2.1) {Business systems\\[-1pt]{\scriptsize\color{black!65}policy, claims, payments}};
+
+% ---- inference
+\node[external, minimum width=24mm, minimum height=14mm] (llm) at (16.15,6.4) {Model\\endpoint\\[2pt]{\scriptsize\color{black!65}self-hosted or external}};
+
+% ---- flows
+\draw[flow] (redact.east) -- (gw.west |- redact) node[badge, pos=0.5] {1};
+\draw[flow] (gw.west |- carry) -- (carry.east) node[badge, pos=0.5] {2};
+\draw[quiet, {Latex[length=1.6mm,width=1.2mm]}-{Latex[length=1.6mm,width=1.2mm]}, draw=black!85] (gw.east |- 0,6.4) -- (pipe.west |- 0,6.4);
+\draw[both] (pipe.north) -- (8.5,9.3) -- (16.15,9.3) node[badge, pos=0.76] {3} -- (llm.north);
+\draw[both] (action.east) -- (biz.west) node[badge, pos=0.27] {4};
+\draw[both] (tools.east) -- (13.2,7.0) -- (13.2,2.1) node[badge, pos=0.86] {5} -- (biz.east);
+\node[badge] at (10.25,3.6) {6};
+
+% ---- legend
+\node[anchor=north west, align=left, text width=17.2cm, font=\sffamily\scriptsize, inner sep=0pt] at (0,0.65) {%
+\begin{tabular}{@{}l@{\ \,}p{7.9cm}@{\quad}l@{\ \,}p{7.9cm}@{}}
+\badge{1} & Tokenised message, with the sealed session context from the previous turn &
+\badge{4} & System action: request made as the customer with the real identifier; the record returns for display only and never reaches the model \\[9pt]
+\badge{2} & Reply with surrogates, proposed system actions and the newly sealed context &
+\badge{5} & Model-executed tool: only the fields declared as visible to the model \\[9pt]
+\badge{3} & To the model: tokenised text, labelled slots in place of values, declared tool fields. Back: a draft answer &
+\badge{6} & Turn record: hashes, identifiers, versions and outcome; no conversational content \\
+\end{tabular}};
+
+\end{tikzpicture}
+\end{document}
