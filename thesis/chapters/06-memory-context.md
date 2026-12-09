@@ -121,7 +121,7 @@ Table 6.3 shows what happens to each piece of edge state at each event.
 
 ## The customer services context {#sec:memory-services}
 
-The edge context holds what the customer has told the assistant. It does not hold what the organisation's services already know: which products the customer has, what they have used, which preferences they have saved in the app. A useful assistant needs some of that too. The design supplies it through the customer services context, under requirement R10. This thesis describes it and does not evaluate it (Section \ref{sec:problem-scope}).
+The edge context holds what the customer has told the assistant. It does not hold what the organisation's services already know: which products the customer has, what they have used, which core business logic preferences they have saved in the app. A useful assistant needs some of that too. The design supplies it through the customer services context, under requirement R10. This thesis describes it and does not evaluate it (Section \ref{sec:problem-scope}).
 
 *What reaches the model.* A short note about the customer, a few sentences long, written ahead of time and not during the turn. It is built only from items of service data that the organisation's data governance has approved for AI use, within the data class each service has declared, and only while the customer's consent holds. It carries no identifiers and no exact values.
 
@@ -131,36 +131,26 @@ The edge context holds what the customer has told the assistant. It does not hol
 
 ## More than one device {#sec:memory-cross-device}
 
-**[YOU WRITE]**
-
-::: guide
-**Draft**
-
 Each device has its own edge context. A customer who uses a phone and a tablet has two chats and two sets of memory items, and neither knows about the other.
 
-What matters here is the customer's *personal* preferences: things about themselves that shape how they want to be served, such as the language in which they prefer to consult a clinician, or a dietary requirement. These are not app settings. A setting such as a notification choice is routinely kept across devices already, says little about the person, and is not the concern of this section. A personal preference arises in conversation, can be sensitive, and is edge context by default: a memory item on the device where it was said.
+Some AI tools on the market like Workbuddy, Muse, Cursor has agentic modes that share conversation history exactly across different devices as for developers it is much more convenient to be able to resume work on a new device that was paused on the other. For the edge first architecture it is not designed for these scenarios. Needless to say, convenience of such nature is definitely less prioritized than the importance of data boundaries that this architecture mandates.
+
+What matters here is the customer's *personal* preferences: things about themselves that shape how they want to be served, such as any personal needs in which they prefer to consult a clinician, or a dietary requirement. These are not app settings. A setting such as a notification choice is routinely kept across devices already as part of app settings, says little about the person, and is not the concern of this section. A personal preference arises in conversation, can be sensitive, and is edge context by default.
 
 The design's answer for carrying such a preference across devices is the bridge of P8. If it should follow the customer everywhere, the customer saves it explicitly in a service. It is then a service record: held by the organisation under that service's data class and the customer's consent, and available on every device through the services context. The step is explicit, and the customer takes it knowingly.
 
 Synchronising the edge context itself between devices is possible without giving the backend a readable copy, if it is encrypted with a key that only the customer's devices hold. The backend would then store data it cannot open. This adds key management and recovery problems that are outside the scope of this thesis, and it is left to future work (Chapter \ref{sec:future}).
-:::
 
 ## Limitations {#sec:memory-limits}
-
-**[YOU WRITE]**
-
-::: guide
-**Draft**
 
 *The backend sees the context during a turn.* Keeping nothing between turns is not the same as seeing nothing. On each turn the backend opens the sealed context and reads the tokenised recent turns and summary. R1 is a statement about retention, and the trust assumption of Section \ref{sec:problem-scope} still applies during the turn.
 
 *Bounded memory forgets.* Detail from early in a long conversation survives only as far as the summary preserves it. Experiment B measures what that costs.
 
-*The summary can be wrong.* It is written by the model, and the customer cannot read it. Its influence is limited by its size, by the checks on every answer (Chapter \ref{sec:output-governance}), and by the fact that it cannot supply figures, which come only as slots.
+*The summary can be wrong.* It is written by the model, and the customer cannot read it. Its influence is limited by its size, by the checks on every answer (Chapter \ref{sec:output-governance}), and by the fact that it cannot hold numeric figures that allow zero room for error.
 
 *The summary itself is not shown.* R2 asks that the customer can see and erase what the assistant remembers. For the session, what is remembered is derived entirely from the chat the customer can read, and it is erased with that chat. The running summary inside the sealed context is a working copy of that chat and is not shown separately. Showing it would require either trusting the device with it or keeping a second, readable copy.
 
-*Memory is lost with the device.* Section \ref{sec:memory-lifecycle} argues this is acceptable. Some customers will not agree.
+*Memory is lost with the device.* Section \ref{sec:memory-lifecycle} argues this is acceptable. Some customers will not agree which is the convenience shortfall mentioned above.
 
-*Customer-visible memory is not complete transparency.* The memory view shows the items. It does not show the services context note, which is governed, and disclosed, through the organisation's existing data-rights process.
-:::
+*Customer-visible memory and context are not completely transparency.* The memory view shows the items. It does not store the services context note, which is governed, and disclosed, through the organisation's existing data-rights process. Product feature may provide the ability for customers to view service context data through pre-approved interfaces and methods.
