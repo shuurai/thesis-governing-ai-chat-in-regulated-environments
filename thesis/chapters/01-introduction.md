@@ -209,8 +209,6 @@ insurance platform, with comparative sketches for retail banking and healthcare.
 
 ## Thesis structure {#sec:intro-structure}
 
-**[YOU WRITE]**
-
 ::: guide **Draft** (revise once the chapters are written)
 
 Chapter \ref{sec:background} reviews the regulatory landscape, existing
