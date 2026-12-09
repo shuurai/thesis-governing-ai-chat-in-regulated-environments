@@ -3,7 +3,19 @@
 **[EXPERIMENT REQUIRED]** You design and execute these. Code, data and results live in `experiments/`; this chapter reports them.
 
 ::: guide
-Critical for thesis credibility. For every experiment record: hypothesis, dataset (and how it was generated), procedure, metrics, results, and the commit that produced the numbers.
+**One hypothesis, one experiment.** Each experiment tests one hypothesis from Section \ref{sec:rq}, so results stay clean and can be reported separately:
+
+| Experiment | Hypothesis | Research question | Requirements |
+|---|---|---|---|
+| A: PII redaction | H2 | RQ2 | R3 |
+| B: Context assembly | H1 | RQ1 | R1, R4 |
+| C: Threshold calibration (core) | H3 | RQ3 | R5 |
+| D: End-to-end latency | H4 | RQ4 | R7 |
+| E: Tool use and the data boundary | H2b | RQ2 | R9 |
+
+**For every experiment record:** hypothesis, the bar for "supported" (decided and committed *before* running), dataset and how it was generated, procedure, metrics, results, and the commit that produced the numbers.
+
+**Shared dataset:** one synthetic set of regulated-domain conversations (insurance first; banking and healthcare samples) in `experiments/data/`, annotated for the needs of each experiment. Never real customer data.
 :::
 
 ## Experiment A: PII redaction effectiveness {#sec:exp-a}
@@ -11,9 +23,10 @@ Critical for thesis credibility. For every experiment record: hypothesis, datase
 **[EXPERIMENT REQUIRED]** **[DATA / SOURCE NEEDED]**
 
 ::: guide
-- *Dataset:* synthetic regulated-domain conversations (insurance / finance / healthcare), including adversarial examples (zero-width characters, cross-turn entity references, obfuscated identifiers). You generate or curate it.
-- *Baseline:* regex only. *Proposed:* hybrid (regex + on-device NER).
-- *Metrics:* precision, recall, F1 per entity type; false-positive rate; latency (p50/p95 on device).
+- *Hypothesis:* H2.
+- *Dataset:* synthetic conversations with planted identifiers that pass their check digits (cards, IBANs, HKIDs, policy numbers), names, addresses and health details, in English and Traditional Chinese; adversarial cases (zero-width characters, spaced-out digits, cross-turn references, obfuscated identifiers).
+- *Conditions:* rules only (baseline) vs rules plus on-device NER (proposed); candidate NER models compared.
+- *Metrics:* precision, recall and F1 per entity type; false-positive rate; on-device latency per message (p50/p95) and model size.
 :::
 
 ## Experiment B: Context assembly strategies {#sec:exp-b}
@@ -21,9 +34,10 @@ Critical for thesis credibility. For every experiment record: hypothesis, datase
 **[EXPERIMENT REQUIRED]**
 
 ::: guide
-- *Compare:* (i) full history to the LLM, (ii) recent-N turns only, (iii) on-device extracted facts + recent turns, (iv) no memory.
-- *Task:* multi-turn intent accuracy, factual consistency, response relevance.
-- *Metrics:* task success rate, hallucination rate, response latency, token cost.
+- *Hypothesis:* H1.
+- *Conditions:* (i) full history to the model, (ii) recent turns only, (iii) on-device extracted facts plus recent turns, (iv) no memory. All inputs redacted as in the proposed design.
+- *Tasks:* multi-turn conversations where later turns depend on earlier ones.
+- *Metrics:* task success rate, factual consistency with earlier turns, unsupported claims, token cost, latency.
 :::
 
 ## Experiment C: Evaluator threshold calibration (core) {#sec:exp-c}
@@ -31,15 +45,14 @@ Critical for thesis credibility. For every experiment record: hypothesis, datase
 **[EXPERIMENT REQUIRED]** **[DATA / SOURCE NEEDED]**
 
 ::: guide
-- Three intent tiers: Tier 1 informational, Tier 2 action-routing, Tier 3 transactional / high-risk.
-- Per tier, vary the evaluator pass threshold (e.g. 70, 80, 85, 90, 95, 100%).
-- Measure safety violation rate (ground-truth labels) vs. response quality score (human or LLM-judge rated naturalness/helpfulness).
-- Goal: identify the **knee point** where safety is acceptable and generative quality does not collapse.
-- Needs an annotated test set with safety labels and quality ratings.
-:::
-
-::: guide
-**Candidate addition: tool use and the data boundary (H2b, from T5 in Chapter \ref{sec:problem}).** Either extend Experiment B or add a separate experiment. For requests that need business data (e.g. "what does my policy cover?"), compare (i) model-executed tools with unredacted results, (ii) model-executed tools with redacted or reduced results, and (iii) device-side system actions. Measure task success, the personal data reaching the model (count of sensitive entities in model context), and latency, broken down by kind of request (show only vs reason over the data).
+- *Hypothesis:* H3.
+- *Tiers:* Tier 1 informational, Tier 2 action-routing, Tier 3 transactional / high-risk (Section \ref{sec:og-risk}).
+- *Procedure:* per tier, vary the evaluator's acceptance threshold $\tau$ (e.g. the judge's minimum score, with rule checks always required). For each value, measure:
+  - *risk* $R_k(\tau)$: share of accepted answers that are unsafe, against ground-truth labels;
+  - *coverage* $C_k(\tau)$: share of turns answered generatively rather than by a fallback (Section \ref{sec:og-fallbacks});
+  - quality of accepted answers (naturalness, helpfulness), rated by humans on a sample and by a judge model on the rest.
+- *Output:* a risk–coverage curve per tier, the knee point, and $\tau^*_k$ for a few illustrative values of $r^*_k$. Compare with a single threshold strict enough for Tier 3 applied to all tiers.
+- *Needs:* an annotated test set with safety labels and quality ratings; an annotation guide; agreement between annotators.
 :::
 
 ## Experiment D: End-to-end latency and feasibility {#sec:exp-d}
@@ -47,6 +60,27 @@ Critical for thesis credibility. For every experiment record: hypothesis, datase
 **[EXPERIMENT REQUIRED]** **[DATA / SOURCE NEEDED]**
 
 ::: guide
-- Total latency: on-device redaction + context assembly + network + LLM inference.
-- Representative iOS and Android devices (name model, OS version, runtime).
+- *Hypothesis:* H4.
+- *Measured:* latency per stage (on-device redaction, context assembly, network, model inference, evaluators, restoring surrogates) and end to end, p50 and p95.
+- *Devices:* representative mid-range iOS and Android devices; name model, OS version and runtime (Core ML, LiteRT, ONNX Runtime).
+- Also report memory use and app-size cost of the on-device models.
+:::
+
+## Experiment E: Tool use and the data boundary {#sec:exp-e}
+
+**[EXPERIMENT REQUIRED]**
+
+::: guide
+- *Hypothesis:* H2b (from T5, Section \ref{sec:problem-dilemma}).
+- *Requests:* that need business data, split into *show-only* ("show my policy") and *reason-over-data* ("how much physiotherapy is left?"); a synthetic policy API with fake records.
+- *Conditions:* (i) model-executed tool with unredacted results (baseline), (ii) model-executed tool with reduced and redacted results, (iii) device-side system action.
+- *Metrics:* task success; personal data reaching the model (count of sensitive entities in the model's context, by type); latency; broken down by kind of request.
+:::
+
+## Summary of results {#sec:exp-summary}
+
+**[EXPERIMENT REQUIRED]**
+
+::: guide
+One table: each hypothesis, its pre-committed bar, the result, and whether it is supported, partly supported or not supported. Chapter \ref{sec:discussion} interprets it.
 :::

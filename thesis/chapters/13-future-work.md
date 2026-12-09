@@ -3,8 +3,13 @@
 **[YOU WRITE]**
 
 ::: guide
-- Multi-modal PII (images, voice) redaction at the edge.
-- Cross-device memory synchronisation with user-controlled encryption.
-- Automated regulator-report generation from the audit chain.
-- Adaptive evaluator thresholds that adjust to real-time risk scoring.
+Keep each item tied to a limitation or open point found earlier, so future work reads as a consequence of this thesis rather than a wish list.
+
+- **Voice input**, and image input beyond conversion to text, with redaction on the device (out of scope per Section \ref{sec:intro-objectives}).
+- **Cross-device memory** with keys only the customer holds (if not covered in Section \ref{sec:memory-cross-device}).
+- **A fine-tuned on-device PII model for insurance**, including Traditional Chinese and insurance-specific labels (policy, claim, beneficiary), trained on synthetic and approved data only.
+- **Adaptive thresholds** that adjust to real-time risk signals, and how to keep them auditable.
+- **Regulator reporting generated from the audit trail.**
+- **Mapping to the Insurance Authority's AI governance framework** once published [@ia-ai-news2026].
+- **Evaluation on real usage** under a governed research protocol, to test the external validity limits in Chapter \ref{sec:threats}.
 :::

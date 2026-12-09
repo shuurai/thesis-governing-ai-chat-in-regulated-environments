@@ -112,7 +112,7 @@ The thesis asks four questions. Each comes with a hypothesis that the experiment
 
 - *H2:* A hybrid redactor, combining deterministic rules with check digits and a small quantised NER model, detects more sensitive entities than rules alone, particularly names, addresses and free-text health details, without a meaningful loss of precision on structured identifiers.
 - *H2b:* For requests that need business data, routing them as device-side system actions keeps that data entirely out of the model's context while completing the task about as often as model-executed tools with redacted results; model-executed tools remain necessary for requests where the answer depends on reasoning over the data.
-- *Tested by:* Experiment A, per-entity precision, recall and F1, including adversarial cases (Section \ref{sec:exp-a}). H2b needs a tool-use extension: compare task success and the personal data reaching the model under the two patterns, by kind of request. *[Decide whether this extends Experiment B or becomes its own experiment in Chapter \ref{sec:experiments}.]*
+- *Tested by:* Experiment A, per-entity precision, recall and F1, including adversarial cases (Section \ref{sec:exp-a}). H2b is tested separately by Experiment E, comparing model-executed tools (with and without reduced results) against device-side system actions, by kind of request (Section \ref{sec:exp-e}).
 
 **RQ3. How can output checks be strict enough for regulated use without collapsing the value of a generative model?**
 
@@ -127,7 +127,7 @@ The thesis asks four questions. Each comes with a hypothesis that the experiment
 | RQ | Main chapters | Experiment | Requirements addressed |
 |---|---|---|---|
 | RQ1 | \ref{sec:architecture}, \ref{sec:memory}, \ref{sec:audit} | B | R1, R2, R4, R6 |
-| RQ2 | \ref{sec:pii}, \ref{sec:architecture} | A, tool-use extension | R3, R9 |
+| RQ2 | \ref{sec:pii}, \ref{sec:architecture} | A, E | R3, R9 |
 | RQ3 | \ref{sec:output-governance} | C | R5 |
 | RQ4 | \ref{sec:architecture}, \ref{sec:experiments} | A, D | R7, R8 |
 :::
@@ -145,7 +145,7 @@ Decide, before running the experiments, what result would count as *supporting* 
 
 *Trust assumptions.* The customer's device is trusted to hold the customer's own data; it is protected by the operating system's storage encryption and app sandbox. The backend and the LLM provider are treated as *honest but curious*: they follow the protocol, but anything they receive may be logged, retained or exposed, so the design minimises what they receive. The LLM provider is assumed to offer a no-retention inference endpoint, but the design does not rely on that alone.
 
-*Out of scope.* A compromised or rooted device; an attacker who already controls the customer's account; attacks on the model itself such as prompt injection, beyond the output checks of Chapter \ref{sec:output-governance}; voice and image input; and the training or fine-tuning of foundation models. Regulations are used to derive design constraints, not to give legal advice for any jurisdiction (Section \ref{sec:intro-objectives}).
+*Out of scope.* A compromised or rooted device; an attacker who already controls the customer's account; attacks on the model itself such as prompt injection, beyond the output checks of Chapter \ref{sec:output-governance}; voice input, and image input beyond conversion to text; and the training or fine-tuning of foundation models. Regulations are used to derive design constraints, not to give legal advice for any jurisdiction (Section \ref{sec:intro-objectives}).
 
 *Data.* All experiments use synthetic conversations, because real customer conversations are not kept and must not be used. Chapter \ref{sec:threats} discusses what this means for the validity of the results.
 :::

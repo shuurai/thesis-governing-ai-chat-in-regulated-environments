@@ -18,21 +18,21 @@ A thesis written in the open. This repository is the public record of the work: 
 | [`01-introduction.md`](thesis/chapters/01-introduction.md) | Introduction | 1939 | 0 | 0 | 0 | drafted |
 | [`02-background.md`](thesis/chapters/02-background.md) | Background and Related Work | 2250 | 0 | 0 | 0 | drafted |
 | [`03-problem-statement.md`](thesis/chapters/03-problem-statement.md) | Problem Statement and Research Questions | 0 | 6 | 0 | 0 | not started |
-| [`04-architecture.md`](thesis/chapters/04-architecture.md) | Proposed Architecture: Edge-First Compliant Chat Framework | 0 | 4 | 0 | 0 | not started |
-| [`05-pii-governance.md`](thesis/chapters/05-pii-governance.md) | PII Governance at the Inference Boundary | 0 | 5 | 0 | 1 | not started |
-| [`06-memory-context.md`](thesis/chapters/06-memory-context.md) | Memory and Context Management | 0 | 5 | 0 | 0 | not started |
-| [`07-output-governance.md`](thesis/chapters/07-output-governance.md) | Output Governance: Accuracy, Safety and Evaluators | 6 | 4 | 1 | 0 | not started |
+| [`04-architecture.md`](thesis/chapters/04-architecture.md) | Proposed Architecture: Edge-First Compliant Chat Framework | 0 | 6 | 0 | 0 | not started |
+| [`05-pii-governance.md`](thesis/chapters/05-pii-governance.md) | PII Governance at the Inference Boundary | 0 | 6 | 0 | 1 | not started |
+| [`06-memory-context.md`](thesis/chapters/06-memory-context.md) | Memory and Context Management | 0 | 6 | 0 | 0 | not started |
+| [`07-output-governance.md`](thesis/chapters/07-output-governance.md) | Output Governance: Accuracy, Safety and Evaluators | 6 | 5 | 1 | 0 | not started |
 | [`08-auditability.md`](thesis/chapters/08-auditability.md) | Auditability and Compliance Evidence | 0 | 5 | 0 | 0 | not started |
 | [`09-case-applications.md`](thesis/chapters/09-case-applications.md) | Case Applications | 0 | 3 | 0 | 0 | not started |
-| [`10-experiments.md`](thesis/chapters/10-experiments.md) | Experimental Design and Evaluation | 16 | 0 | 5 | 3 | not started |
+| [`10-experiments.md`](thesis/chapters/10-experiments.md) | Experimental Design and Evaluation | 16 | 0 | 7 | 3 | not started |
 | [`11-threats-to-validity.md`](thesis/chapters/11-threats-to-validity.md) | Threats to Validity | 0 | 1 | 0 | 0 | not started |
-| [`12-discussion.md`](thesis/chapters/12-discussion.md) | Discussion | 0 | 1 | 0 | 0 | not started |
+| [`12-discussion.md`](thesis/chapters/12-discussion.md) | Discussion | 0 | 6 | 0 | 0 | not started |
 | [`13-future-work.md`](thesis/chapters/13-future-work.md) | Future Work | 0 | 1 | 0 | 0 | not started |
 | [`14-conclusion.md`](thesis/chapters/14-conclusion.md) | Conclusion | 0 | 1 | 0 | 0 | not started |
 | [`99-references.md`](thesis/chapters/99-references.md) | References | 0 | 0 | 0 | 0 | drafted |
-| [`a-deliverables.md`](thesis/appendices/a-deliverables.md) | Research Deliverables Checklist | 99 | 0 | 0 | 0 | drafted |
+| [`a-deliverables.md`](thesis/appendices/a-deliverables.md) | Research Deliverables Checklist | 118 | 0 | 0 | 0 | drafted |
 | [`b-tools.md`](thesis/appendices/b-tools.md) | Open-Source Tools Referenced | 49 | 0 | 0 | 1 | not started |
-| | **Total** | **5145** | | | | **48 open markers** |
+| | **Total** | **5164** | | | | **60 open markers** |
 <!-- STATUS:END -->
 
 *Own words* excludes guide blocks, comments and markers. Refresh with `make status` (the pre-commit hook does it for you).
