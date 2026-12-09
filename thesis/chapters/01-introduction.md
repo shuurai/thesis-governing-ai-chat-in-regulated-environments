@@ -1,6 +1,6 @@
 # Introduction {#sec:intro}
 
-The author (Shane Di) have worked in a government department in Australia, a
+The author (Shane, Fan Di) have worked in a government department in Australia, a
 global insurer in Hong Kong and have engaged many MNC firms from a variety of
 industries while acting as technology director roles in consulting and an
 insurance oriented fintech startup.
