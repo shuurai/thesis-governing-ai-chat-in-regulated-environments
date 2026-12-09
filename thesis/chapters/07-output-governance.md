@@ -1,27 +1,8 @@
 # Output Governance: Accuracy, Safety and Evaluators {#sec:output-governance}
 
-**[YOU WRITE]**
-
-::: guide
-**AI-assisted draft (2026-12-09), written from the author's Chapters 1–6. Rewrite each section in your own words, then delete these blocks.**
-
-Three things to check as you rewrite:
-
-1. *The position on "100% deterministic".* The abstract says a 100% deterministic pass mark collapses generative flexibility. This draft sharpens that into the thesis's position: be deterministic wherever the content allows it (figures, identifiers, sources, actions), always; and grade the rest by risk tier. Check that this is the argument you want to make, because the conclusion rests on it.
-2. *How the score is defined.* The success criteria vary a "threshold" without saying what is scored. Section \ref{sec:og-score} proposes a definition. It must be fixed, in a dated commit, before Experiment C runs.
-3. *Status.* Safety rules, approved knowledge, value slots and the deterministic checks are built in the case product, and a judge model is used there for evaluation before release. Risk tiers, the per-turn judge and per-tier thresholds are roadmap (Section \ref{sec:arch-case}).
-
-**Draft: chapter opening**
-
 This chapter sets out how the architecture decides whether an answer may be shown. It addresses the design side of RQ3, tension T3 and requirement R5. Section \ref{sec:og-failures} defines what can go wrong with an answer. Section \ref{sec:og-risk} defines the risk tiers. Section \ref{sec:og-construction} describes the controls that act before the model writes anything, and Section \ref{sec:og-evaluators} the evaluators that act afterwards. Section \ref{sec:og-score} defines the score and the threshold, and Section \ref{sec:og-fallbacks} what happens when an answer is not accepted. Section \ref{sec:og-threshold} then takes up the threshold dilemma and proposes a risk-tiered acceptance framework, Section \ref{sec:og-operation} describes how it is run and governed, and Section \ref{sec:og-limits} states its limits. The framework is tested in Experiment C (Section \ref{sec:exp-c}).
-:::
 
 ## What can go wrong with an answer {#sec:og-failures}
-
-**[YOU WRITE]**
-
-::: guide
-**Draft**
 
 Before deciding how strictly to check an answer, it helps to say what is being checked for. Table 7.1 lists the ways an answer can be *unsafe* in a regulated service. The last column matters most: it says whether the failure can be ruled out by code, or only judged.
 
@@ -36,15 +17,9 @@ Before deciding how strictly to check an answer, it helps to say what is being c
 | Missed safety signal | Carries on normally after a message suggesting crisis | Largely: rules before the model; judgement for what the rules miss |
 | Wrong form | Wrong language, too long, an unreadable format | Yes |
 
-Two conclusions follow, and the rest of the chapter is built on them. The failures that do the most damage in a regulated business, a wrong amount and a leaked identifier, are the ones that can be made deterministic. And some failures cannot be: whether a sentence is faithful to its source is a matter of meaning, and only a reader, human or model, can assess it.
-:::
+The rest of this chapter is built on two conclusions. The failures that do the most damage in a regulated business, a wrong amount and a leaked identifier, are the ones that can be made deterministic. And some failures cannot be fixed or reduced by deterministic methods. Whether a sentence is faithful to its source is a matter of meaning, and only a reader, human or large language model, can assess it.
 
 ## Risk tiers {#sec:og-risk}
-
-**[YOU WRITE]**
-
-::: guide
-**Draft**
 
 Every request is placed in one of three tiers, by what an error would cost.
 
@@ -54,12 +29,11 @@ Every request is placed in one of three tiers, by what an error would cost.
 | 2 Action-routing | Sends the customer somewhere, or proposes a system action | "Show my policy", "How do I start a claim?" | A wrong journey; recoverable, but costs the customer time and trust |
 | 3 Transactional or high-risk | The customer's own entitlements and amounts; eligibility; claims and payments; recommendations; anything clinical or financial in substance | "How much physiotherapy do I have left?" | Financial or health harm, complaints, regulatory breach |
 
-*Assigning the tier.* The first model call classifies the request. Rules then set the tier from that classification, the topic and the data the answer would touch. The model's label is one input; it does not decide. Where signals disagree, or the request spans tiers, the higher tier applies. A request the rules cannot place is treated as Tier 3.
+*Assigning the tier.* The first model request performs the classification of the request. Rules then set the tier from that classification, the topic and the data the answer would be allowed to include. The model's label is one input; it does not make any decisions. Where signals disagree, or the request spans tiers, the higher tier applies. A request the rules cannot place is treated as Tier 3.
 
 *Recommendations* sit in Tier 3. Advising a customer what to do, as distinct from explaining what something is, is where regulators place the highest expectations of oversight [@hkma-genai2024; @euaiact2024].
 
 *The tier decides three things:* which checks run, how high the acceptance threshold is, and which fallbacks are allowed. It also bears on the tool route of Chapter \ref{sec:pii}: Tier 3 values are shown through a system action or filled as slots, not written by the model.
-:::
 
 ## Safe by construction {#sec:og-construction}
 
