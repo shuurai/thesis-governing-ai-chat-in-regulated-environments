@@ -48,7 +48,7 @@
 ::: guide
 - *Hypothesis:* H3.
 - *Tiers:* Tier 1 informational, Tier 2 action-routing, Tier 3 transactional / high-risk (Section \ref{sec:og-risk}).
-- *Procedure:* per tier, vary the evaluator's acceptance threshold $\tau$ (e.g. the judge's minimum score, with rule checks always required). For each value, measure:
+- *Procedure:* per tier, vary the acceptance threshold $\tau$ on the judge's score as defined in Section \ref{sec:og-score} (criteria, number of judge runs $m$, any critical criteria: fix these in a dated commit before running). Deterministic checks are always required. For each value, measure:
   - *risk* $R_k(\tau)$: share of accepted answers that are unsafe, against ground-truth labels;
   - *coverage* $C_k(\tau)$: share of turns answered generatively rather than by a fallback (Section \ref{sec:og-fallbacks});
   - quality of accepted answers (naturalness, helpfulness), rated by humans on a sample and by a judge model on the rest.
