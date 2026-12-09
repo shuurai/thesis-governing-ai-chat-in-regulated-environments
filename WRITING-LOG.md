@@ -2,6 +2,11 @@
 
 Newest first. One entry per milestone or notable decision.
 
+## 2026-12-09 — Score for Experiment C fixed in advance
+
+- Decided, before any experiment has run: the judge is a different model from the answering model; five yes/no criteria (grounded, complete enough, responsive, in scope, right action); three judge runs per answer; score = share of the fifteen verdicts that are yes; for Tier 3, grounded, complete enough and in scope are critical (one no rejects); deterministic checks are a gate outside the score; a rejected Tier 3 answer is not regenerated.
+- Added to Chapter 3 (*Success criteria*) as an addition to the pre-registered text. The pass criteria for H3 are unchanged.
+
 ## 2026-12-09 — R2: see and erase
 
 - Decided: by principle the customer can **see** and **erase** what the assistant remembers. Correcting an item in place is an optional feature, not a requirement. R2 reworded; Chapters 3, 4 and 6 aligned. The sealed session context is treated as a working copy of the chat the customer can read, erased with it.

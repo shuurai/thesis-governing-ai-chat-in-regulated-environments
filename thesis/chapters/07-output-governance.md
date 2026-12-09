@@ -124,17 +124,19 @@ Section \ref{sec:problem-dilemma} stated the threshold problem in terms of a thr
 4. **In scope.** It gives no diagnosis, advice or opinion beyond what the passages state.
 5. **Right action.** Any proposed action fits the request.
 
-*The score.* The judge is run $m$ times on the same answer. The score $s \in [0,1]$ is the share of all criterion judgements, across the $m$ runs, that are *yes*. Running the judge more than once turns its own inconsistency into information: an answer the judge accepts only some of the time is a borderline answer, and scores as one.
+*The score.* The judge is run $m$ times on the same answer; this thesis uses $m = 3$. The score $s \in [0,1]$ is the share of all criterion judgements, across the $m$ runs, that are *yes*: fifteen verdicts for five criteria and three runs. Running the judge more than once turns its own inconsistency into information: an answer the judge accepts only some of the time is a borderline answer, and scores as one.
 
-*Acceptance.* An answer in tier $k$ is accepted when all deterministic checks pass and $s \ge \tau_k$. The deterministic checks are not part of the score and have no threshold: they are a gate. The threshold governs only the part of the decision that rests on judgement.
+*Critical criteria.* A share can hide a serious fault: an answer that omits a waiting period can still score well if everything else about it is fine. For Tier 3, criteria 1 (grounded), 2 (complete enough) and 4 (in scope) are therefore *critical*: a single *no* on any of them, in any run, rejects the answer whatever its score.
+
+*Acceptance.* An answer in tier $k$ is accepted when all deterministic checks pass, no critical criterion for that tier has failed, and $s \ge \tau_k$. The deterministic checks are not part of the score and have no threshold: they are a gate. The threshold governs only the part of the decision that rests on judgement.
 
 Under this definition, $\tau_k = 1$ means the judge must be satisfied on every criterion in every run, and lower values tolerate some doubt. Experiment C sweeps $\tau$ for each tier and measures the risk and coverage that result.
 
-*Cost.* The judge adds model calls to every turn, and $m$ multiplies them. The value of $m$ is therefore a design parameter with a latency and cost attached, reported in Experiment D.
+*Cost.* The judge adds model calls to every turn, and $m$ multiplies them. Three runs is chosen as the smallest number that exposes the judge's inconsistency; the latency it adds is reported in Experiment D.
 :::
 
 ::: guide
-**To decide before Experiment C, and commit:** the criteria list, the value of $m$ (3 is a reasonable start), and whether any criterion is *critical* for a tier, meaning a single *no* rejects the answer whatever the score (for example, criteria 1 and 4 in Tier 3). The alternatives to this definition are a single graded score from one judge call (cheaper, noisier), or agreement between two different judge models (costlier, more independent).
+**Decided by the author and fixed in advance (9 December 2026, Section \ref{sec:rq-criteria}):** the five criteria above; $m = 3$; for Tier 3, criteria 1, 2 and 4 are critical. Any change must be made in a dated commit before Experiment C runs.
 :::
 
 ## Fallbacks: what happens when an answer is not accepted {#sec:og-fallbacks}
