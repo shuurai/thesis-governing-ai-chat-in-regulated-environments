@@ -2,6 +2,11 @@
 
 Newest first. One entry per milestone or notable decision.
 
+## 2026-12-09 — When a tier cannot meet its risk limit
+
+- Decided: the assistant goes on answering. If no threshold brings a tier (most likely Tier 3) within its limit, the tier runs at its strictest threshold, the measured residual risk is reported, and the owner of the limit records a decision to accept it. A per-tier switch that turns generative answers off is provided as the cautious, recommended setting for a low risk appetite, but it is not the default. Running above a limit without measuring and accepting the gap is not permitted.
+- The pass criteria for H3 are unchanged: if a tier misses its illustrative limit in Experiment C, H3 is reported as partly supported.
+
 ## 2026-12-09 — Score for Experiment C fixed in advance
 
 - Decided, before any experiment has run: the judge is a different model from the answering model; five yes/no criteria (grounded, complete enough, responsive, in scope, right action); three judge runs per answer; score = share of the fifteen verdicts that are yes; for Tier 3, grounded, complete enough and in scope are critical (one no rejects); deterministic checks are a gate outside the score; a rejected Tier 3 answer is not regenerated.

@@ -186,9 +186,17 @@ Tier 1 can run at a lower threshold and stay conversational. Tier 3 runs at a hi
 2. Have people label each answer safe or unsafe against Table 7.1, following a written guide, and measure their agreement.
 3. For each value of $\tau$, compute the risk among accepted answers and the coverage, with confidence intervals.
 4. Plot risk against coverage. The **knee point** is where the curve bends: beyond it, further strictness buys little reduction in risk for a large loss of coverage.
-5. Choose $\tau^*_k$ as the least strict threshold that meets $r^*_k$. If none does, the tier is not fit to be answered generatively with this model and content, and it falls back by default.
+5. Choose $\tau^*_k$ as the least strict threshold that meets $r^*_k$.
 
-Step 5 is a result in its own right. The framework does not promise that every tier can be served by a model. It gives the organisation a defensible way to find out.
+*When no threshold meets the limit.* Calibration may show that even the strictest threshold leaves more unsafe answers in a tier than the limit allows, because the judge itself misses some. This is most likely in Tier 3, where the limit is lowest. The intention of this design is that the assistant goes on answering. An assistant that stops answering the questions customers most care about, what they are covered for and what they are owed, is of little use, and the purpose of this thesis is to make such answers possible under control, not to avoid them. The tier therefore runs at its strictest threshold, and the organisation is given what it needs to decide knowingly:
+
+- the **measured residual risk** at that threshold, with its confidence interval, in place of the limit that could not be met;
+- a **recorded decision** by the owner of the limit to accept that residual risk, as a new policy version (Section \ref{sec:og-operation}); and
+- a **switch**, per tier, that turns generative answers off, so that every request in the tier goes to approved text, a system action or a person.
+
+The switch is the cautious setting, and for an organisation with a low appetite for risk it is the recommended one until a better model, judge or knowledge base brings the tier within its limit. It is a choice the organisation makes, not the default behaviour of the design. What the design does not permit is the silent case: running a tier above its stated limit without anyone having measured the gap and accepted it.
+
+Three things keep the residual risk in Tier 3 smaller than the judge's error rate alone would suggest. Figures never come from the model (P6). Customer-specific values are shown by system action and not generated (P5). And the critical criteria reject an answer on a single doubt about grounding, completeness or scope (Section \ref{sec:og-score}). What remains at risk is the wording around values that are already exact.
 
 *What the framework does not set.* The limits $r^*_k$ are not technical quantities. They are decisions about acceptable risk, for the organisation and its regulator, and they belong in its risk appetite alongside other operational limits. The contribution here is the method that turns such a limit into a threshold, and the evidence of what it costs.
 :::
@@ -210,7 +218,7 @@ A threshold is valid for the conditions under which it was calibrated. Four prac
 
 *Monitoring in use.* Calibration on a test set is not evidence about live traffic. In operation the organisation watches, per tier, the share of answers accepted, the fallbacks taken, the reason codes of rejections, and customer feedback. Because conversations are not kept, live answers cannot be sampled after the fact for human labelling. Monitoring therefore rests on these counts, on synthetic and scripted test conversations run continuously against the live system, and on cases customers report. This supports the continuous monitoring of output that the HKMA expects of generative AI in customer-facing use [@hkma-genai2024].
 
-*Ownership.* The limits are owned by the function that owns risk appetite, not by the engineering team that implements them. A change to a limit is a decision with an owner and a date.
+*Ownership.* The limits are owned by the function that owns risk appetite, not by the engineering team that implements them. A change to a limit, an acceptance of a measured residual risk above a limit, and the setting of a tier's generative switch are each a decision with an owner and a date.
 :::
 
 ## Limitations {#sec:og-limits}

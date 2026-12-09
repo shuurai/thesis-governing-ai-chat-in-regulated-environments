@@ -11,7 +11,7 @@
 **[YOU WRITE]**
 
 ::: guide
-One subsection or paragraph per RQ1–RQ4: what the evidence says, how strongly, and what it does not show.
+One subsection or paragraph per RQ1–RQ4: what the evidence says, how strongly, and what it does not show. For RQ3, if a tier did not meet its illustrative limit, report H3 as partly supported, give the measured residual risk at the strictest threshold, and discuss what an organisation should do with it (Section \ref{sec:og-threshold}).
 :::
 
 ## Revisiting the requirements {#sec:disc-requirements}
