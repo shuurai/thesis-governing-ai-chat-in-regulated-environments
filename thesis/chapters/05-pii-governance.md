@@ -8,7 +8,7 @@
 Three things to check as you rewrite:
 
 1. *Model facts.* The figures in Table 5.2 come from each model's own published card, read in December 2026. They are the publishers' claims, not measurements. Re-check them before submission, and replace them with your own numbers once Experiment A has run.
-2. *Languages.* By the author's decision the thesis evaluates English and the languages each chosen model supports natively. Chinese is tested only if a chosen model supports it. Training a model for a specific language is out of scope and is recorded as a follow-on requirement.
+2. *Languages.* Language support is out of scope by the author's decision. The experiments are in English.
 3. *Status.* The product today runs the server-side pass only (Section \ref{sec:arch-case}). The device layer in this chapter is design.
 
 **Draft: chapter opening**
@@ -86,9 +86,7 @@ Table 5.2 lists candidate models that publish a version small enough for a devic
 
 Larger models, including GLiNER-based PII models [@zaratiana2024gliner] and server-side toolkits such as Presidio [@presidio], are too heavy for a phone. They are used in this thesis as reference points in offline evaluation, and are candidates for the server-side pass.
 
-*Languages.* The two layers scale to new languages differently. Rules are extended by adding rules: a new market's identity number, phone format or address pattern is a new entry in the rule set, with its check digit where one exists. The model is different. A small model covers the languages it was trained on and little else, and two of the four candidates are built for European languages only.
-
-This thesis therefore evaluates the pipeline in English, and in the other languages each chosen model supports natively according to its card. Where a chosen model states support for Chinese, Chinese is tested and reported separately. Training or fine-tuning a model for a particular language is outside the scope of this thesis. The purpose here is to establish whether the hybrid approach works within the limits of a device (H2, H4). If it does, a model that covers the languages of a given market, for Hong Kong Traditional Chinese and mixed Chinese–English text, becomes a requirement for deployment there, and is recorded as such in Chapter \ref{sec:future}. Such a model would be trained on synthetic sentences and on text the organisation has approved as de-identified. It cannot be trained on customer conversations, because none are kept.
+*Languages.* Language support is out of scope for this thesis. The subject is the redaction approach and its logic, and the experiments are run in English. Extending the pipeline to another language does not change the design: the rule layer gains rules for that language's identifiers, and the model layer needs a model that covers the language, chosen or trained for the purpose. Any such model would be trained on synthetic sentences and on text approved as de-identified, never on customer conversations, because none are kept.
 
 **Step 3: merge.** Rules and model may both mark the same text, or overlapping parts of it. The spans are merged: where they overlap, the union is taken, and a rule's label is preferred over the model's because it is the more certain. The result is one list of spans with a type for each.
 
@@ -176,7 +174,7 @@ No single layer is trusted to be complete. Table 5.4 lists the layers in the ord
 
 The design has limits that these layers do not remove.
 
-*Detection is imperfect.* A small model will miss some names and addresses, and it cannot be relied on in languages and scripts it was not trained on. In such a language only the rule layer and the second pass protect the customer, until a model for that language is added. H2 sets a bar, not a guarantee.
+*Detection is imperfect.* A small model will miss some names and addresses, and the results of this thesis hold for English only. H2 sets a bar, not a guarantee.
 
 *Removing identifiers is not anonymisation.* A person can be identified from a combination of details none of which is an identifier: a rare condition, a small employer, a district [@lison2021anonymisation]. The design keeps such content because the answer needs it. The mitigations are that the model's context is bounded and expires (P1), that nothing conversational is kept on the backend, and that the inference service is asked to retain nothing. The risk is reduced, not eliminated, and the thesis does not describe redacted conversation as anonymous.
 

@@ -24,7 +24,7 @@
 
 ::: guide
 - *Hypothesis:* H2.
-- *Dataset:* synthetic conversations with planted identifiers that pass their check digits (cards, IBANs, HKIDs, policy numbers), names, addresses and health details, in English and in each other language the chosen models support natively (Chinese only if a chosen model supports it); adversarial cases (zero-width characters, spaced-out digits, cross-turn references, obfuscated identifiers).
+- *Dataset:* synthetic conversations with planted identifiers that pass their check digits (cards, IBANs, HKIDs, policy numbers), names, addresses and health details, in English (language support is out of scope); adversarial cases (zero-width characters, spaced-out digits, cross-turn references, obfuscated identifiers).
 - *Conditions:* rules only (baseline) vs rules plus on-device NER (proposed); candidate NER models compared.
 - *Metrics:* precision, recall and F1 per entity type; false-positive rate; on-device latency per message (p50/p95) and model size.
 :::

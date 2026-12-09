@@ -19,7 +19,7 @@ A common structure is four kinds of validity. For each threat, say how it was mi
 **External validity** (does it generalise?)
 
 - Synthetic conversations may not reflect real customers, especially how people actually write identifiers and health details.
-- Languages: results hold for English and the languages the chosen models support natively; they say nothing about other languages, including Chinese unless a chosen model supports it.
+- Languages: the experiments are in English; language support is out of scope, so the results say nothing about other languages.
 - Hong Kong focus: other jurisdictions weigh retention, erasure and AI oversight differently.
 - Thresholds are organisation-specific: the method transfers; the values of $r^*_k$ and $\tau^*_k$ do not.
 - On-device results depend on the devices tested and on model and runtime versions.

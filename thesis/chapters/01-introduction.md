@@ -199,9 +199,7 @@ customer-facing chat in regulated sectors, with insurance as the primary case.
 It does not cover training or fine-tuning foundation models, voice input (left
 to future work), or jurisdiction-specific legal advice: the regulations are used
 to derive design constraints, not to give a legal, financial or medical opinion.
-The experiments are run in English and in the other languages that the chosen
-on-device detection models support natively; training such a model for a
-particular language is out of scope.
+Language support is out of scope: the experiments are run in English.
 
 **Two kinds of context.** An assistant can draw on two kinds of context about a
 customer, and this thesis treats them differently (Section
