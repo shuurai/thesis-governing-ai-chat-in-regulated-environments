@@ -2,6 +2,11 @@
 
 Newest first. One entry per milestone or notable decision.
 
+## 2026-12-09 — Language scope of the experiments
+
+- Decided: the experiments are run in English and in the other languages the chosen on-device NER models support natively. Rules are extended per language by adding rules. Training or fine-tuning an NER model for a language is out of scope; it becomes a deployment requirement once the hypotheses are supported.
+- Change to the pre-registered text, made before any experiment has run: in the success criteria for H2, the *Also reported* column read "English and Traditional Chinese separately" and now reads "English, and each other language the chosen model supports natively, reported separately". Reason: no candidate model is established to support Traditional Chinese, and training one is out of scope. The pass criteria for H2 are unchanged.
+
 ## 2026-12-09 — Two contexts; the thesis as reference design
 
 - Decided: the thesis is the reference design (north star) and CareVoiceOS Next is its first implementation. Where they differ, the thesis states the target and Chapter 4 reports the product's status.
