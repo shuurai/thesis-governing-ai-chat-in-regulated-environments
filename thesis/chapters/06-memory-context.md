@@ -70,11 +70,6 @@ Without anything kept between conversations, every chat starts from nothing and 
 
 ## Context assembly {#sec:memory-context}
 
-**[YOU WRITE]**
-
-::: guide
-**Draft**
-
 For each turn, the model receives a context assembled from both sides of the egress boundary. Table 6.2 lists the parts in the order they are put together.
 
 | Part | Comes from | Bound | Trust |
@@ -100,14 +95,8 @@ For each turn, the model receives a context assembled from both sides of the egr
 4. **No memory.** The message alone.
 
 H1 holds if the third comes close to the first in task success at a fraction of its token cost (Section \ref{sec:rq-criteria}).
-:::
 
 ## Lifecycle and customer control {#sec:memory-lifecycle}
-
-**[YOU WRITE]**
-
-::: guide
-**Draft**
 
 Table 6.3 shows what happens to each piece of edge state at each event.
 
@@ -122,21 +111,15 @@ Table 6.3 shows what happens to each piece of edge state at each event.
 | Erasure request | Cleared; the customer's key is destroyed | Cleared |
 | App removed, or device lost | Gone with the device | Gone with the device |
 
-*Erasure.* An erasure request has a precise meaning in this design [@pdpo; @gdpr2016, Art. 17]. The device clears the chat store, the vault, the sealed context and the memory items. The backend destroys the customer's key, so that any sealed context that survives anywhere, in a backup of the device for example, can never be opened. The backend holds no conversational content to delete. What remains is the audit record, which contains hashes and identifiers but no conversation; Chapter \ref{sec:audit} deals with it.
+*Erasure.* An erasure request has a precise meaning in this design [@pdpo; @gdpr2016, Art. 17]. Different solutions may use other terms such as "clear data", "reset", "flush", etc. The device clears the chat store, the vault, the sealed context and the memory items. The backend destroys the customer's key, so that any sealed context that survives anywhere, in a backup of the device for example, can never be opened. The backend holds no conversational content to delete. What remains is the audit record, which contains hashes and identifiers but no conversation; Chapter \ref{sec:audit} deals with it.
 
-*Backups.* A phone's operating system may copy an app's data to the customer's cloud account. That would move edge context off the device without anyone choosing it. The design excludes the chat store, the vault and the memory store from operating-system backup, and keeps the keys that protect them in device-only storage that is not transferred to a new device.
+*Backups.* A phone's operating system may copy an app's data to the customer's cloud account and may move edge context off the device without anyone choosing it. The design recommend backups hooks to exclude the chat store, the vault and the memory store from operating-system backup, and keeps the keys that protect them in device-only storage that is not transferred to a new device. However, different systems and backup approaches are outside the scope of this thesis.
 
-*A lost or replaced device.* The customer loses their chat history and memory items. This is a real cost of keeping memory on the device, and the design accepts it: the alternative is a server-side copy, which is what R1 rules out. What the customer does not lose is anything that matters to their cover. Policies, claims and saved preferences are service records, and they are still there.
+*A lost or replaced device.* The customer loses their chat history and memory items. This is a real cost of keeping memory on the device, and the design accepts it: the alternative is a server-side copy, which is what R1 rules out. What the customer does not lose is anything that matters to their cover stored on pre-approved backend systems already as part of the data controller (such as the insurer and the bank's internal systems).
 
 *A shared device.* Edge state belongs to the signed-in customer. Signing out clears it, so the next person to sign in on the same device starts empty.
-:::
 
 ## The customer services context {#sec:memory-services}
-
-**[YOU WRITE]**
-
-::: guide
-**Draft**
 
 The edge context holds what the customer has told the assistant. It does not hold what the organisation's services already know: which products the customer has, what they have used, which preferences they have saved in the app. A useful assistant needs some of that too. The design supplies it through the customer services context, under requirement R10. This thesis describes it and does not evaluate it (Section \ref{sec:problem-scope}).
 
@@ -145,7 +128,6 @@ The edge context holds what the customer has told the assistant. It does not hol
 *How it is kept right.* The note is rebuilt when any item it was built from changes, and after a fixed period in any case. It is discarded when no approved item remains, when consent is withdrawn, and on erasure. Each turn record notes which version was used, never its text (Chapter \ref{sec:audit}).
 
 *How it differs from memory.* The note is derived from records the organisation already holds under its own rules, not from conversation. Nothing the customer says to the assistant flows into it. That is the bridge rule of P8, and it is what allows the two contexts to be governed separately: one by the customer on their device, the other by the organisation's existing data governance.
-:::
 
 ## More than one device {#sec:memory-cross-device}
 
