@@ -138,7 +138,7 @@ The edge context holds what the customer has told the assistant. It does not hol
 
 Each device has its own edge context. A customer who uses a phone and a tablet has two chats and two sets of memory items, and neither knows about the other.
 
-What matters here is the customer's *personal* preferences: things about themselves that shape how they want to be served, such as "I prefer female doctors". These are not app settings. A setting such as a notification choice is routinely kept across devices already, says little about the person, and is not the concern of this section. A personal preference arises in conversation, can be sensitive, and is edge context by default: a memory item on the device where it was said.
+What matters here is the customer's *personal* preferences: things about themselves that shape how they want to be served, such as the language in which they prefer to consult a clinician, or a dietary requirement. These are not app settings. A setting such as a notification choice is routinely kept across devices already, says little about the person, and is not the concern of this section. A personal preference arises in conversation, can be sensitive, and is edge context by default: a memory item on the device where it was said.
 
 The design's answer for carrying such a preference across devices is the bridge of P8. If it should follow the customer everywhere, the customer saves it explicitly in a service. It is then a service record: held by the organisation under that service's data class and the customer's consent, and available on every device through the services context. The step is explicit, and the customer takes it knowingly.
 
