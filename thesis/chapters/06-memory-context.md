@@ -97,7 +97,9 @@ Without anything kept between conversations, every chat starts from nothing and 
 
 *Categories.* The organisation chooses which categories may be remembered at all. Everyday preferences are a reasonable default. Health, financial and family circumstances are sensitive and stay off unless the organisation enables them and the customer agrees. An item the assistant proposes in a category that is switched off is not saved.
 
-*The memory view.* The customer can open a list of everything remembered, and delete one item or all of them. This is what makes R2 real for long-term memory: what the assistant knows is no more than what the list shows, and the customer can remove any of it. Editing an item in place is an optional feature and not a requirement; a customer who finds an item wrong can delete it and state it again.
+*The memory view.* The customer can open a list of everything remembered, and delete one item or all of them. This is what makes R2 real for long-term memory: what the assistant knows is no more than what the list shows, and the customer can remove any of it.
+
+*Why correction is not required.* A memory item is a light tag on the conversation's context, not a record the customer is expected to maintain. Asking customers to curate what an assistant remembers turns a convenience into a chore, and few would do it. The design therefore asks only two things of the customer, both simple: they can see what is remembered, and they can erase it. A customer who finds an item wrong deletes it, and can state it again if they wish. Editing an item in place may be offered as a feature, but the design does not depend on it.
 
 *Bounded.* The number of items is capped. When the cap is reached, the least recently used item is offered for removal, so the list does not grow into a biography.
 
