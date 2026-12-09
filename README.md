@@ -17,7 +17,7 @@ A thesis written in the open. This repository is the public record of the work: 
 | [`00a-acknowledgements.md`](thesis/chapters/00a-acknowledgements.md) | Acknowledgements | 160 | 1 | 0 | 0 | in progress |
 | [`01-introduction.md`](thesis/chapters/01-introduction.md) | Introduction | 1939 | 0 | 0 | 0 | drafted |
 | [`02-background.md`](thesis/chapters/02-background.md) | Background and Related Work | 2250 | 0 | 0 | 0 | drafted |
-| [`03-problem-statement.md`](thesis/chapters/03-problem-statement.md) | Problem Statement and Research Questions | 0 | 6 | 0 | 0 | not started |
+| [`03-problem-statement.md`](thesis/chapters/03-problem-statement.md) | Problem Statement and Research Questions | 1307 | 3 | 0 | 0 | in progress |
 | [`04-architecture.md`](thesis/chapters/04-architecture.md) | Proposed Architecture: Edge-First Compliant Chat Framework | 0 | 6 | 0 | 0 | not started |
 | [`05-pii-governance.md`](thesis/chapters/05-pii-governance.md) | PII Governance at the Inference Boundary | 0 | 6 | 0 | 1 | not started |
 | [`06-memory-context.md`](thesis/chapters/06-memory-context.md) | Memory and Context Management | 0 | 6 | 0 | 0 | not started |
@@ -32,7 +32,7 @@ A thesis written in the open. This repository is the public record of the work: 
 | [`99-references.md`](thesis/chapters/99-references.md) | References | 0 | 0 | 0 | 0 | drafted |
 | [`a-deliverables.md`](thesis/appendices/a-deliverables.md) | Research Deliverables Checklist | 118 | 0 | 0 | 0 | drafted |
 | [`b-tools.md`](thesis/appendices/b-tools.md) | Open-Source Tools Referenced | 49 | 0 | 0 | 1 | not started |
-| | **Total** | **5164** | | | | **60 open markers** |
+| | **Total** | **6471** | | | | **57 open markers** |
 <!-- STATUS:END -->
 
 *Own words* excludes guide blocks, comments and markers. Refresh with `make status` (the pre-commit hook does it for you).
