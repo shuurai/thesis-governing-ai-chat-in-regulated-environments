@@ -38,6 +38,10 @@ Critical for thesis credibility. For every experiment record: hypothesis, datase
 - Needs an annotated test set with safety labels and quality ratings.
 :::
 
+::: guide
+**Candidate addition: tool use and the data boundary (H2b, from T5 in Chapter \ref{sec:problem}).** Either extend Experiment B or add a separate experiment. For requests that need business data (e.g. "what does my policy cover?"), compare (i) model-executed tools with unredacted results, (ii) model-executed tools with redacted or reduced results, and (iii) device-side system actions. Measure task success, the personal data reaching the model (count of sensitive entities in model context), and latency, broken down by kind of request (show only vs reason over the data).
+:::
+
 ## Experiment D: End-to-end latency and feasibility {#sec:exp-d}
 
 **[EXPERIMENT REQUIRED]** **[DATA / SOURCE NEEDED]**

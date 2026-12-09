@@ -28,6 +28,8 @@
 
 ::: guide
 - *On-device:* encrypted local DB, context builder, PII redactor (hybrid regex + lightweight NER), token vault, session manager.
+- *Device-side action handler* (from T5, Section \ref{sec:problem-dilemma}): receives a *system action* proposed by the model (e.g. show policy `[POLICY_1]`), resolves the surrogate from the token vault, calls the business API as the customer, and renders the result in a prebuilt screen. The data never enters the model's context.
+- *Tool gateway* for model-executed tools: resolves arguments only where the real value may be, and redacts or reduces tool results before they reach the model. Decide which requests use which pattern, and say how that links to the risk tiers.
 - *Edge gateway:* authentication, secondary PII scan, policy enforcement point (optionally OPA [@opa]).
 - *Backend services:* tool registry, business APIs, audit log (WORM).
 - *LLM inference:* zero-data-retention endpoint.

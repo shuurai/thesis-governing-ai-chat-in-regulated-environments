@@ -7,7 +7,7 @@
 
 **Draft: chapter opening**
 
-Chapter \ref{sec:background} showed that each part of the problem has partial answers, but that no existing pattern combines them for regulated, customer-facing chat. This chapter states that problem precisely. Section \ref{sec:problem-setting} defines the setting and the kinds of data involved. Section \ref{sec:problem-dilemma} sets out the four tensions that make the problem hard. Section \ref{sec:problem-requirements} turns the regulatory constraints of Chapter \ref{sec:background} into requirements a solution must meet. Section \ref{sec:rq} states the research questions and hypotheses, and Section \ref{sec:problem-scope} sets out the assumptions and limits.
+Chapter \ref{sec:background} showed that each part of the problem has partial answers, but that no existing pattern combines them for regulated, customer-facing chat. This chapter states that problem precisely. Section \ref{sec:problem-setting} defines the setting and the kinds of data involved. Section \ref{sec:problem-dilemma} sets out the five tensions that make the problem hard. Section \ref{sec:problem-requirements} turns the regulatory constraints of Chapter \ref{sec:background} into requirements a solution must meet. Section \ref{sec:rq} states the research questions and hypotheses, and Section \ref{sec:problem-scope} sets out the assumptions and limits.
 :::
 
 ## Setting and definitions {#sec:problem-setting}
@@ -38,7 +38,7 @@ The **egress boundary** is the point where data leaves the customer's device. Ev
 ::: guide
 **Draft**
 
-The problem is not one trade-off but four, and a solution has to hold all of them at once.
+The problem is not one trade-off but five, and a solution has to hold all of them at once.
 
 **T1. Context versus retention.** An assistant is useful when it remembers what was said earlier and what it knows about the customer. The rules in Section \ref{sec:bg-regulation} require that personal data is kept only as long as its purpose needs and erased when asked. Derived memory makes this harder, because it is created by the system rather than written by the customer, who therefore cannot easily see or correct it (Section \ref{sec:bg-architectures}).
 
@@ -47,6 +47,18 @@ The problem is not one trade-off but four, and a solution has to hold all of the
 **T3. Strictness versus usefulness.** Requiring every answer to pass every check pushes the assistant towards narrow, scripted replies and gives up what a generative model offers. Accepting a lower pass rate keeps answers natural but lets some unsafe answers through (Section \ref{sec:bg-evaluation}). An error in a general explanation and an error in a coverage amount are not equally serious, so one threshold for all answers is either too strict or too loose.
 
 **T4. Auditability versus non-retention.** A regulator may ask what the assistant did and why. The usual way to answer is to keep the conversation. If the conversation is not kept, the evidence has to come from somewhere else.
+
+**T5. Tool use versus the data boundary.** A modern assistant does more than write text. It knows which tools are available to it and can decide to call one, for example a tool that takes a policy number and returns the policy's details. This opens a second path across the boundary that redacting the customer's message does not cover, in two directions.
+
+- *Going out (tool arguments).* The tool needs the real policy number, but under T2 the model only sees a surrogate such as `[POLICY_1]`. The mapping from surrogate to value lives only on the device, so a tool running on the backend cannot resolve it. Either the real value is sent to the model after all, which defeats the boundary, or something on the device must resolve it.
+- *Coming back (tool results).* Whatever the tool returns (policyholder name, address, beneficiaries, coverage amounts) enters the model's context and can surface in its reply, its logs and its traces. Redacting the customer's input is not enough if the tool result is passed to the model unredacted.
+
+Two patterns answer this differently:
+
+1. **Model-executed tools.** The model calls the tool itself. Arguments must be resolved somewhere the real value is allowed to be, and the tool's result must itself be redacted or reduced to what the answer needs before the model sees it. The model can then reason over the result ("does this policy cover physiotherapy, and how much is left?"), but every field it sees widens what crosses the boundary.
+2. **Device-side system actions.** The model does not call the tool. It proposes an action, such as *show policy details for `[POLICY_1]`*. A handler on the device resolves the surrogate from its own vault and makes an authenticated request to the business API as the customer, then shows the result in a prebuilt screen in the app. The policy details travel only between the business system that already holds them and the customer's device. They never reach the model, and no intermediary keeps them. The cost is that the model cannot reason over what it never sees: it can route the customer to the answer, but it cannot write an answer that depends on the details.
+
+The question is therefore not only *what* the model may see but *who executes the tool*. A design may need both patterns, chosen by the kind of request: a device-side action where showing the data is enough, a model-executed tool with a redacted result where the model has to reason over it. Which requests belong where is itself a governance decision, and it links T5 to the risk tiers of T3.
 
 **Stating the threshold problem.** T3 can be made precise with the risk–coverage view introduced in Section \ref{sec:bg-evaluation}. Group answers into risk tiers $k$ (for example informational, action-routing and transactional). For a tier, let an evaluator accept an answer when its checks pass at threshold $\tau$. Two quantities follow:
 
@@ -67,7 +79,7 @@ The *knee point* of Chapter 1 is where further tightening buys little reduction 
 ::: guide
 **Draft**
 
-From the constraints in Section \ref{sec:bg-regulation} and the four tensions above, a solution must meet the following requirements. Chapter \ref{sec:architecture} shows how the proposed architecture meets each one, and Chapter \ref{sec:discussion} returns to whether it does.
+From the constraints in Section \ref{sec:bg-regulation} and the five tensions above, a solution must meet the following requirements. Chapter \ref{sec:architecture} shows how the proposed architecture meets each one, and Chapter \ref{sec:discussion} returns to whether it does.
 
 | Id | Requirement | From |
 |---|---|---|
@@ -79,6 +91,7 @@ From the constraints in Section \ref{sec:bg-regulation} and the four tensions ab
 | R6 | Every decision can be traced (what was called, under which rules and model versions, with what outcome) without keeping the conversation | Audit and accountability; T4 |
 | R7 | The design runs on ordinary mobile devices at a latency customers accept | Practicality |
 | R8 | The cost does not grow with one isolated runtime per customer | Practicality (Section \ref{sec:bg-architectures}) |
+| R9 | Tool use does not breach the data boundary: identifiers in tool arguments are resolved only where the real value may be, tool results are redacted or reduced before the model sees them, and data that only needs to be shown to the customer can be fetched and displayed on the device without passing through the model | Minimisation; T2, T5 |
 :::
 
 ## Research questions {#sec:rq}
@@ -95,10 +108,11 @@ The thesis asks four questions. Each comes with a hypothesis that the experiment
 - *H1:* Keeping conversational content and derived memory on the device, and sending the model only a context assembled there (extracted facts plus recent turns), gives task success close to sending the full history, at lower token cost, while keeping nothing conversational on the backend.
 - *Tested by:* Experiment B, comparing full history, recent turns only, on-device facts plus recent turns, and no memory (Section \ref{sec:exp-b}).
 
-**RQ2. How can personal, health and financial data be kept within its boundary at the point of inference, within the limits of a mobile device?**
+**RQ2. How can personal, health and financial data be kept within its boundary at the point of inference, both in what the customer types and in what tools send and return, within the limits of a mobile device?**
 
 - *H2:* A hybrid redactor, combining deterministic rules with check digits and a small quantised NER model, detects more sensitive entities than rules alone, particularly names, addresses and free-text health details, without a meaningful loss of precision on structured identifiers.
-- *Tested by:* Experiment A, per-entity precision, recall and F1, including adversarial cases (Section \ref{sec:exp-a}).
+- *H2b:* For requests that need business data, routing them as device-side system actions keeps that data entirely out of the model's context while completing the task about as often as model-executed tools with redacted results; model-executed tools remain necessary for requests where the answer depends on reasoning over the data.
+- *Tested by:* Experiment A, per-entity precision, recall and F1, including adversarial cases (Section \ref{sec:exp-a}). H2b needs a tool-use extension: compare task success and the personal data reaching the model under the two patterns, by kind of request. *[Decide whether this extends Experiment B or becomes its own experiment in Chapter \ref{sec:experiments}.]*
 
 **RQ3. How can output checks be strict enough for regulated use without collapsing the value of a generative model?**
 
@@ -113,7 +127,7 @@ The thesis asks four questions. Each comes with a hypothesis that the experiment
 | RQ | Main chapters | Experiment | Requirements addressed |
 |---|---|---|---|
 | RQ1 | \ref{sec:architecture}, \ref{sec:memory}, \ref{sec:audit} | B | R1, R2, R4, R6 |
-| RQ2 | \ref{sec:pii} | A | R3 |
+| RQ2 | \ref{sec:pii}, \ref{sec:architecture} | A, tool-use extension | R3, R9 |
 | RQ3 | \ref{sec:output-governance} | C | R5 |
 | RQ4 | \ref{sec:architecture}, \ref{sec:experiments} | A, D | R7, R8 |
 :::
