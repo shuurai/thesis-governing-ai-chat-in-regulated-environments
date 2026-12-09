@@ -1,7 +1,6 @@
 # Problem Statement and Research Questions {#sec:problem}
 
 Chapter \ref{sec:background} showed that each part of the problem has partial answers, but that no existing pattern combines them for regulated, customer-facing chat as a complete, trusted, regulatory compliant solution. This chapter states that problem precisely. Section \ref{sec:problem-setting} defines the setting and the kinds of data involved. Section \ref{sec:problem-dilemma} sets out the five tensions that make the problem hard. Section \ref{sec:problem-requirements} turns the regulatory constraints of Chapter \ref{sec:background} into requirements a solution must meet. Section \ref{sec:rq} states the research questions and hypotheses, and Section \ref{sec:problem-scope} sets out the assumptions and limits.
-:::
 
 ## Setting and definitions {#sec:problem-setting}
 
