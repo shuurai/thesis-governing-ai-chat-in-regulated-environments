@@ -62,7 +62,7 @@ Without anything kept between conversations, every chat starts from nothing and 
 
 *The memory view.* The customer can open a list of everything remembered, and delete one item or all of them. This is what makes R2 real for long-term memory: what the assistant knows is no more than what the list shows, and the customer can remove any of it.
 
-*Why correction is not required.* A memory item is in nature a more advanced tagging on the conversation's context, not a record the customer is expected to maintain. Asking customers to curate what an assistant remembers turns a convenience into a chore, and few would do it. The design therefore asks only two things of the customer, both simple: they can see what is remembered, and they can erase it. A customer who finds an item wrong deletes it, and can state it again if they wish. Editing an item in place may be offered as a feature, but the design does not depend on it. Editing free text alone introduces another layer (recursive problem) of data risk again which complicates the problem solution further.
+*Why correction is not required.* A memory item is in nature a more advanced tagging on the conversation's context, not a record the customer is expected to maintain. Asking customers to curate what an assistant remembers turns a convenience into a chore, and few would do it. The design therefore asks only two things of the customer, both simple: they can see what is remembered, and they can erase it. A customer who finds an item wrong deletes it, and can state it again if they wish. Whether to offer editing of an item in place is a product decision outside the scope of this thesis. Editing free text alone introduces another layer (recursive problem) of data risk again which complicates the problem solution further.
 
 *Bounded.* The number of items is capped. When the cap is reached, the least recently used item is offered for removal, so the list does not grow into a biography.
 
@@ -138,7 +138,9 @@ The edge context holds what the customer has told the assistant. It does not hol
 
 Each device has its own edge context. A customer who uses a phone and a tablet has two chats and two sets of memory items, and neither knows about the other.
 
-The design's answer is the bridge of P8. If something should follow the customer everywhere, the customer saves it as a preference in a service. It is then a service record: held by the organisation under its usual rules, visible and editable in the app's settings, and available on every device through the services context. The step is explicit, and the customer takes it knowingly.
+What matters here is the customer's *personal* preferences: things about themselves that shape how they want to be served, such as "I prefer female doctors". These are not app settings. A setting such as a notification choice is routinely kept across devices already, says little about the person, and is not the concern of this section. A personal preference arises in conversation, can be sensitive, and is edge context by default: a memory item on the device where it was said.
+
+The design's answer for carrying such a preference across devices is the bridge of P8. If it should follow the customer everywhere, the customer saves it explicitly in a service. It is then a service record: held by the organisation under that service's data class and the customer's consent, and available on every device through the services context. The step is explicit, and the customer takes it knowingly.
 
 Synchronising the edge context itself between devices is possible without giving the backend a readable copy, if it is encrypted with a key that only the customer's devices hold. The backend would then store data it cannot open. This adds key management and recovery problems that are outside the scope of this thesis, and it is left to future work (Chapter \ref{sec:future}).
 :::

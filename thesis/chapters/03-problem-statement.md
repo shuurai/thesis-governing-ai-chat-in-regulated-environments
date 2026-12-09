@@ -66,7 +66,7 @@ From the constraints in Section \ref{sec:bg-regulation} and the five tensions ab
 | Id | Requirement | From |
 |---|---|---|
 | R1 | The customer edge context (conversational content and derived memory) is not kept on the backend by default | Retention limits (PDPO DPP2(2); GDPR Art. 5); T1 |
-| R2 | The customer can see what the assistant remembers about them and can erase it at any time, and erasure reaches every copy. Correcting an item is an optional feature, not a requirement | Erasure (PDPO s. 26; GDPR Art. 17); T1 |
+| R2 | The customer can see what the assistant remembers about them and can erase it at any time, and erasure reaches every copy. Correcting an item is not a requirement; whether to offer it is a product decision outside the scope of this thesis | Erasure (PDPO s. 26; GDPR Art. 17); T1 |
 | R3 | Personal, health and financial identifiers are redacted or tokenised before data leaves the device, with a further check on the server side | Minimisation (PCPD framework; HIPAA minimum necessary); T2 |
 | R4 | The assistant can still give useful, context-aware answers under R1–R3 | T1, T2 |
 | R5 | Each answer is checked in proportion to its risk, with human review or opt-out available for high-risk cases | HKMA 2024; EU AI Act; T3 |
