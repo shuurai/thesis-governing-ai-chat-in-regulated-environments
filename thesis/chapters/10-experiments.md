@@ -35,7 +35,8 @@
 
 ::: guide
 - *Hypothesis:* H1.
-- *Conditions:* (i) full history to the model, (ii) recent turns only, (iii) on-device extracted facts plus recent turns, (iv) no memory. All inputs redacted as in the proposed design.
+- *Conditions* (as defined in Section \ref{sec:memory-context}): (i) full history to the model; (ii) recent turns only, with no summary and no memory items; (iii) recent turns, running summary and memory items, the proposed design; (iv) no memory. All inputs redacted as in the proposed design.
+- *Within (iii):* sending all memory items against sending only those matched to the question.
 - *Tasks:* multi-turn conversations where later turns depend on earlier ones.
 - *Metrics:* task success rate, factual consistency with earlier turns, unsupported claims, token cost, latency.
 :::
