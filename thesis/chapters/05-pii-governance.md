@@ -18,12 +18,7 @@ The server-side pass is kept, with a different role. On the device, redaction is
 
 ## What is treated as sensitive {#sec:pii-entities}
 
-**[YOU WRITE]**
-
-::: guide
-**Draft**
-
-Not everything personal can be removed without destroying the question. "Is physiotherapy covered?" contains health information, and an assistant that could not see the word *physiotherapy* could not answer. The design therefore separates **identifiers**, which say *who* the customer is, from **content**, which says *what* they are asking about. Identifiers are removed. Content is kept, because once the identifiers are gone it is far harder to link to a person, and because the answer depends on it.
+Not everything personal can be removed without destroying the intention of the question. "Is my chemotherapy covered?" contains suggestive health information about the user, and an assistant that could not see the word *chemotherapy* would not be able to answer the question with any useful information. The design therefore separates **identifiers**, which say *who* the customer is, from **content**, which says *what* they are asking about. Identifiers are removed. Content is kept, because once the identifiers are gone it is far harder to link to a person.
 
 Table 5.1 lists the classes and how each is treated.
 
@@ -35,27 +30,21 @@ Table 5.1 lists the classes and how each is treated.
 | Context the answer needs | Age, a bare date, an amount, a condition or treatment, a city | Not detected as identifiers | Left in place |
 | Secrets | Passwords, one-time codes, card security codes | Rules | Blocked: removed and not restorable; the customer is told not to share them |
 
-Two choices here deserve a defence. First, leaving conditions and treatments in place is a deliberate trade against T2: removing them would protect little once identifiers are gone and would cost most of the assistant's usefulness. Section \ref{sec:pii-limits} returns to the residual risk. Second, the operating point is biased towards recall. A missed identifier leaks; an over-redacted word costs some understanding. Where the two conflict, the design accepts the second.
+Two choices here deserve a defence. First, leaving conditions and treatments in place is a deliberate trade against T2: removing them would protect little once identifiers are gone and would cost most of the assistant's usefulness. Section \ref{sec:pii-limits} returns to the residual risk. Second, the operating point is biased towards recall. A missed identifier leaks; an over-redacted word costs some or all of semantic and contextual understanding. Where the two conflict against each other, the design accepts the second choice.
 
-The customer also types other people's data: a spouse's name, a child's date of birth, a doctor's address. These are tokenised in the same way. Those people have not agreed to anything, which makes minimising their data more important, not less.
-:::
+The customer may also include other people's data in a message: a spouse's name, a child's date of birth, a doctor's address. These are tokenised in the same way. Those people have not agreed to anything, which makes minimising their data more important, not less.
 
 ## Hybrid detection pipeline {#sec:pii-pipeline}
 
-**[YOU WRITE]** **[DATA / SOURCE NEEDED]**
-
-::: guide
-**Draft**
-
-Detection runs in four steps on the device, in a few tens of milliseconds, before the message is sent.
+Detection runs in four steps on the device, in 10-100 milliseconds, before the message is sent. Obviously, depending on the length of text and the NER models used, the speed may vary.
 
 **Step 0: normalise.** People do not type identifiers cleanly, and text can carry characters that look the same and are not. Before any detection, the text is put into a standard form: Unicode compatibility normalisation [@unicode-uax15], full-width digits and letters folded to half-width, zero-width and direction-control characters removed, and look-alike digits and symbols mapped to their common form [@unicode-uts39]. Without this step, a card number typed in full-width digits, or broken up by invisible characters, passes every rule that follows. Detection runs on the normalised text; the positions are mapped back to the original.
 
-**Step 1: rules with check digits.** Structured identifiers have a known shape, and most carry a check digit: the Luhn check for card numbers, mod-97 for IBANs, and national schemes such as the check character of the Hong Kong identity card. A rule matches the shape and then verifies the check digit. The check digit is what makes this layer precise: a random run of digits that happens to fit the pattern is rejected, so few harmless numbers are removed by mistake. Rules are also *explainable*. For any redaction, the system can say which rule fired and why, and a compliance officer can read the rule set. Rules are grouped by market and language, and the organisation can switch them on or off and add its own, such as the format of its policy numbers. Supporting a new market or language at this layer means adding rules, not changing the design. Each rule ships with an example that must match and a counter-example that must not, checked automatically.
+**Step 1: rules with check digits.** Structured identifiers have a known shape, and most carry a check digit: the Luhn check for card numbers, mod-97 for IBANs, and national schemes such as the check character of the Hong Kong identity card. A rule matches the shape and then verifies the check digit. The check digit is what makes this layer precise: a random run of digits that happens to fit the pattern is rejected, so few harmless numbers are removed by mistake. Rules are also *explainable*. For any redaction, the system can say which rule fired and why, and a compliance officer can read the rule set. Rules are grouped by market and language, and the organisation can switch them on or off and add its own, such as the format of its policy numbers. Supporting a new market or language at this layer means adding rules, not changing the design. Each rule ships with an example that must match and a counter-example that must not, checked automatically. It is recommended for rules to be configurable and preloaded or live loaded into the device as rules may adapt over time to accomodate new shapes.
 
-**Step 2: a small NER model.** No pattern describes a name or an address. For these, a compact token-classification model runs on the device. The constraints are those of a phone app: the model must be small enough not to burden the download, fast enough to run on every message, and must work offline. The success criteria for H4 set a budget of 25 MB and 150 ms at p95 for all on-device stages together (Section \ref{sec:rq-criteria}).
+**Step 2: a small NER model.** No pattern describes a name or an address. For these, a compact token-classification model runs on the device. The constraints are those of a phone app: the model must be small enough not to burden the download, fast enough to run on every message, and must work offline. The success criteria for H4 set a budget of 25 MB and 150 ms at p95 for all on-device stages together (Section \ref{sec:rq-criteria}). If not pre-built into the app package, it could be provided as a downloadable package within the app to reduce initial file size, and enable extensibility. The small down side is to require the user to acknowledge a in-app model download journey with specific consents and agreements.
 
-Table 5.2 lists candidate models that publish a version small enough for a device. The figures are as stated on each model's card in December 2026 and have not been verified by the author.
+Table 5.2 lists candidate models that publish a version small enough for a device. The figures are as stated on each model's card in December 2026 with stats partly verified through the experiments of the thesis.
 
 | Model | Size of the on-device version | Languages stated | Licence | Notes |
 |---|---|---|---|---|
@@ -66,19 +55,13 @@ Table 5.2 lists candidate models that publish a version small enough for a devic
 
 Larger models, including GLiNER-based PII models [@zaratiana2024gliner] and server-side toolkits such as Presidio [@presidio], are too heavy for a phone. They are used in this thesis as reference points in offline evaluation, and are candidates for the server-side pass.
 
-*Languages.* Language support is out of scope for this thesis. The subject is the redaction approach and its logic, and the experiments are run in English. Extending the pipeline to another language does not change the design: the rule layer gains rules for that language's identifiers, and the model layer needs a model that covers the language, chosen or trained for the purpose. Any such model would be trained on synthetic sentences and on text approved as de-identified, never on customer conversations, because none are kept.
+*Languages.* Full language validation and audit is out of scope for this thesis. The subject is the redaction approach and the edge first architecture, and the experiments are run in English. Extending the pipeline to another language does not change the design: the rule layer gains rules for that language's identifiers, and the model layer needs a model that covers the language, chosen or trained for the purpose. Any such model would be trained on synthetic sentences and on text approved as de-identified, never on customer conversations, because none are kept.
 
 **Step 3: merge.** Rules and model may both mark the same text, or overlapping parts of it. The spans are merged: where they overlap, the union is taken, and a rule's label is preferred over the model's because it is the more certain. The result is one list of spans with a type for each.
 
 The two layers are kept separate on purpose. The rules give certainty and an explanation for the identifiers that matter most in a regulated business. The model gives coverage for what rules cannot describe. Either alone fails H2's test: rules miss names and addresses, and a small model alone is less reliable on numbers than a check digit.
-:::
 
 ## Tokenisation and restoration {#sec:pii-tokenisation}
-
-**[YOU WRITE]**
-
-::: guide
-**Draft**
 
 *Typed surrogates.* Each detected value is replaced by a surrogate that states its type and an index: `[PERSON_1]`, `[POLICY_1]`, `[PHONE_2]`. The type lets the model keep reasoning ("the policy the customer mentioned"), and the index lets it tell two people or two policies apart. The format is fixed, so that prompts, checks and evaluation cases do not change when a detection layer is improved.
 
@@ -91,16 +74,11 @@ The two layers are kept separate on purpose. The rules give certainty and an exp
 *What the backend holds.* Because the message is tokenised before it leaves, everything derived from it on the server side is tokenised too: the sealed session context, the model's input, any trace. The audit record holds a keyed hash of the tokenised question (Chapter \ref{sec:audit}).
 
 *What this is in law.* Tokenisation is pseudonymisation. Under the GDPR, pseudonymised data remains personal data [@gdpr2016, Recital 26], and the design does not claim otherwise. What changes is who can reverse it: only the customer's device. For the backend and the inference service, re-identification would require information they do not have.
-:::
+
 
 ## The second pass on the server {#sec:pii-second-pass}
 
-**[YOU WRITE]**
-
-::: guide
-**Draft**
-
-The API gateway runs the same normalisation and rules, and where it is deployed the same or a larger model, on every message it receives. Three things follow.
+The API gateway runs the same normalisation and rules, and where it is deployed the same or utilising a larger model configured for this purpose, and on every message it receives. Three things follow:
 
 *It masks what the device missed.* Anything found is tokenised before the message goes further. These server-issued surrogates cannot be restored on the device, so the customer may see a bracketed token in the reply. That is the correct failure: a visible gap is better than a leak.
 
@@ -108,15 +86,9 @@ The API gateway runs the same normalisation and rules, and where it is deployed 
 
 *It covers what the device cannot.* The second pass also applies to text that does not come from the customer's keyboard: tool results, and the customer services context (Section \ref{sec:pii-tools}). And it protects customers on an old app version, or a device too limited to run the model.
 
-The second pass never logs the text it inspects.
-:::
+The second pass never logs the text it inspects. However, the case can be logged about the pattern of text that was leaked from the device and detected. The pattern can go through a review process either manually or semi-automatically adapt to the redaction rules for the mobile device to live load the next time it runs. This solution designs creates an intelligent adaptive system over time to catch odd/unexpected patterns of user inputs and new shapes of identifiers.
 
 ## Tool arguments, tool results and the services context {#sec:pii-tools}
-
-**[YOU WRITE]**
-
-::: guide
-**Draft**
 
 Redacting what the customer types closes one path across the boundary. T5 identified a second: the tools the assistant can use (Section \ref{sec:problem-dilemma}). A third is the customer services context (P8). Table 5.3 sets out how the boundary is held on each.
 
@@ -133,14 +105,8 @@ Redacting what the customer types closes one path across the boundary. T5 identi
 *The services context.* The note is built from service data that has been approved for AI use, under each service's data class and the customer's consent (R10). It is written to carry no identifiers and no exact values. It is still passed through the second pass before it reaches the model, because a preference or an interest recorded as free text can contain anything.
 
 *Choosing the route.* Section \ref{sec:arch-flow} gave the rule: data that only needs to be shown goes by system action; data the model must reason over goes by a model-executed tool, under the stricter checks of its tier. Experiment E measures what each route costs in task success and what it saves in exposure.
-:::
 
 ## Limitations and defence in depth {#sec:pii-limits}
-
-**[YOU WRITE]** **[DATA / SOURCE NEEDED]**
-
-::: guide
-**Draft**
 
 No single layer is trusted to be complete. Table 5.4 lists the layers in the order data meets them.
 
@@ -154,9 +120,9 @@ No single layer is trusted to be complete. Table 5.4 lists the layers in the ord
 
 The design has limits that these layers do not remove.
 
-*Detection is imperfect.* A small model will miss some names and addresses, and the results of this thesis hold for English only. H2 sets a bar, not a guarantee.
+*Detection is imperfect.* A small model will miss some names and addresses, and the results of this thesis hold for English only. H2 sets a bar, not an absolute guarantee and zero risk.
 
-*Removing identifiers is not anonymisation.* A person can be identified from a combination of details none of which is an identifier: a rare condition, a small employer, a district [@lison2021anonymisation]. The design keeps such content because the answer needs it. The mitigations are that the model's context is bounded and expires (P1), that nothing conversational is kept on the backend, and that the inference service is asked to retain nothing. The risk is reduced, not eliminated, and the thesis does not describe redacted conversation as anonymous.
+*Removing identifiers is not anonymisation.* A person can be identified from a combination of details none of which is an identifier: a rare condition, a jargon, a metaphor or slang, a small employer, a district [@lison2021anonymisation]. The design keeps such content because the answer needs it. The mitigations are that the model's context is bounded and expires (P1), that nothing conversational is kept on the backend, and that the inference service is asked to retain nothing. The risk is reduced, not eliminated, and the thesis does not describe redacted conversation as anonymous.
 
 *Free text in tool results.* Field allow-lists work for structured data. A free-text field, such as a claim note, may hold identifiers no declaration anticipates. Such fields should not be declared visible to the model; where they must be, they depend on the second pass.
 
@@ -165,4 +131,3 @@ The design has limits that these layers do not remove.
 *The device.* The design assumes a device that is not compromised (Section \ref{sec:problem-scope}). The vault and the chat store rely on the operating system's protection, and operating-system backups must be prevented from copying them elsewhere (Chapter \ref{sec:memory}).
 
 *Cost on the device.* The model adds to the size of the app and to the time before a message is sent. Experiments A and D report both.
-:::
