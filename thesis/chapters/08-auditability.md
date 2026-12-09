@@ -34,6 +34,7 @@ Starting field list. Justify each field, and say what is deliberately *absent* (
 | `risk_tier` | Tier assigned to the request (Chapter \ref{sec:output-governance}) |
 | `execution` | Answered, system action, model-executed tool, fallback, human handover |
 | `tool_name` | Which approved tool or chain was called |
+| `services_context_ref` | Which version of the customer services context was used, if any (never its text) |
 | `input_hash`, `output_hash` | Proof of content without retaining it |
 | `redaction_counts` | Entities redacted on the device and caught by the server-side scan (leak count) |
 | `evaluator_verdicts` | Rule and judge outcomes, threshold applied |

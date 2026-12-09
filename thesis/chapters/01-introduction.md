@@ -199,6 +199,10 @@ customer-facing chat in regulated sectors, with insurance as the primary case.
 It does not cover training or fine-tuning foundation models, voice input (left
 to future work), or jurisdiction-specific legal advice: the regulations are used
 to derive design constraints, not to give a legal, financial or medical opinion.
+The subject is the context that arises from the customer's conversation and device (the
+*customer edge context*, Section \ref{sec:problem-setting}). Context built on the backend from the data
+of the organisation's services is described as part of the design but is not evaluated.
+The thesis is written as a reference design, with CareVoiceOS Next as its first implementation.
 
 **Contributions.** _(Optional subsection.)_ (i) An edge-first reference
 architecture for regulated conversational AI; (ii) a layered PII governance

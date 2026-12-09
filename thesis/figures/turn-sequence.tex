@@ -43,13 +43,13 @@
 % 3 understand
 \draw[msg] (\xP,-5.2) -- node[lbl, pos=0.5]{understand: tokenised text} (\xL,-5.2);
 \draw[ret] (\xL,-5.75) -- node[lbl, pos=0.5]{route, language, search query} (\xP,-5.75);
-\node[self] at (\xP+0.1,-6.35) {rules set route and risk tier;\\retrieve approved passages, values as slots};
+\node[self] at (\xP+0.1,-6.4) {rules set route and risk tier;\\retrieve approved passages, values as slots;\\add customer services context};
 % opt B
-\draw[frame] (7.3,-7.0) rectangle (14.9,-8.65);
-\node[frametag] at (7.3,-7.0) {opt};
-\node[font=\sffamily\scriptsize\itshape, anchor=north west] at (7.95,-7.0) {Path B: the answer must reason over customer data (model-executed tool)};
-\draw[msg] (\xP,-7.85) -- node[lbl]{call through tool gateway} (\xB,-7.85);
-\draw[ret] (\xB,-8.4) -- node[lbl]{declared fields only} (\xP,-8.4);
+\draw[frame] (6.9,-7.2) rectangle (14.9,-8.85);
+\node[frametag] at (6.9,-7.2) {opt};
+\node[font=\sffamily\scriptsize\itshape, anchor=north west, fill=white, inner sep=2pt, yshift=-1pt] at (7.6,-7.2) {Path B: model-executed tool (the answer reasons over data)};
+\draw[msg] (\xP,-8.1) -- node[lbl]{call through tool gateway} (\xB,-8.1);
+\draw[ret] (\xB,-8.6) -- node[lbl]{declared fields only} (\xP,-8.6);
 % 4 answer
 \draw[msg] (\xP,-9.3) -- node[lbl, pos=0.5]{answer: passages, slots, reduced fields} (\xL,-9.3);
 \draw[ret] (\xL,-9.85) -- node[lbl, pos=0.5]{draft with slots; proposed action} (\xP,-9.85);

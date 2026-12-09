@@ -19,7 +19,7 @@ One subsection or paragraph per RQ1–RQ4: what the evidence says, how strongly,
 **[YOU WRITE]**
 
 ::: guide
-Go back to R1–R9 (Section \ref{sec:problem-requirements}): met, partly met or not met, with the evidence for each. Chapter 3 promises this section, so keep it.
+Go back to R1–R10 (Section \ref{sec:problem-requirements}): met, partly met or not met, with the evidence for each. Chapter 3 promises this section, so keep it.
 :::
 
 ## Practical implications {#sec:disc-implications}

@@ -2,6 +2,13 @@
 
 Newest first. One entry per milestone or notable decision.
 
+## 2026-12-09 — Two contexts; the thesis as reference design
+
+- Decided: the thesis is the reference design (north star) and CareVoiceOS Next is its first implementation. Where they differ, the thesis states the target and Chapter 4 reports the product's status.
+- Decided: two contexts. The *customer edge context* (conversation and what is derived from it) lives on the device and is the subject of the thesis. The *customer services context* (data the services generate and keep, and context built from it) lives on the backend under existing data governance; it is part of the design but outside the experiments.
+- Chapter 3: data table regrouped by context with one new row; R1 reworded to name the edge context; R10 added for the services context. The hypotheses and the success criteria tagged `v0.2-preregistration` are unchanged.
+- Chapter 4: principle P8 (two contexts, one explicit bridge); services-context component; Figures 4.1 and 4.2 updated.
+
 ## 2026-12-09 — Success criteria set before any experiment
 
 - Chapter 3 reviewed and reworded by the author, including T5 (tool use versus the data boundary) and requirement R9.

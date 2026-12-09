@@ -1,6 +1,6 @@
 # Proposed Architecture: Edge-First Compliant Chat Framework {#sec:architecture}
 
-Chapter \ref{sec:problem} stated the problem as five tensions (T1–T5) and nine requirements (R1–R9). This chapter presents the architecture proposed to meet them. Section \ref{sec:arch-overview} gives the overall picture: where each kind of data lives and what may cross the egress boundary and the inference boundary. Section \ref{sec:arch-principles} sets out the design principles, one for each tension. Section \ref{sec:arch-components} describes the components, and Section \ref{sec:arch-flow} follows a single turn through them. Section \ref{sec:arch-requirements} maps the requirements to the components that meet them. Section \ref{sec:arch-case} states which parts are built in the case product and which are proposed. Chapters \ref{sec:pii} to \ref{sec:audit} then examine individual parts in depth.
+Chapter \ref{sec:problem} stated the problem as five tensions (T1–T5) and ten requirements (R1–R10). This chapter presents the architecture proposed to meet them. Section \ref{sec:arch-overview} gives the overall picture: where each kind of data lives and what may cross the egress boundary and the inference boundary. Section \ref{sec:arch-principles} sets out the design principles, one for each tension. Section \ref{sec:arch-components} describes the components, and Section \ref{sec:arch-flow} follows a single turn through them. Section \ref{sec:arch-requirements} maps the requirements to the components that meet them. Section \ref{sec:arch-case} states which parts are built in the case product and which are proposed. Chapters \ref{sec:pii} to \ref{sec:audit} then examine individual parts in depth.
 
 ## Overview {#sec:arch-overview}
 
@@ -10,20 +10,21 @@ Chapter \ref{sec:problem} stated the problem as five tensions (T1–T5) and nine
 
 The architecture divides the system into three zones of decreasing trust: the customer's device, the organisation's backend, and LLM inference (Figure \ref{fig:architecture}). The device is the only place where conversational content exists in readable form after a turn has ended. The backend processes each turn and then keeps nothing conversational. The model sees only what the backend sends for a single inference, whether the organisation hosts it or an external service does.
 
-Table 4.1 places the four kinds of data from Section \ref{sec:problem-setting} in these zones.
+Table 4.1 places the kinds of data from Section \ref{sec:problem-setting} in these zones.
 
-| Kind of data | Lives | Crosses the egress boundary as | Kept by the backend |
-|---|---|---|---|
-| Conversational content | Device (readable chat) | Tokenised text, for the current turn only | No |
-| Session context and derived memory | Device (sealed session context; memory items) | A sealed, expiring context the device carries but cannot alter | No |
-| Business records | Backend business systems | To the device directly, for display; to the model only as reduced fields or value slots | Yes, under existing rules |
-| Audit evidence | Backend audit log | Does not come from the device as content; written by the backend as hashes, identifiers and codes | Yes, without conversational content |
+| Context | Kind of data | Lives | Reaches the backend or the model as | Kept by the backend |
+|---|---|---|---|---|
+| Customer edge context | Conversational content | Device (readable chat) | Tokenised text, for the current turn only | No |
+| Customer edge context | Session context and derived memory | Device (sealed session context; memory items) | A sealed, expiring context the device carries but cannot alter | No |
+| Customer services context | Service records | Backend business systems | To the device directly, for display; to the model only as reduced fields or value slots | Yes, under existing rules |
+| Customer services context | Services-derived context | Backend, sealed | To the model as a short, minimised note built from approved items | Yes, while approvals and consent hold |
+| — | Audit evidence | Backend audit log | Written by the backend as hashes, identifiers and codes | Yes, without conversational content |
 
 The design is a hybrid in the sense of Section \ref{sec:bg-architectures}. It keeps the model, the approved knowledge and the business tools on the server, where the organisation can govern them, and keeps the customer's words and what is remembered about them on the customer's own device.
 
 ## Core principles {#sec:arch-principles}
 
-Seven principles shape the solution design. The first five answer the five tensions in order; the last two is applicable for all.
+Eight principles shape the solution design. The first five answer the five tensions in order; the last three apply to all.
 
 **P1. Memory stays with the customer (T1).** The readable conversation is stored only on the device. What the model needs from earlier turns get injected as a *sealed session context*: a bounded record of recent turns and a defined length summary for the entire chat session, sealed by transitional service, handed to the device, and sent back with the next message to the device for the user to see. The backend opens it for the turn and keeps no copy. Because it is bounded (a fixed number of turns and a size-limited summary) and expires, context cannot grow infinitely into a customer biography. Because it is sealed and bound to the customer and the session, the device cannot edit it, which closes a known prompt attack in which a forged "the assistant said" turn is used to steer the model. Because it is sealed with a key held for that customer, destroying the key makes every outstanding context unreadable at once, which gives erasure a precise technical meaning (R2).
 
@@ -38,6 +39,8 @@ Seven principles shape the solution design. The first five answer the five tensi
 **P6. Figures are filled in, never generated.** Amounts, limits, dates and other values that must be exactly right are not written by the model. Approved values are held as named facts. The model receives a labelled slot in place of the value ("physiotherapy annual limit") and writes its sentence around the slot. After the answer has passed its checks, the backend or the edge handler fills the slot with the approved value, formatted for the customer's locale. A check refuses any number the model writes on its own. The model therefore cannot misquote, round or add up a figure it never saw, and the same mechanism keeps customer-specific values out of its context. This is the primary way the design delivers deterministic correctness for the highest-risk content without scripting the whole reply with even 0.1% chance of outputing wrong numeric values.
 
 **P7. Only approved content and approved tool chains run.** The model answers from knowledge the organisation has approved, with clinical and financial content approved by a person competent in that field before it can be used. The model can call only tools that are registered, switched on by the organisation, and approved for the data they touch.
+
+**P8. Two contexts, one explicit bridge.** The customer edge context stays on the device (P1). The customer services context stays on the backend, under the governance of the services that own the data. Nothing moves from the first to the second unless the customer does so explicitly through a service, such as submitting a claim or saving a preference; a conversation never becomes a service record on its own. In the other direction, the services context reaches the model only as a short note built ahead of time from items approved for AI use, minimised and with exact values as slots (P6).
 
 **Session context: sealed** The customer can read the chat history but not the sealed context, so R2's "see and correct what the assistant remembers" is met for long-term memory items (Chapter \ref{sec:memory}) and only indirectly for the session context (bounded, expiring, clearable with *New chat*). The customer has the control right to clear all memory context stored on the edge device at any point in time by starting a new chat. Just clearing session is somewhat equivalent to starting a new chat.
 
@@ -61,6 +64,7 @@ Seven principles shape the solution design. The first five answer the five tensi
 - **Tool registry and tool gateway.** The approved tools; for each, the fields the model may see.
 - **Evaluators.** Deterministic checks, and a judge model different from the answering model (Chapter \ref{sec:output-governance}).
 - **Audit log.** Append-only turn records without conversational content (Chapter \ref{sec:audit}).
+- **Services context.** A short note about the customer, built ahead of time from service data approved for AI use, kept sealed, rebuilt when that data changes and forgotten on erasure or when consent is withdrawn. It is the only part of the customer services context the model receives outside a tool call.
 - **Key service.** Holds a data key per customer, used to seal that customer's session contexts; destroying it is part of erasure.
 
 *Outside*
@@ -84,7 +88,7 @@ Consider a customer who asks: *"Is physiotherapy covered under policy HK-482913,
 2. **Gateway: admit.** The gateway authenticates the customer and runs the second redaction pass. Finding nothing, it counts no leak.
 3. **Pipeline: open and pre-check.** The sealed context is opened; an altered, expired or foreign context is refused and a new chat begins. Safety rules run on the message before any model is called. A crisis match ends the turn here with the approved safety message.
 4. **Model: understand.** The first model call classifies the request: its route (here, a plan question plus a balance), its language, and a search query. Rules, not the model, then decide the final route and the **risk tier**; where signals disagree the higher tier applies.
-5. **Pipeline: retrieve.** Approved knowledge is searched. Passages reach the model with slots in place of values, for example `[[F1: physiotherapy annual limit]]`. If nothing relevant and approved is found, the turn is declined with a way to reach a person; the model is not asked to improvise.
+5. **Pipeline: retrieve.** Approved knowledge is searched. Passages reach the model with slots in place of values, for example `[[F1: physiotherapy annual limit]]`. If nothing relevant and approved is found, the turn is declined with a way to reach a person; the model is not asked to improvise. The pipeline also adds the customer services context, where one exists and its approvals hold.
 6. **Tool path, chosen by tier and kind of request (P5).**
    - *"How much is left"* depends on the customer's own claims, a Tier 3 value. **Path A, system action:** the model's answer proposes *show remaining physiotherapy benefit for `[POLICY_1]`*. The device resolves the surrogate, calls the policy API as the customer, and shows the balance in a prebuilt screen. The balance never reaches the model.
    - **Path B, model-executed tool:** where the answer must reason over the data, the tool gateway obtains the real argument through a channel that does not pass through the model, calls the API, and returns only the declared fields, with values as slots where they must be exact.
@@ -115,14 +119,15 @@ Table 4.2 summarises how tier and kind of request select the executor.
 | R7 | Small on-device model; rules first | Depends on device class | Ch. \ref{sec:pii} | Exp. A, D |
 | R8 | Shared, stateless backend; per-customer state is a key and a device-held context | — | Ch. \ref{sec:discussion} | — |
 | R9 | System actions; tool gateway with declared fields; value slots | Model cannot reason over what it never sees | Ch. \ref{sec:pii} | Exp. E |
+| R10 | Services context built from approved service data only; explicit bridge between the two contexts (P8) | Relies on the organisation's data governance | Ch. \ref{sec:memory} | Outside the experiments |
 
-R2, R6 and R8 are argued by design rather than measured. Say so plainly, and consider whether a simple check is possible for each (for example, an erasure test that shows a sealed context can no longer be opened after the key is destroyed).
+R2, R6 and R8 are argued by design rather than measured. R10 concerns the customer services context, which is part of the design but outside the experimental scope of this thesis (Section \ref{sec:problem-scope}).
 
-## What is built and what is proposed {#sec:arch-case}
+## Implementation status in CareVoiceOS Next {#sec:arch-case}
 
-The architecture grew out of work on the conversational concierge of CareVoiceOS Next (v4.0), by The CareVoice Limited, and parts of it run there today. Other parts are proposed in this thesis and are not yet built. Table 4.3 states which is which, as of December 2026. Chapter \ref{sec:cases} describes the product and the case in full.
+The architecture grew out of work on the conversational concierge of CareVoiceOS Next (v4.0), by The CareVoice Limited, and parts of it run there today. Other parts are proposed in this thesis and are not yet built. This thesis is written as the reference design for that product: where the two differ, the thesis states the target and Table 4.3 states the status, as of December 2026. Chapter \ref{sec:cases} describes the product and the case in full.
 
-| Element | In the case product | 
+| Element | Status |
 |---|---|
 | Conversation kept on the device; none stored on the backend | Built |
 | Sealed, bounded, expiring session context carried by the device | Built |
@@ -135,14 +140,17 @@ The architecture grew out of work on the conversational concierge of CareVoiceOS
 | Redaction on the server: normalisation, rules with check digits, rules by market that operators can edit | Built |
 | Cards that open a prebuilt journey in the app (the routing form of a system action) | Built |
 | Calls to other services through a broker that shows the model only declared fields | Built |
-| Judge model different from the answering model | Built for offline evaluation before release; **proposed** as a per-turn check with tier thresholds |
-| Redaction on the device, token vault, small NER model | **Proposed** (planned in the product) |
-| Action handler that resolves surrogates and calls a business API on the device | **Proposed** |
-| Risk tiers with per-tier thresholds and fallbacks | **Proposed** |
-| Long-term memory on the device with a memory view | **Proposed** |
+| Customer services context: a short note built ahead of time from service data approved for AI use, sealed, rebuilt on change, forgotten on erasure | Built |
+| Judge model different from the answering model | Built for offline evaluation before release; **roadmap** as a per-turn check with tier thresholds |
+| Redaction on the device, token vault, small NER model | **Roadmap** |
+| Action handler that resolves surrogates and calls a business API on the device | **Roadmap** |
+| Risk tiers with per-tier thresholds and fallbacks | **Roadmap** |
+| Long-term memory on the device with a memory view | **Roadmap** |
 
-**[DECIDE] Redaction today is on the server.** Until device redaction exists, the customer's text reaches the backend as written and is masked there before any model call. The thesis should say this directly: the product currently implements the *second* layer of P2, and Experiment A evaluates the first.
+Three points follow from treating this thesis as the reference design and the product as its first implementation.
 
-**[DECIDE] Long-term memory.** The thesis places long-term memory on the device. The product's current plan places it on the server, sealed with the customer's key, so that it can follow the customer across devices. These are different answers to T1. Either argue for the device and treat the sealed server copy as the cross-device option (Section \ref{sec:memory-cross-device}), or revise R1.
+*Redaction.* Redaction on the device is part of the architecture. The product today implements the second layer of P2, the pass on the server: until the device layer is built, the customer's text reaches the backend as written and is masked there before any model call. Experiment A evaluates the device layer.
 
-**[DECIDE] Customer context built on the server.** The product builds a short note about the customer from profile data that a data officer has approved for AI use, and keeps it sealed on the backend. It is derived from business records, not from conversation, so it arguably falls outside R1. Say where it sits among the four kinds of data in Section \ref{sec:problem-setting}, or add a fifth.
+*Long-term memory.* Memory derived from conversation is customer edge context and lives on the device. What a customer wants remembered across devices is saved explicitly as a preference in a service; it is then service data, visible to the customer and governed like any other (P8).
+
+*Context built on the backend.* The short note the product builds from profile and service data approved for AI use is the customer services context. It is outside R1, which concerns the edge context, and is covered by R10.

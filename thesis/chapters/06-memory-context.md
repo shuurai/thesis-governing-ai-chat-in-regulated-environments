@@ -11,12 +11,13 @@
 **[YOU WRITE]**
 
 ::: guide
-Start from the four kinds of data in Section \ref{sec:problem-setting} and say where each lives in this design and for how long:
+Start from the two contexts in Section \ref{sec:problem-setting} and say where each kind of data lives in this design and for how long:
 
-- conversational content → device only;
-- derived memory → device only;
-- business records → backend, under existing retention rules;
+- *customer edge context* (the subject of this chapter): conversational content and derived memory → device only;
+- *customer services context*: service records and the services-derived context → backend, under each service's existing rules (R10); described here, not evaluated;
 - audit evidence → backend, with no conversational content.
+
+State the bridge rule (P8): nothing moves from the edge context to the services context unless the customer does it explicitly through a service.
 
 Distinguish the current session's context (temporary) from memory kept across sessions.
 :::
@@ -34,7 +35,7 @@ Extracted facts, summaries and preferences, as opposed to raw conversation. Argu
 **[YOU WRITE]**
 
 ::: guide
-How the device builds the context for each turn: recent turns, relevant memory items, and what is left out. The four strategies compared in Experiment B (full history, recent turns, on-device facts plus recent turns, no memory) and why the third is the proposed default. Token budget and cost.
+How the context for each turn is assembled from both sides: the device supplies recent turns and relevant memory items; the backend adds the customer services context where approvals hold. What is left out. The four strategies compared in Experiment B (full history, recent turns, on-device facts plus recent turns, no memory) and why the third is the proposed default. Token budget and cost.
 :::
 
 ## Memory lifecycle and customer control {#sec:memory-lifecycle}
@@ -54,5 +55,5 @@ How the device builds the context for each turn: recent turns, relevant memory i
 **[YOU WRITE]**
 
 ::: guide
-If covered: synchronisation with keys only the customer holds (end-to-end encryption), so the backend stores ciphertext it cannot read. Otherwise move this to Future Work (Chapter \ref{sec:future}).
+The default answer in this design: what should follow the customer across devices is saved explicitly as a preference in a service and becomes service data (P8). If going further: synchronisation with keys only the customer holds (end-to-end encryption), so the backend stores ciphertext it cannot read. Otherwise move this to Future Work (Chapter \ref{sec:future}).
 :::

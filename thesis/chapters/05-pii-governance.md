@@ -45,6 +45,7 @@ The second path across the boundary (T5, Section \ref{sec:problem-dilemma}).
 
 - *Arguments:* a surrogate cannot be resolved on the backend. Options: the device resolves it (system action), or the tool gateway receives the real value through a separate, authenticated channel that never passes through the model.
 - *Results:* reduce to what the answer needs (field allow-lists per tool), then redact what remains before the model sees it.
+- *A third route:* the customer services context (P8, R10) brings service data to the model as a short note built ahead of time from approved items. Say how it is minimised (no identifiers, values as slots) and that the second redaction pass applies to it too.
 - *Choosing the pattern:* show-only requests → system action; reason-over-data requests → model-executed tool with reduced results. Link to the risk tiers in Chapter \ref{sec:output-governance}.
 :::
 

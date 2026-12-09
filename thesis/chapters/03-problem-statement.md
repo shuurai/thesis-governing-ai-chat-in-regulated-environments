@@ -6,16 +6,21 @@ Chapter \ref{sec:background} showed that each part of the problem has partial an
 
 The setting is a customer-facing chat assistant inside a regulated organisation's mobile app, for example an insurer's. Five parties are involved: the **customer**, who owns the device and the conversation; the **device** running the app; the organisation's **backend** including domain **services** and **data stores**, which holds business systems such as policies and claims; an **LLM inference service**, which runs the model and may be hosted by the organisation itself or provided by a third party; and the **regulator**, who may ask the organisation to show how data was handled.
 
-A **turn** is one customer message and the AI assistant's reply. Four kinds of data arise around this primitive use case:
+A **turn** is one customer message and the AI assistant's reply. Data arises around this primitive use case in two contexts, with audit evidence beside them:
 
-| Kind of data | Examples | Who needs it, and for how long |
-|---|---|---|
-| Conversational content | The customer's messages, the assistant's replies | The customer, for as long as they want it; the model, only for the current turn |
-| Derived memory | Summaries, extracted facts ("has a physiotherapy claim open"), preferences | The assistant, to give context in later turns |
-| Business records | Policies, claims, payments | The organisation, under existing retention rules |
-| Audit evidence | Which tool was called, which rules and model versions decided, what was allowed or refused | The organisation and the regulator, for the audit period |
+| Context | Kind of data | Examples | Who needs it, and for how long |
+|---|---|---|---|
+| Customer edge context | Conversational content | The customer's messages, the assistant's replies | The customer, for as long as they want it; the model, only for the current turn |
+| Customer edge context | Derived memory | Summaries, extracted facts ("has a physiotherapy claim open"), preferences mentioned in conversation | The assistant, to give context in later turns |
+| Customer services context | Service records | Policies, claims, payments; activity and preferences a service records | The organisation, under each service's existing data class and retention rules |
+| Customer services context | Services-derived context | A short note about the customer built from service records approved for AI use | The assistant, while the approvals and the customer's consent hold |
+| — | Audit evidence | Which tool was called, which rules and model versions decided, what was allowed or refused | The organisation and the regulator, for the audit period |
 
-The **egress boundary** is the point where/when data of any of the four kinds leaves the customer's device. Everything this thesis proposes is about what may cross that boundary, in which form, and what may be kept on the other side.
+The **customer edge context** is everything the customer says to the assistant and everything derived from it. The **customer services context** is the data that the organisation's services generate and keep for the customer, whether or not any AI is involved, together with any context built from that data. The two differ in origin and in who governs them: the edge context belongs with the customer and is the subject of this thesis; the services context is already governed by the data classes, consent, retention and approvals of the services that own it.
+
+One rule connects the two. Nothing moves from the edge context into the services context unless the customer does so explicitly through a service, for example by submitting a claim or saving a preference. A conversation never becomes a service record on its own.
+
+The **egress boundary** is the point where/when data leaves the customer's device. Everything this thesis proposes is about what may cross that boundary, in which form, and what may be kept on the other side.
 
 ## The central dilemma {#sec:problem-dilemma}
 
@@ -60,7 +65,7 @@ From the constraints in Section \ref{sec:bg-regulation} and the five tensions ab
 
 | Id | Requirement | From |
 |---|---|---|
-| R1 | Conversational content and derived memory are not kept on the backend by default | Retention limits (PDPO DPP2(2); GDPR Art. 5); T1 |
+| R1 | The customer edge context (conversational content and derived memory) is not kept on the backend by default | Retention limits (PDPO DPP2(2); GDPR Art. 5); T1 |
 | R2 | The customer can see, correct and erase what the assistant remembers, and erasure reaches every copy | Erasure (PDPO s. 26; GDPR Art. 17); T1 |
 | R3 | Personal, health and financial identifiers are redacted or tokenised before data leaves the device, with a further check on the server side | Minimisation (PCPD framework; HIPAA minimum necessary); T2 |
 | R4 | The assistant can still give useful, context-aware answers under R1–R3 | T1, T2 |
@@ -69,6 +74,7 @@ From the constraints in Section \ref{sec:bg-regulation} and the five tensions ab
 | R7 | The design runs on ordinary mobile devices at a latency customers accept | Practicality |
 | R8 | The cost does not grow with one isolated runtime per customer | Practicality (Section \ref{sec:bg-architectures}) |
 | R9 | Tool use does not breach the data boundary: identifiers in tool arguments are resolved only where the real value may be, tool results are redacted or reduced before the model sees them, and data that only needs to be shown to the customer can be fetched and displayed on the device without passing through the model | Minimisation; T2, T5 |
+| R10 | The customer services context is built only from service data approved for AI use, under each service's data class and the customer's consent; it is minimised before it reaches the model, rebuilt when the data changes, and forgotten on erasure or when consent is withdrawn | Existing data governance; minimisation; T1, T2 |
 
 ## Research questions {#sec:rq}
 
@@ -123,5 +129,7 @@ The risk limits in H3 are illustrative. As Section \ref{sec:problem-dilemma} exp
 *Trust assumptions.* The customer's device is trusted to hold the customer's own data; it is protected by the operating system's storage encryption and app sandbox. The backend, services and the LLM inference service are treated as *honest but curious*: they follow the protocol, but anything they receive may be logged, retained or exposed, so the design minimises what they receive. This holds whoever runs the model. An external service is assumed to offer a no-retention endpoint, and a self-hosted model still has logs and operators; in neither case does the design rely on that alone.
 
 *Out of scope.* A compromised or rooted device; an attacker who already controls the customer's account; attacks on the model itself such as prompt injection, beyond the output checks of Chapter \ref{sec:output-governance}; voice input, and image input beyond conversion to text; and the training or fine-tuning of foundation models. Regulations are used to derive design constraints, not to give legal advice for any jurisdiction (Section \ref{sec:intro-objectives}).
+
+*Customer services context.* The thesis is about the customer edge context. The customer services context is included in the design, because a working assistant needs what the organisation's services already know about the customer, and R10 states what the design requires of it. Its governance rests on the organisation's existing data governance, and it is not evaluated in the experiments.
 
 *Data.* All experiments use synthetic conversations, because real customer conversations are not kept and must not be used. Chapter \ref{sec:threats} discusses what this means for the validity of the results.

@@ -6,18 +6,18 @@
 
 % ---- zones
 \begin{scope}[on background layer]
-  \node[zone, fit={(0,1.2) (3.6,9.6)}, inner sep=0pt] (zdev) {};
-  \node[zone, fit={(5.0,1.2) (13.5,9.6)}, inner sep=0pt] (zbe) {};
-  \node[zone, fit={(14.7,1.2) (17.6,9.6)}, inner sep=0pt] (zllm) {};
+  \node[zone, fit={(0,0.3) (3.6,9.6)}, inner sep=0pt] (zdev) {};
+  \node[zone, fit={(5.0,0.3) (13.5,9.6)}, inner sep=0pt] (zbe) {};
+  \node[zone, fit={(14.7,0.3) (17.6,9.6)}, inner sep=0pt] (zllm) {};
 \end{scope}
 \node[zonetitle] at (1.8,9.9) {Customer's device};
 \node[zonetitle] at (9.25,9.9) {Organisation's backend};
 \node[zonetitle] at (16.15,9.9) {LLM inference};
 
 % ---- boundaries
-\draw[boundary] (4.3,0.9) -- (4.3,10.2);
+\draw[boundary] (4.3,0.0) -- (4.3,10.2);
 \node[boundarylabel] at (4.3,10.45) {egress boundary};
-\draw[boundary, draw=black!45, line width=0.7pt] (14.1,0.9) -- (14.1,10.2);
+\draw[boundary, draw=black!45, line width=0.7pt] (14.1,0.0) -- (14.1,10.2);
 \node[boundarylabel, text=black!60] at (14.1,10.45) {inference boundary};
 
 % ---- device
@@ -26,7 +26,7 @@
 \node[store, minimum width=30mm] (vault)  at (1.8,6.1) {Token vault};
 \node[comp,  minimum width=30mm] (carry)  at (1.8,4.9) {Context carrier};
 \node[store, minimum width=30mm] (memory) at (1.8,3.7) {Memory store and view};
-\node[comp,  minimum width=30mm] (action) at (1.8,2.1) {Action handler};
+\node[comp,  minimum width=30mm] (action) at (1.8,1.2) {Action handler};
 \draw[quiet] (chat) -- (redact);
 \draw[quiet, {Latex[length=1.6mm,width=1.2mm]}-{Latex[length=1.6mm,width=1.2mm]}] (redact) -- (vault);
 
@@ -51,7 +51,7 @@
 \foreach \n in {know,tools,eval,keys,audit}
   \draw[quiet] (pipe.east |- \n) -- (\n.west);
 
-\node[comp, minimum width=56mm] (biz) at (10.05,2.1) {Business systems\\[-1pt]{\scriptsize\color{black!65}policy, claims, payments}};
+\node[comp, minimum width=56mm] (biz) at (10.05,1.2) {Business systems\\[-1pt]{\scriptsize\color{black!65}policy, claims, payments}};
 
 % ---- inference
 \node[external, minimum width=24mm, minimum height=14mm] (llm) at (16.15,6.4) {Model\\endpoint\\[2pt]{\scriptsize\color{black!65}self-hosted or external}};
@@ -62,18 +62,26 @@
 \draw[quiet, {Latex[length=1.6mm,width=1.2mm]}-{Latex[length=1.6mm,width=1.2mm]}, draw=black!85] (gw.east |- 0,6.4) -- (pipe.west |- 0,6.4);
 \draw[both] (pipe.north) -- (8.5,9.3) -- (16.15,9.3) node[badge, pos=0.76] {3} -- (llm.north);
 \draw[both] (action.east) -- (biz.west) node[badge, pos=0.27] {4};
-\draw[both] (tools.east) -- (13.2,7.0) -- (13.2,2.1) node[badge, pos=0.86] {5} -- (biz.east);
+\draw[both] (tools.east) -- (13.2,7.0) -- (13.2,1.2) node[badge, pos=0.6] {5} -- (biz.east);
 \node[badge] at (10.25,3.6) {6};
+% customer services context: built from service data, added by the pipeline
+\node[store, minimum width=23mm] (svc) at (11.75,2.4) {Services context};
+\draw[quiet] (biz.north -| svc) -- (svc.south);
+\draw[flow] (svc.west) -- (8.5,2.4) node[badge, pos=0.5] {7} -- (pipe.south);
+% customer edge context: what is held on the device
+\draw[draw=black!45, dashed, line width=0.4pt, rounded corners=2pt] (0.15,3.0) rectangle (3.45,9.25);
+\node[font=\sffamily\scriptsize\itshape, text=black!70] at (1.8,2.72) {customer edge context};
 
 % ---- legend
-\node[anchor=north west, align=left, text width=17.2cm, font=\sffamily\scriptsize, inner sep=0pt] at (0,0.65) {%
+\node[anchor=north west, align=left, text width=17.2cm, font=\sffamily\scriptsize, inner sep=0pt] at (0,-0.25) {%
 \begin{tabular}{@{}l@{\ \,}p{7.9cm}@{\quad}l@{\ \,}p{7.9cm}@{}}
 \badge{1} & Tokenised message, with the sealed session context from the previous turn &
 \badge{4} & System action: request made as the customer with the real identifier; the record returns for display only and never reaches the model \\[9pt]
 \badge{2} & Reply with surrogates, proposed system actions and the newly sealed context &
 \badge{5} & Model-executed tool: only the fields declared as visible to the model \\[9pt]
 \badge{3} & To the model: tokenised text, labelled slots in place of values, declared tool fields. Back: a draft answer &
-\badge{6} & Turn record: hashes, identifiers, versions and outcome; no conversational content \\
+\badge{6} & Turn record: hashes, identifiers, versions and outcome; no conversational content \\[9pt]
+\badge{7} & Customer services context: a short note built ahead of time from service data approved for AI use; minimised, exact values as slots & & \\
 \end{tabular}};
 
 \end{tikzpicture}

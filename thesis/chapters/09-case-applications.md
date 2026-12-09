@@ -13,7 +13,9 @@
 ::: guide
 - Introduce The CareVoice Limited and the two products this thesis draws on: **CareVoiceOS Next** and **PATH**. Say in your own words what each one is and which part of the architecture it covers.
 - Say clearly what is built and running, what is built but not yet in use, and what is proposed in this thesis only.
-- Map requirements R1–R9 to how the products meet them (a table works well).
+- State the relationship plainly: this thesis is the reference design and CareVoiceOS Next is its first implementation; the status table is in Section \ref{sec:arch-case}.
+- Explain the product's two layers of data in the thesis's terms: the customer edge context, and the customer services context that its services already generate and govern (data classes, consent, approvals).
+- Map requirements R1–R10 to how the products meet them (a table works well).
 - Walk through workflows, one per tier and tool pattern:
 
 | Workflow | Tier | Pattern |
