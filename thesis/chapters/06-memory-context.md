@@ -66,7 +66,7 @@ Without anything kept between conversations, every chat starts from nothing and 
 
 *Bounded.* The number of items is capped. When the cap is reached, the least recently used item is offered for removal, so the list does not grow into a biography.
 
-*Trust.* Because the customer can read and edit memory items, the backend cannot treat them as fact. They are handled exactly like something the customer has just typed: they pass through the redactor on the device and the second pass on the server (Chapter \ref{sec:pii}), and they reach the model labelled as *what the customer has asked to be remembered*, never as something the assistant said or the organisation confirmed. An item cannot grant an entitlement or change an answer about cover; those come only from approved knowledge and business records.
+*Trust.* Memory items come from what the customer said, and they are held on the customer's device, outside the backend's control and without the seal that protects the session context. The backend therefore cannot treat them as verified fact. They are handled exactly like something the customer has just typed: they pass through the redactor on the device and the second pass on the server (Chapter \ref{sec:pii}), and they reach the model labelled as *what the customer has asked to be remembered*, never as something the assistant said or the organisation confirmed. An item cannot grant an entitlement or change an answer about cover; those come only from approved knowledge and business records.
 
 ## Context assembly {#sec:memory-context}
 
