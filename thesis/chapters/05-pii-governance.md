@@ -1,40 +1,20 @@
 # PII Governance at the Inference Boundary {#sec:pii}
 
-**[YOU WRITE]**
-
-::: guide
-**AI-assisted draft (2026-12-09), written from the author's Chapters 1–4. Rewrite each section in your own words, then delete these blocks.**
-
-Three things to check as you rewrite:
-
-1. *Model facts.* The figures in Table 5.2 come from each model's own published card, read in December 2026. They are the publishers' claims, not measurements. Re-check them before submission, and replace them with your own numbers once Experiment A has run.
-2. *Languages.* Language support is out of scope by the author's decision. The experiments are in English.
-3. *Status.* The product today runs the server-side pass only (Section \ref{sec:arch-case}). The device layer in this chapter is design.
-
-**Draft: chapter opening**
-
-This chapter sets out how the architecture keeps personal, health and financial data within its boundary. It addresses the design side of RQ2 and requirements R3 and R9. Section \ref{sec:pii-why-edge} argues why redaction belongs on the device. Section \ref{sec:pii-entities} defines what is treated as sensitive, and what is deliberately left alone. Section \ref{sec:pii-pipeline} describes the detection pipeline, and Section \ref{sec:pii-tokenisation} the way detected values are replaced and restored. Section \ref{sec:pii-second-pass} covers the second pass on the server. Section \ref{sec:pii-tools} extends the boundary to tool calls and to the customer services context. Section \ref{sec:pii-limits} states what the design does not achieve. The claims made here are tested in Experiments A and E (Sections \ref{sec:exp-a} and \ref{sec:exp-e}).
-:::
+This chapter sets out how the thesis's proposed architecture keeps personal, health, financial and other regulated data within its boundary. It addresses the design side of RQ2 and requirements R3 and R9. Section \ref{sec:pii-why-edge} argues why redaction belongs on the device. Section \ref{sec:pii-entities} defines what is treated as sensitive, and what is deliberately left alone. Section \ref{sec:pii-pipeline} describes the detection pipeline, and Section \ref{sec:pii-tokenisation} the way detected values are replaced and restored. Section \ref{sec:pii-second-pass} covers the second pass on the server. Section \ref{sec:pii-tools} extends the boundary to tool calls and to the customer services context. Section \ref{sec:pii-limits} states what the design does not achieve. The claims made here are tested in Experiments A and E (Sections \ref{sec:exp-a} and \ref{sec:exp-e}).
 
 ## Why redaction happens on the device {#sec:pii-why-edge}
 
-**[YOU WRITE]**
-
-::: guide
-**Draft**
-
-Most redaction today runs on the server: the customer's message arrives as written, and a service masks it before it is passed to a model. This protects the model's input, but by then the text has already crossed the egress boundary. It has passed through a network, a gateway, and whatever logs, traces and error reports sit along the way. Each of these is a place where personal data can be retained by accident, and each has to be covered by the organisation's retention and erasure processes.
+Most redaction today runs on the server: the customer's message arrives as written, and a service or processor masks it before it is passed to a model or storage. This protects the model's input, but by then the text has already crossed the egress boundary. It has passed through a network, a gateway, and whatever logs, traces and error reports sit along the way. Each of these is a place where personal data can be retained by accident, and each has to be covered by the organisation's retention and erasure processes.
 
 Three arguments place the first layer of redaction on the device instead.
 
-*Minimisation.* The regimes reviewed in Section \ref{sec:bg-regulation} ask that no more personal data is processed than the purpose needs. If the assistant can answer "is physiotherapy covered under my policy?" without the backend ever holding the policy number, then the backend does not need it, and should not receive it.
+*Minimisation.* The regimes reviewed in Section \ref{sec:bg-regulation} ask that no more personal data is processed than the purpose needs. If the assistant can answer "is physiotherapy covered under my policy?" without the backend ever holding the policy number, then the backend does not need it, and should not receive it. The architecture designed by this thesis assumes no prior knowledge or preassumption of any external systems that goes beyond the egress boundary. Therefore, a backend component such as a service, an edge function (not edge device) or any other similar processors from an insurer's internal stack already hold or ability to access a piece of information such as policy number for an user, then its an assumed priviledge approved for this service.
 
-*The trust assumption.* Section \ref{sec:problem-scope} treats the backend and the inference service as honest but curious: anything they receive may be logged or kept. The only way to be sure a value is not kept is not to send it.
+*The trust assumption.* Section \ref{sec:problem-scope} always treats the backend and the inference service as honest but curious: anything they receive may be logged or kept. The only way to be sure a value is not kept is not to send it.
 
 *Erasure.* What never left the device does not have to be found and deleted later. The token vault is cleared with the chat, and nothing on the backend can be linked back to the value.
 
 The server-side pass is kept, with a different role. On the device, redaction is the control. On the server, it is the check on that control: it catches what the device missed, and it measures how often that happens (Section \ref{sec:pii-second-pass}).
-:::
 
 ## What is treated as sensitive {#sec:pii-entities}
 
