@@ -79,13 +79,13 @@ The dataset, the scenario descriptions, the generator prompts and the knowledge 
 
 *Hypothesis and criteria.* H1, with the criteria of Section \ref{sec:rq-criteria}.
 
-*Method.* Each conversation in this set ends with a question that can only be answered correctly using something said earlier. For each conversation, the model's context is built in the four ways defined in Section \ref{sec:memory-context}: the full history, the recent turns only, the recent turns with the running summary and memory items, and no memory. The answering model answers the final question under each. Task success is checked by rule where the earlier fact is a value, and by the judge otherwise. Token counts come from the providers' usage figures.
+*Method.* Each conversation in this set ends with a question that can only be answered correctly using something said earlier, either early in the same conversation or in a memory item kept from an earlier one. Conversations are 20, 40 or 80 messages long, and the conversational part of the context has a fixed budget of 1,500 tokens. The final question is answered with five contexts: the full history (uncapped, the reference for quality); recent turns only, filled up to the budget; recent turns with the running summary and memory items, the design of Section \ref{sec:memory-context}; the same with only the memory items that match the question; and no memory. Task success, and whether the answer contradicts the earlier fact, are decided by the judge model. Conversational tokens are the providers' prompt tokens for a call minus those of the same call with no conversational context.
 
 *Non-retention.* The second part of H1, that nothing conversational is kept on the backend, is tested separately with the planted-marker test of Section \ref{sec:audit-regulators}, run against a test deployment of the case product. **[EXPERIMENT REQUIRED]**
 
 *Materials.* [`experiments/b-context-assembly/`](https://github.com/shuurai/thesis-governing-ai-chat-in-regulated-environments/tree/main/experiments/b-context-assembly).
 
-*Results.* **[EXPERIMENT REQUIRED]** Task success and token cost for each of the four strategies, with confidence intervals; the comparison between sending all memory items and only matched ones; the outcome of the planted-marker test.
+*Results.* **[EXPERIMENT REQUIRED]** Task success and conversational tokens for each of the five strategies at each length, with confidence intervals; the comparison between sending all memory items and only matched ones; the outcome of the planted-marker test.
 :::
 
 ## Experiment C: Threshold calibration {#sec:exp-c}

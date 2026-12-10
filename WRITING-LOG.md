@@ -2,12 +2,18 @@
 
 Newest first. One entry per milestone or notable decision.
 
+## 2026-12-10 — H1 revised before any run
+
+- Decided with the author: full history is the reference for quality, not the practical baseline, since it grows with every turn and stops fitting smaller models. Experiment B now runs at 20, 40 and 80 messages with a fixed 1,500-token budget for the conversational part; recent turns only, filled to the budget, is the baseline.
+- H1 in Chapter 3 now reads: at 80 messages, the design is within 5 points of full history (lower bound), at least 15 points above recent turns only, and uses no more than 50% of full history's conversational tokens. Tokens are counted on the conversational part only, because the passages and instructions are identical for every strategy.
+- Plan D8 and the Experiment B method in Chapter 10 updated. No experiment has been run.
+
 ## 2026-12-10 — Experiment code built; operational details fixed before any run
 
 - Shared code in `experiments/common/` (identifiers with check digits, rule layer, NER runner, knowledge base and deterministic gate, judge, model client with cache and budget guard, manifests, statistics), the data generator, and a runner and analysis script for each experiment, all tested offline with an offline stand-in for the models.
 - Fictional insurer: Northwind Insurance, *Everyday Health* plan, 20 articles and 26 named facts (`experiments/data/knowledge.yaml`); 30 question topics across the three tiers (`topics.yaml`); eight Experiment B scenarios (`b-facts.yaml`).
 - Decisions D7–D10 recorded in the plan. D7 clarifies how H2 is read for health details: Table 5.1 keeps conditions and treatments in place, so they are scored as over-redaction, not as missed identifiers. Added to Chapter 3.
-- Open for the author: H1's token criterion is measured on total prompt tokens as written; with the knowledge passages in every call, this may be hard to meet for conversations of about thirty messages. Context-only tokens are reported alongside.
+- H1's token criterion raised with the author (resolved in the next entry).
 - No experiment has been run; no model has been called.
 
 ## 2026-12-10 — Decisions fixed before any experiment

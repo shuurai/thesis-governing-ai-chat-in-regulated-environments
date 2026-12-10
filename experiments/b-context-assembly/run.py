@@ -1,22 +1,26 @@
 """Experiment B: context assembly (H1, usefulness and cost).
 
-Settings fixed before the run (WRITING-LOG 2026-12-10):
-- recent window W = 10 messages (one message = one turn), summary <= 1,000 characters;
+Settings fixed before the run (D8, revised 2026-12-10; H1 in Chapter 3):
+- conversations of 20, 40 and 80 messages; a budget of 1,500 tokens for the
+  conversational part of the context (estimated as characters / 4 when
+  assembling; measured afterwards from the provider's usage);
+- strategies for the final question:
+    full           every message (uncapped; the reference for quality)
+    recent         the newest messages that fit the budget
+    facts          the design: last W messages + running summary + all memory
+                   items, trimmed to the budget (oldest recent messages dropped first)
+    facts_matched  the same with only the memory items that share a content
+                   word with the final question
+    none           no conversational context (also the zero point for tokens)
 - the running summary is written by the same model call as the answer
-  (Chapter 6): the conversation is replayed and, from message W-2 on, each
-  customer message is sent with the current summary and the recent window,
-  and the model returns its answer and the updated summary. The scripted
-  assistant replies are kept in the history so that every strategy sees the
-  same conversation;
-- the final question is answered under five contexts: full, recent, facts
-  (recent + summary + all memory items), facts_matched (recent + summary +
-  memory items sharing a content word with the final question), none;
-- passages are retrieved once per conversation and are the same for every
-  strategy;
-- success: the judge model, majority of three, on whether the answer uses the
-  earlier fact; consistency errors: majority says the answer contradicts it;
-- token cost: prompt tokens of the final call, from the provider's usage;
-  summary-update tokens are reported separately.
+  (Chapter 6): the conversation is replayed, and from the point where the
+  history approaches the budget each customer message is sent with the current
+  summary and the recent window; the scripted assistant replies stay in the
+  history so every strategy sees the same conversation;
+- passages are retrieved once per conversation, the same for every strategy;
+- success and contradiction: the judge model, majority of three;
+- conversational tokens = prompt tokens of a call minus prompt tokens of the
+  "none" call for the same conversation and run.
 
 Usage: python experiments/b-context-assembly/run.py --runs 3
 """
@@ -41,6 +45,23 @@ MEM_PROMPT = env.ROOT / "experiments" / "prompts" / "memory-update.md"
 CHECK_PROMPT = env.ROOT / "experiments" / "prompts" / "check-context.md"
 W = 10
 SUMMARY_CHARS = 1000
+BUDGET = 1500  # tokens for the conversational part
+
+
+def est(msgs: list[dict], extra: str = "") -> int:
+    return (sum(len(m["content"]) + 12 for m in msgs) + len(extra)) // 4
+
+
+def fit_recent(msgs: list[dict], budget: int, extra: str = "") -> list[dict]:
+    """The newest messages that fit the budget alongside `extra`."""
+    out: list[dict] = []
+    for m in reversed(msgs):
+        if est(out + [m], extra) > budget:
+            break
+        out.insert(0, m)
+    while out and out[0]["role"] == "assistant":  # start on a customer message
+        out.pop(0)
+    return out
 STRATEGIES = ["full", "recent", "facts", "facts_matched", "none"]
 
 
@@ -66,9 +87,10 @@ async def replay_summary(llm, role, kb, provided, conv, tag) -> tuple[str, dict]
     msgs = conv["messages"]
     summary, usage = "", {"calls": 0, "prompt_tokens": 0, "completion_tokens": 0}
     for j, m in enumerate(msgs):
-        if m["role"] != "user" or j < W - 2:
+        # start summarising before anything falls out of the window or the budget
+        if m["role"] != "user" or (j < W - 2 and est(msgs[:j + 1]) < 0.6 * BUDGET):
             continue
-        recent = msgs[max(0, j - W):j]
+        recent = fit_recent(msgs[max(0, j - W):j], BUDGET - SUMMARY_CHARS // 4)
         extra = MEM_PROMPT.read_text().replace("{{SUMMARY}}", summary).replace("{{SUMMARY_CHARS}}", str(SUMMARY_CHARS))
         a, meta = await answer(llm, role, kb, provided, recent + [m], f"{tag}-upd{j}", extra_system=extra)
         usage["calls"] += 1
@@ -104,11 +126,14 @@ async def one(llm, roles, kb, conv, run_i) -> list[dict]:
     summary, upd = await replay_summary(llm, roles["answer"], kb, provided, conv, tag)
     final = {"role": "user", "content": conv["final"]}
     msgs = conv["messages"]
+    fin_est = est([final])
+    blk_all = context_block(summary, conv["memory_items"])
+    blk_m = context_block(summary, matched(conv["memory_items"], conv["final"]))
     ctx = {
         "full": (msgs, ""),
-        "recent": (msgs[-W:], ""),
-        "facts": (msgs[-W:], context_block(summary, conv["memory_items"])),
-        "facts_matched": (msgs[-W:], context_block(summary, matched(conv["memory_items"], conv["final"]))),
+        "recent": (fit_recent(msgs, BUDGET - fin_est), ""),
+        "facts": (fit_recent(msgs[-W:], BUDGET - fin_est, blk_all), blk_all),
+        "facts_matched": (fit_recent(msgs[-W:], BUDGET - fin_est, blk_m), blk_m),
         "none": ([], ""),
     }
     out = []
@@ -116,7 +141,12 @@ async def one(llm, roles, kb, conv, run_i) -> list[dict]:
         history, extra = ctx[s]
         a, meta = await answer(llm, roles["answer"], kb, provided, history + [final], f"{tag}-{s}", extra_system=extra)
         c = await check(llm, roles["judge"], conv, text_of(a), f"{tag}-{s}")
-        out.append({"id": conv["id"], "fact_id": conv["fact_id"], "fact_location": conv["fact_location"],
+        out.append({"id": conv["id"], "length": conv["length"], "fact_id": conv["fact_id"],
+                    "fact_location": conv["fact_location"], "messages_sent": len(history),
+                    # was the message stating the fact among those sent word for word?
+                    "fact_message_sent": conv["fact_location"] == "early_turn" and
+                    len(history) >= len(msgs) - 2 * (conv["mention_at"] - 1),
+                    "est_conv_tokens": est(history, extra),
                     "run": run_i, "strategy": s, **c, "prompt_tokens": meta["prompt_tokens"],
                     "completion_tokens": meta["completion_tokens"], "latency_s": meta["latency_s"],
                     "answer": text_of(a), "summary_chars": len(summary) if s.startswith("facts") else 0,
@@ -124,6 +154,9 @@ async def one(llm, roles, kb, conv, run_i) -> list[dict]:
                     "items_sent": len(conv["memory_items"]) if s == "facts" else
                     (len(matched(conv["memory_items"], conv["final"])) if s == "facts_matched" else 0),
                     "update_usage": upd if s == "facts" else None})
+    none_pt = next(o["prompt_tokens"] for o in out if o["strategy"] == "none")
+    for o in out:
+        o["conv_tokens"] = o["prompt_tokens"] - none_pt
     return out
 
 
@@ -142,7 +175,7 @@ async def main(runs: int, limit: int | None) -> None:
     out = manifest.results_dir("b-context-assembly")
     manifest.write_jsonl_gz(out / "outputs.jsonl.gz", rows)
     manifest.write(out, experiment="B", roles=roles, settings={
-        "runs": runs, "conversations": len(convs), "data_sha": manifest.file_hash(DATA), "window_messages": W,
+        "runs": runs, "conversations": len(convs), "data_sha": manifest.file_hash(DATA), "window_messages": W, "budget_tokens": BUDGET,
         "summary_chars": SUMMARY_CHARS, "strategies": STRATEGIES, "answer_temperature": ANSWER_TEMPERATURE},
         prompts=[ANSWER_PROMPT, MEM_PROMPT, CHECK_PROMPT], usage=llm.usage, started=started)
     print(out)
