@@ -1,8 +1,6 @@
 # Acknowledgements {.unnumbered #sec:acknowledgements}
 
 ::: guide
-Review in progress.
-
 | Reviewer | Background | Reviewed | Consent to be named |
 |---|---|---|---|
 | *Sebastien Gaudin* | *CEO, Pharma, Fintech* | *Selective* | *yes, on date* |

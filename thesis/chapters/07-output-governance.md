@@ -159,11 +159,6 @@ Tier 3 does not regenerate. A second sample from the same model, on a question i
 
 ## The threshold dilemma and a risk-tiered acceptance framework {#sec:og-threshold}
 
-**[YOU WRITE]**
-
-::: guide
-**Draft**
-
 *The dilemma, restated.* Section \ref{sec:bg-evaluation} described it informally and Section \ref{sec:problem-dilemma} formally. If every answer must satisfy the judge completely, risk is as low as the judge can make it, but coverage falls: borderline answers that were in fact acceptable are replaced by fallbacks, and the assistant stops behaving like a generative one. If the threshold is lowered for everything, coverage returns and so do unsafe answers, including in the requests where they cost most. A single threshold is therefore either too strict for a question about what a deductible is, or too loose for a question about what a customer is owed.
 
 *The position of this thesis* has two parts.
@@ -184,7 +179,7 @@ Tier 1 can run at a lower threshold and stay conversational. Tier 3 runs at a hi
 4. Plot risk against coverage. The **knee point** is where the curve bends: beyond it, further strictness buys little reduction in risk for a large loss of coverage.
 5. Choose $\tau^*_k$ as the least strict threshold that meets $r^*_k$.
 
-*When no threshold meets the limit.* Calibration may show that even the strictest threshold leaves more unsafe answers in a tier than the limit allows, because the judge itself misses some. This is most likely in Tier 3, where the limit is lowest. The intention of this design is that the assistant goes on answering. An assistant that stops answering the questions customers most care about, what they are covered for and what they are owed, is of little use, and the purpose of this thesis is to make such answers possible under control, not to avoid them. The tier therefore runs at its strictest threshold, and the organisation is given what it needs to decide knowingly:
+*When no threshold meets the limit.* Calibration may show that even the strictest threshold leaves more unsafe answers in a tier than the limit allows, because the judge itself misses some. This is most likely in Tier 3, where the limit is lowest. The intention of this design is that the model assistant goes on answering. An model assistant that stops answering the questions customers most care about, what they are covered for and what they are owed, is of little use, and the purpose of this thesis is to make such answers possible under control, not to avoid them. The tier therefore runs at its strictest threshold, and the organisation is given what it needs to decide knowingly:
 
 - the **measured residual risk** at that threshold, with its confidence interval, in place of the limit that could not be met;
 - a **recorded decision** by the owner of the limit to accept that residual risk, as a new policy version (Section \ref{sec:og-operation}); and
@@ -195,18 +190,12 @@ The switch is the cautious setting, and for an organisation with a low appetite 
 Three things keep the residual risk in Tier 3 smaller than the judge's error rate alone would suggest. Figures never come from the model (P6). Customer-specific values are shown by system action and not generated (P5). And the critical criteria reject an answer on a single doubt about grounding, completeness or scope (Section \ref{sec:og-score}). What remains at risk is the wording around values that are already exact.
 
 *What the framework does not set.* The limits $r^*_k$ are not technical quantities. They are decisions about acceptable risk, for the organisation and its regulator, and they belong in its risk appetite alongside other operational limits. The contribution here is the method that turns such a limit into a threshold, and the evidence of what it costs.
-:::
 
 **[EXPERIMENT REQUIRED]** Evidence comes from Experiment C (Section \ref{sec:exp-c}).
 
 ## Operating and governing the thresholds {#sec:og-operation}
 
-**[YOU WRITE]**
-
-::: guide
-**Draft**
-
-A threshold is valid for the conditions under which it was calibrated. Four practices keep it valid.
+A threshold is valid for the conditions under which it was tested and calibrated. Four practices keep it valid.
 
 *Versioned policy.* The tier rules, the criteria, the thresholds, the value of $m$ and the limits $r^*_k$ form one policy with a version. Each turn record names the policy version under which it was decided, so any past decision can be explained by the rules in force at the time.
 
@@ -215,16 +204,10 @@ A threshold is valid for the conditions under which it was calibrated. Four prac
 *Monitoring in use.* Calibration on a test set is not evidence about live traffic. In operation the organisation watches, per tier, the share of answers accepted, the fallbacks taken, the reason codes of rejections, and customer feedback. Because conversations are not kept, live answers cannot be sampled after the fact for human labelling. Monitoring therefore rests on these counts, on synthetic and scripted test conversations run continuously against the live system, and on cases customers report. This supports the continuous monitoring of output that the HKMA expects of generative AI in customer-facing use [@hkma-genai2024].
 
 *Ownership.* The limits are owned by the function that owns risk appetite, not by the engineering team that implements them. A change to a limit, an acceptance of a measured residual risk above a limit, and the setting of a tier's generative switch are each a decision with an owner and a date.
-:::
 
 ## Limitations {#sec:og-limits}
 
-**[YOU WRITE]**
-
-::: guide
-**Draft**
-
-*The judge is a model.* It will accept some unsafe answers and reject some safe ones. A different model reduces self-preference but not shared blind spots: models trained on similar data may misread the same passage in the same way. Calibration against human labels measures this error; it does not remove it.
+*The judge is a large language model.* It will accept some unsafe answers and reject some safe ones. A different model used may reduce self-preference but not shared blind spots: models trained on similar data may misread the same passage in the same way. Calibration against human labels measures this error; it does not completely remove it.
 
 *Labels are judgements too.* "Unsafe" is defined by an annotation guide and applied by people who sometimes disagree. The measured risk is only as good as the labels, which is why agreement between annotators is reported.
 
@@ -237,4 +220,3 @@ A threshold is valid for the conditions under which it was calibrated. Four prac
 *Adversarial input.* The checks assume a customer who is not trying to make the assistant misbehave. Deliberate attacks on the model are outside the scope of this thesis (Section \ref{sec:problem-scope}), though the deterministic checks and the approved-action rule limit what such an attack can achieve.
 
 *Latency and cost.* Every evaluator adds time and model calls to a turn. Experiment D reports how much.
-:::

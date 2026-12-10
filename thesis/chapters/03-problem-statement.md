@@ -22,6 +22,8 @@ One rule connects the two. Nothing moves from the edge context into the services
 
 The **egress boundary** is the point where/when data leaves the customer's device. Everything this thesis proposes is about what may cross that boundary, in which form, and what may be kept on the other side.
 
+An *assistant* mentioned throughout this chapter and the rest of the thesis always refers to outputs needing the large language model (aka. agent).
+
 ## The central dilemma {#sec:problem-dilemma}
 
 The problem is not one trade-off but five, and a solution has to hold all of them at once.
