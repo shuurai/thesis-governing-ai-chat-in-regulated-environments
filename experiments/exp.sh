@@ -26,6 +26,8 @@
 #   smoke        small real run of every step (about 1-2 USD): data, A, E, B, C, D
 #   data         generate the full synthetic dataset
 #   a | b | c | d | e      run one experiment in full, then analyse it
+#   a2-data      free-form identifier messages for check A2 (about 0.10 USD)
+#   a2           check A2: typing errors and free-form identifiers (follow-up to A)
 #   c2           second judge (MODEL_JUDGE2, e.g. local Qwen3) on the latest C run
 #   c2-smoke     second judge on 30 items of the latest smoke C run
 #   analyse <x>  re-run the analysis of experiment x on its latest results
@@ -158,7 +160,7 @@ full() {  # full <letter> <command...>: clean check, run (or resume), analyse, r
 folder() {
   case "$1" in
     a) echo a-pii-redaction ;; b) echo b-context-assembly ;; c) echo c-threshold-calibration ;;
-    d) echo d-latency ;; e) echo e-tool-boundary ;; c2) echo c-second-judge ;; *) echo "unknown experiment $1" >&2; exit 1 ;;
+    d) echo d-latency ;; e) echo e-tool-boundary ;; c2) echo c-second-judge ;; a2) echo a2-robustness ;; *) echo "unknown experiment $1" >&2; exit 1 ;;
   esac
 }
 
@@ -241,6 +243,17 @@ for m in ["models/newmean-pii-small", "models/rampart"]:
   d)      need_venv; full d "$PY" experiments/d-latency/run.py --n 500 --repeat 5 $(model_args) ;;
   e)      need_venv; full e "$PY" experiments/e-tool-boundary/run.py --per-template 25 --runs 3 ;;
   c2)     need_venv; full c2 "$PY" experiments/c-second-judge/run.py "$@" ;;
+  a2-data)
+    need_venv; check_clean
+    run a2-data "$PY" experiments/a2-robustness/generate_freeform.py --n 240
+    mkdir -p experiments/data/logs
+    cp "$(cat "$LOGS/LAST")" "experiments/data/logs/$(basename "$(cat "$LOGS/LAST")")"
+    index a2-data experiments/data "$(exit_of "$(cat "$LOGS/LAST")")"
+    git add experiments/data/a2-freeform.jsonl experiments/data/a2-freeform-summary.json experiments/data/logs experiments/RUNS.md
+    echo "free-form data staged with git add; commit it before running a2"
+    ;;
+  a2)     need_venv; models_present || { echo "NER models missing: experiments/exp.sh models"; exit 1; }
+          full a2 "$PY" experiments/a2-robustness/run.py $(model_args) ;;
   c2-smoke)
     need_venv
     export EXP_SMOKE=1 EXP_DATA_DIR=experiments/runs/smoke/data

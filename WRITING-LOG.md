@@ -2,6 +2,12 @@
 
 Newest first. One entry per milestone or notable decision.
 
+## 2026-12-11 — Follow-up check A2 (identifiers that break the format)
+
+- Added after Experiment A's main run, and labelled as such (D13): typing errors (wrong, transposed, extra or dropped character; loose separators or case) on every structured identifier of A's data, and free-form messages written by the generator with given values. Reported beside H2, not as part of its verdict.
+- Reason: the rules and the synthetic identifiers came from the same specification, so A's 100% for structured identifiers is a best case; real customers mistype and format freely.
+- The rule layer is deliberately left unchanged. A dry run with rules alone showed one character's error hides most identifiers from the rules, and that the rules are case-sensitive (a lower-case HKID is missed); these are reported as findings with recommendations.
+
 ## 2026-12-10 — Second judge for Experiment C (D11), pacing and resuming
 
 - Decided before Experiment C runs: after C, a second judge from a different developer (Qwen3 32B, run locally with Ollama) re-judges run 1 of C with the same prompt, criteria and runs. Agreement (kappa per criterion, accept/reject at the chosen thresholds, fault detection) and H3 under the second judge are reported beside the first judge on the same subset. The H3 verdict still rests on the first judge (GLM 5.3 Flash, D1). Added to Chapter 3.

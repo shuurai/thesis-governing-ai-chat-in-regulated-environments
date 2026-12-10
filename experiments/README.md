@@ -7,6 +7,7 @@ Code, synthetic data and results behind Chapter 10. Each experiment folder has a
 | Folder | Experiment | Research question |
 |---|---|---|
 | [`a-pii-redaction/`](a-pii-redaction/) | A — PII redaction effectiveness (regex vs. hybrid regex + on-device NER) | RQ2 |
+| [`a2-robustness/`](a2-robustness/) | A2 — follow-up: typing errors and free-form identifiers (D13, added after A) | RQ2 |
 | [`b-context-assembly/`](b-context-assembly/) | B — context assembly strategies | RQ1 |
 | [`c-threshold-calibration/`](c-threshold-calibration/) | C — evaluator threshold calibration per risk tier (core) | RQ3 |
 | [`d-latency/`](d-latency/) | D — end-to-end latency on iOS and Android | RQ4 |
