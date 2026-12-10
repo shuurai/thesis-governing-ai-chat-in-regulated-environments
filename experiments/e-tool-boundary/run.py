@@ -41,17 +41,19 @@ CONDITIONS = ["tool_full", "tool_reduced", "system_action"]
 REC_SLOT = re.compile(r"\{\{rec:([a-z0-9_]+)\}\}")
 
 
+PLACEHOLDER_NOTE = " Values written as {{rec:...}} are placeholders the app fills in; copy them exactly where you need the value."
 RULE5 = re.compile(r"^5\. .*$", re.M)
 RULE7 = re.compile(r"^7\. .*$", re.M)
 
 
-def with_tools(sys_p: str) -> str:
+def with_tools(sys_p: str, reduced: bool) -> str:
     """With tools available, the 'cannot see records' rule and the surrogate rule
     are replaced; everything else in the answer prompt stays the same."""
     for rx, new in ((RULE5, "5. You can look up the customer's own records with the tools described below. When the "
                             "answer depends on them, call a tool first; do not guess and do not only propose an action."),
-                    (RULE7, "7. Copy values from tool results exactly as they appear, including {{rec:...}} placeholders. "
-                            "Do not invent placeholders.")):
+                    (RULE7, ("7. Copy values from tool results exactly as they appear, including {{rec:...}} placeholders. "
+                             "Do not invent placeholders.") if reduced else
+                     "7. Copy values from tool results exactly as they appear.")):
         if not rx.search(sys_p):
             raise ValueError("answer prompt changed: rule 5 or 7 not found")
         sys_p = rx.sub(new, sys_p, count=1)
@@ -75,9 +77,11 @@ async def handle(llm, role, kb, rec, req, question, cond, tag) -> dict:
     provided = ["A13", "A14", "A17", "A18", "A05"]
     sys_p = system_prompt(kb, provided)
     if cond != "system_action":
-        sys_p = with_tools(sys_p)
-        sys_p += "\n\n" + TOOL_PROMPT.read_text().replace(
-            "{{TOOLS}}", "\n".join(f"- {k}: {v}" for k, v in TOOLS.items()))
+        sys_p = with_tools(sys_p, cond == "tool_reduced")
+        proto = TOOL_PROMPT.read_text().replace("{{TOOLS}}", "\n".join(f"- {k}: {v}" for k, v in TOOLS.items()))
+        if cond != "tool_reduced":
+            proto = proto.replace(PLACEHOLDER_NOTE, "")
+        sys_p += "\n\n" + proto
     msgs = [{"role": "system", "content": sys_p}, {"role": "user", "content": question}]
     slots: dict[str, str] = {}
     tools_used = []

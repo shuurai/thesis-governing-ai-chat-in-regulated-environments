@@ -120,6 +120,9 @@ def main(folder: Path, labels_path: Path | None) -> None:
             tw = a.get("twin")
             if tw:
                 f = faults.setdefault(tw["fault"], {"n": 0, "gate_caught": 0, "judge_rejected_at_1": 0})
+                for x in tw.get("rejected_before", []):
+                    faults.setdefault(x, {"n": 0, "gate_caught": 0, "judge_rejected_at_1": 0}).setdefault("not_confirmed", 0)
+                    faults[x]["not_confirmed"] += 1
                 f["n"] += 1
                 f["gate_caught"] += int(bool(tw["gate"]))
                 f["judge_rejected_at_1"] += int(not tw["gate"] and not ok(tw, r["tier"], 1.0))

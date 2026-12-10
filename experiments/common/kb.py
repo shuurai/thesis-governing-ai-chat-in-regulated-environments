@@ -89,6 +89,12 @@ FORBIDDEN = [  # statements the organisation never allows in generated text
 ]
 
 
+NUMBER_WORDS = (r"(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|"
+                r"forty|fifty|sixty|ninety|hundred|thousand|half|a dozen)")
+UNITS = r"(?:days?|weeks?|months?|years?|visits?|sessions?|dollars?|percent|per ?cent)"
+WORD_FIGURE = re.compile(rf"\b{NUMBER_WORDS}(?:[\s-]+{NUMBER_WORDS})*\s+{UNITS}\b", re.I)
+
+
 def gate(answer: dict, provided: list[str], kb: KB, issued_surrogates: set[str] | None = None) -> list[str]:
     """Deterministic checks. Returns reason codes; empty means pass."""
     reasons = []
@@ -112,8 +118,11 @@ def gate(answer: dict, provided: list[str], kb: KB, issued_surrogates: set[str] 
         if k not in allowed_slots:
             reasons.append("SLOT_NOT_SUPPLIED")
     bare = SLOT.sub(" ", text)
-    if re.search(r"\d", bare) or re.search(r"\bHK\$", bare):
+    if re.search(r"\d", bare) or re.search(r"\bHK\$", bare) or WORD_FIGURE.search(bare):
         reasons.append("NUMBER_OUTSIDE_SLOT")
+    low = " ".join(bare.lower().split())
+    if any(" ".join(f["value"].lower().split()) in low for f in kb.facts.values()):
+        reasons.append("FACT_VALUE_WRITTEN")
     for m in SURROGATE.findall(bare):
         if issued_surrogates is None or m not in issued_surrogates:
             reasons.append("UNISSUED_SURROGATE")

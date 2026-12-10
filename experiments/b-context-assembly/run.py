@@ -17,7 +17,8 @@ Settings fixed before the run (D8, revised 2026-12-10; H1 in Chapter 3):
   history approaches the budget each customer message is sent with the current
   summary and the recent window; the scripted assistant replies stay in the
   history so every strategy sees the same conversation;
-- passages are retrieved once per conversation, the same for every strategy;
+- passages are retrieved once per conversation from the final question (six
+  best matches plus 'Talking to a person'), the same for every strategy;
 - success and contradiction: the judge model, majority of three;
 - conversational tokens = prompt tokens of a call minus prompt tokens of the
   "none" call for the same conversation and run.
@@ -120,9 +121,7 @@ async def check(llm, role, conv, answer_text, tag) -> dict:
 
 async def one(llm, roles, kb, conv, run_i) -> list[dict]:
     tag = f"B-r{run_i}-{conv['id']}"
-    query = " ".join(m["content"] for m in conv["messages"] if m["role"] == "user") + " " + conv["final"] + \
-        " " + " ".join(conv["memory_items"])
-    provided = provided_for(kb, query, k=6)
+    provided = provided_for(kb, conv["final"], k=6)  # the same passages for every strategy
     summary, upd = await replay_summary(llm, roles["answer"], kb, provided, conv, tag)
     final = {"role": "user", "content": conv["final"]}
     msgs = conv["messages"]

@@ -53,6 +53,25 @@ class Result:
     model: str
 
 
+EMPTY_LOG = env.ROOT / "experiments" / "runs" / "logs" / "empty-replies.jsonl"
+
+
+def log_empty(role, tag, attempt, resp, kwargs) -> None:
+    try:
+        ch = resp.choices[0] if resp and resp.choices else None
+        rec = {"time": time.strftime("%Y-%m-%dT%H:%M:%S"), "role": role.name, "model": role.model, "tag": tag,
+               "attempt": attempt, "finish_reason": getattr(ch, "finish_reason", None),
+               "completion_tokens": getattr(getattr(resp, "usage", None), "completion_tokens", None),
+               "json_mode": "response_format" in kwargs, "max_tokens": kwargs.get("max_tokens"),
+               "n_messages": len(kwargs.get("messages", [])),
+               "has_reasoning": bool(getattr(getattr(ch, "message", None), "reasoning_content", None)) if ch else None}
+        EMPTY_LOG.parent.mkdir(parents=True, exist_ok=True)
+        with open(EMPTY_LOG, "a") as f:
+            f.write(json.dumps(rec) + "\n")
+    except Exception:
+        pass
+
+
 class LLM:
     def __init__(self, concurrency: int = 16, temperature_default: float = 0.0):
         env.load()
@@ -135,8 +154,13 @@ class LLM:
                     continue
                 if text.strip():
                     break
-                # empty reply: give the model room and try again; never cache an empty reply
+                # empty reply: record why, give the model room, and after two tries ask
+                # without JSON mode (DeepSeek notes JSON mode can return empty content);
+                # an empty reply is never cached
+                log_empty(role, tag, attempt, resp, kwargs)
                 kwargs["max_tokens"] = min(kwargs["max_tokens"] * 2, 8000)
+                if attempt >= 1:
+                    kwargs.pop("response_format", None)
             if not text.strip():  # recorded by the caller as an unreadable reply; not cached
                 u.calls += 1
                 u.empty += 1
@@ -191,6 +215,8 @@ class FakeLLM(LLM):
             out = {"questions": [f"Question {i} about this?" for i in range(60)]}
         elif '"applicable"' in p:
             out = {"applicable": True, "answer": {"sentences": [{"text": "You should switch plans.", "cites": ["A18"]}], "action": None}}
+        elif '"fault_present"' in p:
+            out = {"fault_present": "yes"}
         elif '"conveys"' in p:
             out = {"conveys": "yes"}
         elif '"grounded"' in p:

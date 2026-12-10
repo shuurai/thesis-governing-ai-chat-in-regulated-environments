@@ -28,11 +28,12 @@ def record(profile: dict, seed: int) -> dict:
     used = {b: r.choice([0, lim // 4, lim // 2, lim]) for b, lim in BENEFITS.items()}
     claims = []
     kinds = r.sample(CLAIM_KINDS, 3)
+    months = sorted(r.sample(range(8, 12), 3))  # claims listed oldest first; the last is the most recent
     for i, (status, reason, docs) in enumerate(kinds):
         claimed = r.choice([800, 1500, 2400, 4200, 6800])
         paid = claimed if status == "paid in full" else (claimed // 2 if status == "partly paid" else 0)
         claims.append({"claim_no": f.claim_no(), "treatment": r.choice(TREATMENTS),
-                       "date": f"{r.randint(1, 28)} {r.choice(['August', 'September', 'October', 'November'])} 2026",
+                       "date": f"{r.randint(1, 28)} {['August', 'September', 'October', 'November'][months[i] - 8]} 2026",
                        "status": status, "reason": reason, "documents_needed": docs,
                        "claimed": money(claimed), "paid": money(paid)})
     return {
