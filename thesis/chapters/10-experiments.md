@@ -37,6 +37,7 @@
 - *Hypothesis:* H1.
 - *Conditions* (as defined in Section \ref{sec:memory-context}): (i) full history to the model; (ii) recent turns only, with no summary and no memory items; (iii) recent turns, running summary and memory items, the proposed design; (iv) no memory. All inputs redacted as in the proposed design.
 - *Within (iii):* sending all memory items against sending only those matched to the question.
+- *Non-retention check* (part of the H1 criteria): the planted-marker test of Section \ref{sec:audit-regulators}. Put unique marker strings in the test conversations, then search every backend store, log, trace and backup for them.
 - *Tasks:* multi-turn conversations where later turns depend on earlier ones.
 - *Metrics:* task success rate, factual consistency with earlier turns, unsupported claims, token cost, latency.
 :::
