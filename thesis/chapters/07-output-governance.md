@@ -121,7 +121,7 @@ Each evaluator records its outcome and reason codes in the turn record (Chapter 
 
 ## The score and the threshold {#sec:og-score}
 
-Section \ref{sec:problem-dilemma} stated the threshold problem in terms of a threshold $\tau$ without saying what is scored. This section fixes the definition.
+Section \ref{sec:problem-dilemma} stated the threshold problem in terms of a threshold $\tau$ without saying what is scored. This section fixes the definition. This is an important aspect of the evaluator and the supports the conclusion of the thesis where the score does not need to be 100% to be deemed as acceptable for a solution go-live criteria.
 
 *The criteria.* The judge assesses each answer against a fixed set of criteria, each answered yes or no with a reason:
 
@@ -143,11 +143,6 @@ Under this definition, $\tau_k = 1$ means the judge must be satisfied on every c
 
 ## Fallbacks: what happens when an answer is not accepted {#sec:og-fallbacks}
 
-**[YOU WRITE]**
-
-::: guide
-**Draft**
-
 A rejected answer is not an error message. The design defines a ladder of fallbacks, tried in order, and the tier decides how far down it starts.
 
 | Step | What the customer gets | Tier 1 | Tier 2 | Tier 3 |
@@ -158,10 +153,9 @@ A rejected answer is not an error message. The design defines a ladder of fallba
 | 4. Hand-over | A person, through the organisation's contact route | Yes | Yes | Yes |
 | 5. Decline | A plain statement that the assistant cannot help with this, and how to reach someone who can | Yes | Yes | Yes |
 
-Tier 3 does not regenerate. A second sample from the same model, on a question it has just failed, is a second chance to be wrong in a way the checks miss.
+Tier 3 does not regenerate. A second sample from the same model, on a question it has just failed, is a second chance to be wrong in a way the checks miss. Providing a retry would also make the evaluator run complicated as a single run is a single test stastistic. If allowing a retry that helps a single evaluator to go from reject to pass, will inevitably improve the final result but makes the run results complicated especially for tier 3 scenarios.
 
-*This ladder defines coverage.* In Section \ref{sec:problem-dilemma}, coverage $C_k(\tau)$ is the share of turns in a tier that are answered generatively. With the ladder in place the definition is exact: a turn counts towards coverage when a generated answer is accepted, at the first attempt or after one regeneration. Every other outcome is a fallback. A high threshold does not make the assistant unsafe. It makes it fall back more often, and an assistant that mostly shows standard text and hands over is the "robotic" assistant the dilemma describes.
-:::
+*This ladder defines coverage.* In Section \ref{sec:problem-dilemma}, coverage $C_k(\tau)$ is the share of turns in a tier that are answered generatively. With the ladder in place the definition needs to be precise: a turn counts towards coverage when a generated answer is accepted, at the first attempt or after one regeneration. Every other outcome is a fallback. A high threshold does not make the assistant unsafe. It makes it fall back more often, and an assistant that mostly shows standard text and hands over is the "robotic" assistant the dilemma describes.
 
 ## The threshold dilemma and a risk-tiered acceptance framework {#sec:og-threshold}
 
