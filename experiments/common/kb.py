@@ -77,8 +77,38 @@ class KB:
         return SLOT.sub(lambda m: self.facts[m.group(1)]["value"], text)
 
 
+# customers' words for the plan's terms (retrieval only)
+SYNONYMS = {
+    "physio": "physiotherapy", "physiotherapist": "physiotherapy", "scan": "imaging", "scans": "imaging",
+    "mri": "imaging", "xray": "imaging", "ct": "imaging", "ultrasound": "imaging", "dentist": "dental",
+    "teeth": "dental", "tooth": "dental", "crown": "dental", "pregnant": "maternity", "pregnancy": "maternity",
+    "baby": "maternity", "abroad": "outside", "overseas": "outside", "holiday": "outside", "japan": "outside",
+    "counsellor": "counselling", "therapist": "counselling", "therapy": "counselling", "psychologist": "counselling",
+    "doctor": "gp", "specialist": "specialist", "surgery": "surgery", "operation": "surgery", "op": "surgery",
+    "acupuncture": "chinese", "tcm": "chinese", "refund": "cancel", "cancel": "cancel", "money": "claim",
+    "reimburse": "claim", "reimbursed": "claim", "fell": "accident", "fall": "accident", "injury": "accident",
+    "injured": "accident", "hurt": "accident", "late": "deadline", "ago": "deadline", "cosmetic": "cosmetic",
+    "referral": "referral", "referred": "referral", "existing": "pre", "before": "pre",
+}
+
+
+def _norm(w: str) -> str:
+    if len(w) > 4 and w.endswith("ies"):
+        return w[:-3] + "y"
+    if len(w) > 3 and w.endswith("s") and not w.endswith("ss"):
+        return w[:-1]
+    return w
+
+
 def _terms(s: str) -> list[str]:
-    return [w for w in WORD.findall(s.lower()) if w not in STOP]
+    out = []
+    for w in WORD.findall(s.lower()):
+        if w in STOP:
+            continue
+        out.append(_norm(w))
+        if w in SYNONYMS:
+            out.append(SYNONYMS[w])
+    return out
 
 
 # ---------------------------------------------------------------- the gate
