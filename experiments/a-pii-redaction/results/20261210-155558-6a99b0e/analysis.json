@@ -1,0 +1,803 @@
+{
+  "groups": [
+    {
+      "detector": "hybrid:newmean-pii-small",
+      "group": "address",
+      "case": "plain",
+      "n": 105,
+      "recall": 0.9809523809523809,
+      "lo": 0.9523809523809523,
+      "hi": 1.0
+    },
+    {
+      "detector": "hybrid:newmean-pii-small",
+      "group": "check-digit",
+      "case": "adversarial",
+      "n": 53,
+      "recall": 1.0,
+      "lo": 1.0,
+      "hi": 1.0
+    },
+    {
+      "detector": "hybrid:newmean-pii-small",
+      "group": "check-digit",
+      "case": "plain",
+      "n": 313,
+      "recall": 1.0,
+      "lo": 1.0,
+      "hi": 1.0
+    },
+    {
+      "detector": "hybrid:newmean-pii-small",
+      "group": "name",
+      "case": "plain",
+      "n": 422,
+      "recall": 0.9597156398104265,
+      "lo": 0.9407582938388626,
+      "hi": 0.9786729857819905
+    },
+    {
+      "detector": "hybrid:newmean-pii-small",
+      "group": "structured-other",
+      "case": "adversarial",
+      "n": 26,
+      "recall": 1.0,
+      "lo": 1.0,
+      "hi": 1.0
+    },
+    {
+      "detector": "hybrid:newmean-pii-small",
+      "group": "structured-other",
+      "case": "plain",
+      "n": 437,
+      "recall": 1.0,
+      "lo": 1.0,
+      "hi": 1.0
+    },
+    {
+      "detector": "hybrid:rampart",
+      "group": "address",
+      "case": "plain",
+      "n": 105,
+      "recall": 0.3238095238095238,
+      "lo": 0.23809523809523808,
+      "hi": 0.4095238095238095
+    },
+    {
+      "detector": "hybrid:rampart",
+      "group": "check-digit",
+      "case": "adversarial",
+      "n": 53,
+      "recall": 1.0,
+      "lo": 1.0,
+      "hi": 1.0
+    },
+    {
+      "detector": "hybrid:rampart",
+      "group": "check-digit",
+      "case": "plain",
+      "n": 313,
+      "recall": 1.0,
+      "lo": 1.0,
+      "hi": 1.0
+    },
+    {
+      "detector": "hybrid:rampart",
+      "group": "name",
+      "case": "plain",
+      "n": 422,
+      "recall": 0.8222748815165877,
+      "lo": 0.7843601895734598,
+      "hi": 0.8601895734597157
+    },
+    {
+      "detector": "hybrid:rampart",
+      "group": "structured-other",
+      "case": "adversarial",
+      "n": 26,
+      "recall": 1.0,
+      "lo": 1.0,
+      "hi": 1.0
+    },
+    {
+      "detector": "hybrid:rampart",
+      "group": "structured-other",
+      "case": "plain",
+      "n": 437,
+      "recall": 1.0,
+      "lo": 1.0,
+      "hi": 1.0
+    },
+    {
+      "detector": "model-only:newmean-pii-small",
+      "group": "address",
+      "case": "plain",
+      "n": 105,
+      "recall": 0.9809523809523809,
+      "lo": 0.9523809523809523,
+      "hi": 1.0
+    },
+    {
+      "detector": "model-only:newmean-pii-small",
+      "group": "check-digit",
+      "case": "adversarial",
+      "n": 53,
+      "recall": 0.9245283018867925,
+      "lo": 0.8490566037735849,
+      "hi": 0.9811320754716981
+    },
+    {
+      "detector": "model-only:newmean-pii-small",
+      "group": "check-digit",
+      "case": "plain",
+      "n": 313,
+      "recall": 0.9552715654952076,
+      "lo": 0.9329073482428115,
+      "hi": 0.9744408945686901
+    },
+    {
+      "detector": "model-only:newmean-pii-small",
+      "group": "name",
+      "case": "plain",
+      "n": 422,
+      "recall": 0.9597156398104265,
+      "lo": 0.9407582938388626,
+      "hi": 0.9786729857819905
+    },
+    {
+      "detector": "model-only:newmean-pii-small",
+      "group": "structured-other",
+      "case": "adversarial",
+      "n": 26,
+      "recall": 0.9615384615384616,
+      "lo": 0.8846153846153846,
+      "hi": 1.0
+    },
+    {
+      "detector": "model-only:newmean-pii-small",
+      "group": "structured-other",
+      "case": "plain",
+      "n": 437,
+      "recall": 0.9610983981693364,
+      "lo": 0.9405034324942791,
+      "hi": 0.977116704805492
+    },
+    {
+      "detector": "model-only:rampart",
+      "group": "address",
+      "case": "plain",
+      "n": 105,
+      "recall": 0.3238095238095238,
+      "lo": 0.23809523809523808,
+      "hi": 0.4095238095238095
+    },
+    {
+      "detector": "model-only:rampart",
+      "group": "check-digit",
+      "case": "adversarial",
+      "n": 53,
+      "recall": 0.3018867924528302,
+      "lo": 0.16981132075471697,
+      "hi": 0.41509433962264153
+    },
+    {
+      "detector": "model-only:rampart",
+      "group": "check-digit",
+      "case": "plain",
+      "n": 313,
+      "recall": 0.5559105431309904,
+      "lo": 0.5015974440894568,
+      "hi": 0.610223642172524
+    },
+    {
+      "detector": "model-only:rampart",
+      "group": "name",
+      "case": "plain",
+      "n": 422,
+      "recall": 0.8222748815165877,
+      "lo": 0.7843601895734598,
+      "hi": 0.8601895734597157
+    },
+    {
+      "detector": "model-only:rampart",
+      "group": "structured-other",
+      "case": "adversarial",
+      "n": 26,
+      "recall": 0.4230769230769231,
+      "lo": 0.23076923076923078,
+      "hi": 0.6153846153846154
+    },
+    {
+      "detector": "model-only:rampart",
+      "group": "structured-other",
+      "case": "plain",
+      "n": 437,
+      "recall": 0.425629290617849,
+      "lo": 0.38209382151029747,
+      "hi": 0.47368421052631576
+    },
+    {
+      "detector": "rules",
+      "group": "address",
+      "case": "plain",
+      "n": 105,
+      "recall": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+    },
+    {
+      "detector": "rules",
+      "group": "check-digit",
+      "case": "adversarial",
+      "n": 53,
+      "recall": 1.0,
+      "lo": 1.0,
+      "hi": 1.0
+    },
+    {
+      "detector": "rules",
+      "group": "check-digit",
+      "case": "plain",
+      "n": 313,
+      "recall": 1.0,
+      "lo": 1.0,
+      "hi": 1.0
+    },
+    {
+      "detector": "rules",
+      "group": "name",
+      "case": "plain",
+      "n": 422,
+      "recall": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+    },
+    {
+      "detector": "rules",
+      "group": "structured-other",
+      "case": "adversarial",
+      "n": 26,
+      "recall": 1.0,
+      "lo": 1.0,
+      "hi": 1.0
+    },
+    {
+      "detector": "rules",
+      "group": "structured-other",
+      "case": "plain",
+      "n": 437,
+      "recall": 1.0,
+      "lo": 1.0,
+      "hi": 1.0
+    }
+  ],
+  "precision": [
+    {
+      "detector": "hybrid:newmean-pii-small",
+      "label": "ADDRESS",
+      "n": 109,
+      "precision": 0.9908256880733946,
+      "lo": 0.9724770642201835,
+      "hi": 1.0
+    },
+    {
+      "detector": "hybrid:newmean-pii-small",
+      "label": "CARD",
+      "n": 86,
+      "precision": 1.0,
+      "lo": 1.0,
+      "hi": 1.0
+    },
+    {
+      "detector": "hybrid:newmean-pii-small",
+      "label": "CLAIM_NO",
+      "n": 107,
+      "precision": 1.0,
+      "lo": 1.0,
+      "hi": 1.0
+    },
+    {
+      "detector": "hybrid:newmean-pii-small",
+      "label": "DOB",
+      "n": 83,
+      "precision": 1.0,
+      "lo": 1.0,
+      "hi": 1.0
+    },
+    {
+      "detector": "hybrid:newmean-pii-small",
+      "label": "EMAIL",
+      "n": 116,
+      "precision": 1.0,
+      "lo": 1.0,
+      "hi": 1.0
+    },
+    {
+      "detector": "hybrid:newmean-pii-small",
+      "label": "HKID",
+      "n": 69,
+      "precision": 1.0,
+      "lo": 1.0,
+      "hi": 1.0
+    },
+    {
+      "detector": "hybrid:newmean-pii-small",
+      "label": "IBAN",
+      "n": 49,
+      "precision": 1.0,
+      "lo": 1.0,
+      "hi": 1.0
+    },
+    {
+      "detector": "hybrid:newmean-pii-small",
+      "label": "NAME",
+      "n": 350,
+      "precision": 0.9714285714285714,
+      "lo": 0.9514285714285714,
+      "hi": 0.9885714285714285
+    },
+    {
+      "detector": "hybrid:newmean-pii-small",
+      "label": "OTHER_NAME",
+      "n": 79,
+      "precision": 1.0,
+      "lo": 1.0,
+      "hi": 1.0
+    },
+    {
+      "detector": "hybrid:newmean-pii-small",
+      "label": "PHONE",
+      "n": 156,
+      "precision": 1.0,
+      "lo": 1.0,
+      "hi": 1.0
+    },
+    {
+      "detector": "hybrid:newmean-pii-small",
+      "label": "POLICY_NO",
+      "n": 162,
+      "precision": 1.0,
+      "lo": 1.0,
+      "hi": 1.0
+    },
+    {
+      "detector": "hybrid:newmean-pii-small",
+      "label": "__structured",
+      "n": 828,
+      "precision": 1.0,
+      "lo": 1.0,
+      "hi": 1.0
+    },
+    {
+      "detector": "hybrid:newmean-pii-small",
+      "label": "__unstructured",
+      "n": 538,
+      "precision": 0.9795539033457249,
+      "lo": 0.966542750929368,
+      "hi": 0.9907063197026023
+    },
+    {
+      "detector": "hybrid:rampart",
+      "label": "ADDRESS",
+      "n": 148,
+      "precision": 1.0,
+      "lo": 1.0,
+      "hi": 1.0
+    },
+    {
+      "detector": "hybrid:rampart",
+      "label": "CARD",
+      "n": 86,
+      "precision": 1.0,
+      "lo": 1.0,
+      "hi": 1.0
+    },
+    {
+      "detector": "hybrid:rampart",
+      "label": "CLAIM_NO",
+      "n": 107,
+      "precision": 1.0,
+      "lo": 1.0,
+      "hi": 1.0
+    },
+    {
+      "detector": "hybrid:rampart",
+      "label": "DOB",
+      "n": 84,
+      "precision": 1.0,
+      "lo": 1.0,
+      "hi": 1.0
+    },
+    {
+      "detector": "hybrid:rampart",
+      "label": "EMAIL",
+      "n": 116,
+      "precision": 1.0,
+      "lo": 1.0,
+      "hi": 1.0
+    },
+    {
+      "detector": "hybrid:rampart",
+      "label": "HKID",
+      "n": 69,
+      "precision": 1.0,
+      "lo": 1.0,
+      "hi": 1.0
+    },
+    {
+      "detector": "hybrid:rampart",
+      "label": "IBAN",
+      "n": 49,
+      "precision": 1.0,
+      "lo": 1.0,
+      "hi": 1.0
+    },
+    {
+      "detector": "hybrid:rampart",
+      "label": "NAME",
+      "n": 362,
+      "precision": 0.9171270718232044,
+      "lo": 0.8867403314917127,
+      "hi": 0.9447513812154696
+    },
+    {
+      "detector": "hybrid:rampart",
+      "label": "OTHER_NAME",
+      "n": 73,
+      "precision": 1.0,
+      "lo": 1.0,
+      "hi": 1.0
+    },
+    {
+      "detector": "hybrid:rampart",
+      "label": "PHONE",
+      "n": 156,
+      "precision": 1.0,
+      "lo": 1.0,
+      "hi": 1.0
+    },
+    {
+      "detector": "hybrid:rampart",
+      "label": "POLICY_NO",
+      "n": 162,
+      "precision": 1.0,
+      "lo": 1.0,
+      "hi": 1.0
+    },
+    {
+      "detector": "hybrid:rampart",
+      "label": "__structured",
+      "n": 829,
+      "precision": 1.0,
+      "lo": 1.0,
+      "hi": 1.0
+    },
+    {
+      "detector": "hybrid:rampart",
+      "label": "__unstructured",
+      "n": 583,
+      "precision": 0.9485420240137221,
+      "lo": 0.9296740994854202,
+      "hi": 0.9656946826758147
+    },
+    {
+      "detector": "model-only:newmean-pii-small",
+      "label": "ADDRESS",
+      "n": 109,
+      "precision": 0.9908256880733946,
+      "lo": 0.9724770642201835,
+      "hi": 1.0
+    },
+    {
+      "detector": "model-only:newmean-pii-small",
+      "label": "CARD",
+      "n": 86,
+      "precision": 1.0,
+      "lo": 1.0,
+      "hi": 1.0
+    },
+    {
+      "detector": "model-only:newmean-pii-small",
+      "label": "CLAIM_NO",
+      "n": 95,
+      "precision": 1.0,
+      "lo": 1.0,
+      "hi": 1.0
+    },
+    {
+      "detector": "model-only:newmean-pii-small",
+      "label": "DOB",
+      "n": 83,
+      "precision": 1.0,
+      "lo": 1.0,
+      "hi": 1.0
+    },
+    {
+      "detector": "model-only:newmean-pii-small",
+      "label": "EMAIL",
+      "n": 117,
+      "precision": 1.0,
+      "lo": 1.0,
+      "hi": 1.0
+    },
+    {
+      "detector": "model-only:newmean-pii-small",
+      "label": "HKID",
+      "n": 69,
+      "precision": 1.0,
+      "lo": 1.0,
+      "hi": 1.0
+    },
+    {
+      "detector": "model-only:newmean-pii-small",
+      "label": "IBAN",
+      "n": 49,
+      "precision": 1.0,
+      "lo": 1.0,
+      "hi": 1.0
+    },
+    {
+      "detector": "model-only:newmean-pii-small",
+      "label": "NAME",
+      "n": 350,
+      "precision": 0.9714285714285714,
+      "lo": 0.9514285714285714,
+      "hi": 0.9885714285714285
+    },
+    {
+      "detector": "model-only:newmean-pii-small",
+      "label": "OTHER_NAME",
+      "n": 79,
+      "precision": 1.0,
+      "lo": 1.0,
+      "hi": 1.0
+    },
+    {
+      "detector": "model-only:newmean-pii-small",
+      "label": "PHONE",
+      "n": 156,
+      "precision": 1.0,
+      "lo": 1.0,
+      "hi": 1.0
+    },
+    {
+      "detector": "model-only:newmean-pii-small",
+      "label": "POLICY_NO",
+      "n": 163,
+      "precision": 1.0,
+      "lo": 1.0,
+      "hi": 1.0
+    },
+    {
+      "detector": "model-only:newmean-pii-small",
+      "label": "__structured",
+      "n": 816,
+      "precision": 1.0,
+      "lo": 1.0,
+      "hi": 1.0
+    },
+    {
+      "detector": "model-only:newmean-pii-small",
+      "label": "__unstructured",
+      "n": 540,
+      "precision": 0.9796296296296296,
+      "lo": 0.9685185185185186,
+      "hi": 0.9907407407407407
+    },
+    {
+      "detector": "model-only:rampart",
+      "label": "ADDRESS",
+      "n": 148,
+      "precision": 1.0,
+      "lo": 1.0,
+      "hi": 1.0
+    },
+    {
+      "detector": "model-only:rampart",
+      "label": "CARD",
+      "n": 140,
+      "precision": 1.0,
+      "lo": 1.0,
+      "hi": 1.0
+    },
+    {
+      "detector": "model-only:rampart",
+      "label": "CLAIM_NO",
+      "n": 59,
+      "precision": 1.0,
+      "lo": 1.0,
+      "hi": 1.0
+    },
+    {
+      "detector": "model-only:rampart",
+      "label": "DOB",
+      "n": 17,
+      "precision": 1.0,
+      "lo": 1.0,
+      "hi": 1.0
+    },
+    {
+      "detector": "model-only:rampart",
+      "label": "EMAIL",
+      "n": 125,
+      "precision": 1.0,
+      "lo": 1.0,
+      "hi": 1.0
+    },
+    {
+      "detector": "model-only:rampart",
+      "label": "HKID",
+      "n": 57,
+      "precision": 1.0,
+      "lo": 1.0,
+      "hi": 1.0
+    },
+    {
+      "detector": "model-only:rampart",
+      "label": "IBAN",
+      "n": 58,
+      "precision": 1.0,
+      "lo": 1.0,
+      "hi": 1.0
+    },
+    {
+      "detector": "model-only:rampart",
+      "label": "NAME",
+      "n": 362,
+      "precision": 0.9171270718232044,
+      "lo": 0.8867403314917127,
+      "hi": 0.9447513812154696
+    },
+    {
+      "detector": "model-only:rampart",
+      "label": "OTHER_NAME",
+      "n": 73,
+      "precision": 1.0,
+      "lo": 1.0,
+      "hi": 1.0
+    },
+    {
+      "detector": "model-only:rampart",
+      "label": "PHONE",
+      "n": 152,
+      "precision": 1.0,
+      "lo": 1.0,
+      "hi": 1.0
+    },
+    {
+      "detector": "model-only:rampart",
+      "label": "POLICY_NO",
+      "n": 125,
+      "precision": 1.0,
+      "lo": 1.0,
+      "hi": 1.0
+    },
+    {
+      "detector": "model-only:rampart",
+      "label": "__structured",
+      "n": 700,
+      "precision": 1.0,
+      "lo": 1.0,
+      "hi": 1.0
+    },
+    {
+      "detector": "model-only:rampart",
+      "label": "__unstructured",
+      "n": 616,
+      "precision": 0.9512987012987013,
+      "lo": 0.9334415584415584,
+      "hi": 0.9659496753246751
+    },
+    {
+      "detector": "rules",
+      "label": "CARD",
+      "n": 86,
+      "precision": 1.0,
+      "lo": 1.0,
+      "hi": 1.0
+    },
+    {
+      "detector": "rules",
+      "label": "CLAIM_NO",
+      "n": 107,
+      "precision": 1.0,
+      "lo": 1.0,
+      "hi": 1.0
+    },
+    {
+      "detector": "rules",
+      "label": "DOB",
+      "n": 84,
+      "precision": 1.0,
+      "lo": 1.0,
+      "hi": 1.0
+    },
+    {
+      "detector": "rules",
+      "label": "EMAIL",
+      "n": 116,
+      "precision": 1.0,
+      "lo": 1.0,
+      "hi": 1.0
+    },
+    {
+      "detector": "rules",
+      "label": "HKID",
+      "n": 69,
+      "precision": 1.0,
+      "lo": 1.0,
+      "hi": 1.0
+    },
+    {
+      "detector": "rules",
+      "label": "IBAN",
+      "n": 49,
+      "precision": 1.0,
+      "lo": 1.0,
+      "hi": 1.0
+    },
+    {
+      "detector": "rules",
+      "label": "PHONE",
+      "n": 156,
+      "precision": 1.0,
+      "lo": 1.0,
+      "hi": 1.0
+    },
+    {
+      "detector": "rules",
+      "label": "POLICY_NO",
+      "n": 162,
+      "precision": 1.0,
+      "lo": 1.0,
+      "hi": 1.0
+    },
+    {
+      "detector": "rules",
+      "label": "__structured",
+      "n": 829,
+      "precision": 1.0,
+      "lo": 1.0,
+      "hi": 1.0
+    }
+  ],
+  "verdicts": {
+    "hybrid:newmean-pii-small": {
+      "check_digit_plain_100": true,
+      "check_digit_adversarial_95": true,
+      "name_gain_points": 96.0,
+      "name_gain_15": true,
+      "address_gain_points": 98.1,
+      "address_gain_15": true,
+      "structured_precision_drop_points": 0.0,
+      "structured_precision_within_2": true,
+      "health_context_removed_share": 0.0,
+      "ner_ms_p50": 12.99775019288063,
+      "ner_ms_p95": 20.09103735908866
+    },
+    "hybrid:rampart": {
+      "check_digit_plain_100": true,
+      "check_digit_adversarial_95": true,
+      "name_gain_points": 82.2,
+      "name_gain_15": true,
+      "address_gain_points": 32.4,
+      "address_gain_15": true,
+      "structured_precision_drop_points": 0.0,
+      "structured_precision_within_2": true,
+      "health_context_removed_share": 0.0446,
+      "ner_ms_p50": 17.474499996751547,
+      "ner_ms_p95": 26.61544624716043
+    },
+    "rules": {
+      "check_digit_plain_100": true,
+      "check_digit_adversarial_95": true
+    }
+  },
+  "health_context_removed": {
+    "rules": 0.0,
+    "hybrid:newmean-pii-small": 0.0,
+    "model-only:newmean-pii-small": 0.0,
+    "hybrid:rampart": 0.04460966542750929,
+    "model-only:rampart": 0.04460966542750929
+  }
+}

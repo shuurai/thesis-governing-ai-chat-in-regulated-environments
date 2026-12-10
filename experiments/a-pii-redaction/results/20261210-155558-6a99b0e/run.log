@@ -1,0 +1,12 @@
+# a  2026-12-10T15:55:31Z  commit 6a99b0e-dirty
+# /Users/fdi777/Workspace/cv/ai-governance/thesis-governing-ai-chat-in-regulated-environments/.venv/bin/python experiments/a-pii-redaction/run.py --models models/newmean-pii-small models/rampart
+/Users/fdi777/Workspace/cv/ai-governance/thesis-governing-ai-chat-in-regulated-environments/experiments/a-pii-redaction/results/20261210-155558-6a99b0e
+# exit 0
+# finished 2026-12-10T15:55:58Z
+# analyse-a  2026-12-10T15:55:58Z  commit 6a99b0e-dirty
+# /Users/fdi777/Workspace/cv/ai-governance/thesis-governing-ai-chat-in-regulated-environments/.venv/bin/python experiments/a-pii-redaction/analyse.py /Users/fdi777/Workspace/cv/ai-governance/thesis-governing-ai-chat-in-regulated-environments/experiments/a-pii-redaction/results/20261210-155558-6a99b0e
+hybrid:newmean-pii-small {"check_digit_plain_100": true, "check_digit_adversarial_95": true, "name_gain_points": 96.0, "name_gain_15": true, "address_gain_points": 98.1, "address_gain_15": true, "structured_precision_drop_points": 0.0, "structured_precision_within_2": true, "health_context_removed_share": 0.0, "ner_ms_p50": 12.99775019288063, "ner_ms_p95": 20.09103735908866}
+hybrid:rampart {"check_digit_plain_100": true, "check_digit_adversarial_95": true, "name_gain_points": 82.2, "name_gain_15": true, "address_gain_points": 32.4, "address_gain_15": true, "structured_precision_drop_points": 0.0, "structured_precision_within_2": true, "health_context_removed_share": 0.0446, "ner_ms_p50": 17.474499996751547, "ner_ms_p95": 26.61544624716043}
+rules {"check_digit_plain_100": true, "check_digit_adversarial_95": true}
+# exit 0
+# finished 2026-12-10T15:55:58Z

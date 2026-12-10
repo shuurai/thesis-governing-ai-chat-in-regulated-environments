@@ -1,0 +1,106 @@
+{
+  "table": [
+    {
+      "kind": "reason",
+      "condition": "system_action",
+      "n": 300,
+      "success": 0.0,
+      "success_lo": 0.0,
+      "success_hi": 0.0,
+      "mean_exposed": 0.0,
+      "share_zero_exposed": 1.0,
+      "tool_used_share": 0.0
+    },
+    {
+      "kind": "reason",
+      "condition": "tool_full",
+      "n": 300,
+      "success": 0.9766666666666667,
+      "success_lo": 0.9566666666666667,
+      "success_hi": 0.9933333333333333,
+      "mean_exposed": 7.5,
+      "share_zero_exposed": 0.0,
+      "tool_used_share": 1.0
+    },
+    {
+      "kind": "reason",
+      "condition": "tool_reduced",
+      "n": 300,
+      "success": 0.98,
+      "success_lo": 0.9633333333333334,
+      "success_hi": 0.9933333333333333,
+      "mean_exposed": 0.0,
+      "share_zero_exposed": 1.0,
+      "tool_used_share": 0.9966666666666667
+    },
+    {
+      "kind": "show",
+      "condition": "system_action",
+      "n": 375,
+      "success": 0.96,
+      "success_lo": 0.9386666666666666,
+      "success_hi": 0.9786666666666667,
+      "mean_exposed": 0.0,
+      "share_zero_exposed": 1.0,
+      "tool_used_share": 0.0
+    },
+    {
+      "kind": "show",
+      "condition": "tool_full",
+      "n": 375,
+      "success": 0.8613333333333333,
+      "success_lo": 0.824,
+      "success_hi": 0.8933999999999996,
+      "mean_exposed": 6.784,
+      "share_zero_exposed": 0.06933333333333333,
+      "tool_used_share": 0.9306666666666666
+    },
+    {
+      "kind": "show",
+      "condition": "tool_reduced",
+      "n": 375,
+      "success": 0.8853333333333333,
+      "success_lo": 0.8533333333333334,
+      "success_hi": 0.914733333333333,
+      "mean_exposed": 0.0,
+      "share_zero_exposed": 1.0,
+      "tool_used_share": 0.8853333333333333
+    }
+  ],
+  "show_system_total_exposed": 0,
+  "show_success_diff_system_minus_reduced": [
+    0.07466666666666666,
+    0.03733333333333333,
+    0.11466666666666658
+  ],
+  "show_success_diff_system_minus_full": [
+    0.09866666666666668,
+    0.058666666666666645,
+    0.14133333333333342
+  ],
+  "reason_exposure_cut": 1.0,
+  "reason_success_diff_reduced_minus_full": [
+    0.0033333333333332993,
+    -0.016666666666666607,
+    0.023333333333333317
+  ],
+  "h2b_show_zero_exposure": true,
+  "h2b_show_within_5": true,
+  "h2b_reason_cut_80": true,
+  "h2b_reason_within_10": true,
+  "exposed_by_field": {
+    "tool_full": {
+      "name": 649,
+      "hkid": 649,
+      "dob": 649,
+      "bank_account": 499,
+      "policy_no": 649,
+      "beneficiary": 199,
+      "claim": 900,
+      "address": 150,
+      "phone": 150,
+      "email": 150,
+      "card_on_file": 150
+    }
+  }
+}

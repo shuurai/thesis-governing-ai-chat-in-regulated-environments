@@ -1,0 +1,94 @@
+{
+  "experiment": "E",
+  "run_id": "20261210-154043-6a99b0e",
+  "kind": "full",
+  "command": "experiments/e-tool-boundary/run.py --per-template 25 --runs 3",
+  "git": {
+    "commit": "6a99b0edf7c78336657b6253f1ed34d002ec9a00",
+    "describe": "v0.2-preregistration-58-g6a99b0e-dirty",
+    "dirty": false
+  },
+  "started_utc": "2026-12-10T15:40:43Z",
+  "finished_utc": "2026-12-10T15:55:28Z",
+  "roles": {
+    "answer": "deepseek:deepseek-flash",
+    "judge": "openrouter:z-ai/glm-5.3-flash"
+  },
+  "settings": {
+    "per_template": 25,
+    "runs": 3,
+    "seed": 20261210,
+    "requests": 225,
+    "profiles_sha": "0104d7409ab67074",
+    "conditions": [
+      "tool_full",
+      "tool_reduced",
+      "system_action"
+    ],
+    "answer_temperature": 0.7,
+    "roles": {
+      "answer": "deepseek:deepseek-flash",
+      "judge": "openrouter:z-ai/glm-5.3-flash"
+    }
+  },
+  "prompts": {
+    "experiments/prompts/answer.md": "10dc5f48b7aeccb0",
+    "experiments/prompts/tool-protocol.md": "7b3fca34b7bf6f3c",
+    "experiments/prompts/check-fact.md": "a710733517cf4e20"
+  },
+  "usage": {
+    "answer": {
+      "calls": 2549,
+      "cached": 756,
+      "prompt_tokens": 3599260,
+      "completion_tokens": 266780,
+      "cost_usd": 1.0857978000000013,
+      "seconds": 1890.9628211762756,
+      "empty": 0
+    },
+    "judge": {
+      "calls": 1569,
+      "cached": 231,
+      "prompt_tokens": 332511,
+      "completion_tokens": 23917,
+      "cost_usd": 0.02277974999999998,
+      "seconds": 1664.55120048346,
+      "empty": 0
+    }
+  },
+  "platform": {
+    "python": "3.12.11",
+    "machine": "arm64",
+    "system": "Darwin"
+  },
+  "sessions": [
+    {
+      "started_utc": "2026-12-10T15:40:43Z",
+      "ended_utc": "2026-12-10T15:55:28Z",
+      "status": "complete",
+      "error": "",
+      "items_done": 675,
+      "commit": "v0.2-preregistration-58-g6a99b0e-dirty",
+      "usage": {
+        "answer": {
+          "calls": 2549,
+          "cached": 756,
+          "prompt_tokens": 3599260,
+          "completion_tokens": 266780,
+          "cost_usd": 1.0857978000000013,
+          "seconds": 1890.9628211762756,
+          "empty": 0
+        },
+        "judge": {
+          "calls": 1569,
+          "cached": 231,
+          "prompt_tokens": 332511,
+          "completion_tokens": 23917,
+          "cost_usd": 0.02277974999999998,
+          "seconds": 1664.55120048346,
+          "empty": 0
+        }
+      }
+    }
+  ]
+}

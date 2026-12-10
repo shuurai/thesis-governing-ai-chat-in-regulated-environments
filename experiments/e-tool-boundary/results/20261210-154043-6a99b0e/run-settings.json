@@ -1,0 +1,17 @@
+{
+  "per_template": 25,
+  "runs": 3,
+  "seed": 20261210,
+  "requests": 225,
+  "profiles_sha": "0104d7409ab67074",
+  "conditions": [
+    "tool_full",
+    "tool_reduced",
+    "system_action"
+  ],
+  "answer_temperature": 0.7,
+  "roles": {
+    "answer": "deepseek:deepseek-flash",
+    "judge": "openrouter:z-ai/glm-5.3-flash"
+  }
+}

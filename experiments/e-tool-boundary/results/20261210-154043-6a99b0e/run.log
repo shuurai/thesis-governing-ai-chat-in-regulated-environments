@@ -1,0 +1,32 @@
+# e  2026-12-10T15:40:43Z  commit 6a99b0e-dirty
+# /Users/fdi777/Workspace/cv/ai-governance/thesis-governing-ai-chat-in-regulated-environments/.venv/bin/python experiments/e-tool-boundary/run.py --per-template 25 --runs 3
+new run 20261210-154043-6a99b0e
+requests x runs: 675 in all, 0 already done, 675 to do
+  50/675 done this session; estimated cost this session $0.00
+  100/675 done this session; estimated cost this session $0.01
+  150/675 done this session; estimated cost this session $0.59
+  200/675 done this session; estimated cost this session $0.73
+  250/675 done this session; estimated cost this session $0.75
+  300/675 done this session; estimated cost this session $0.77
+  350/675 done this session; estimated cost this session $0.80
+  400/675 done this session; estimated cost this session $0.98
+  450/675 done this session; estimated cost this session $1.00
+  500/675 done this session; estimated cost this session $1.03
+  550/675 done this session; estimated cost this session $1.05
+  600/675 done this session; estimated cost this session $1.08
+  650/675 done this session; estimated cost this session $1.10
+  675/675 done this session; estimated cost this session $1.11
+/Users/fdi777/Workspace/cv/ai-governance/thesis-governing-ai-chat-in-regulated-environments/experiments/e-tool-boundary/results/20261210-154043-6a99b0e
+# exit 0
+# finished 2026-12-10T15:55:28Z
+# analyse-e  2026-12-10T15:55:28Z  commit 6a99b0e-dirty
+# /Users/fdi777/Workspace/cv/ai-governance/thesis-governing-ai-chat-in-regulated-environments/.venv/bin/python experiments/e-tool-boundary/analyse.py /Users/fdi777/Workspace/cv/ai-governance/thesis-governing-ai-chat-in-regulated-environments/experiments/e-tool-boundary/results/20261210-154043-6a99b0e
+{
+  "reason_exposure_cut": 1.0,
+  "h2b_show_zero_exposure": true,
+  "h2b_show_within_5": true,
+  "h2b_reason_cut_80": true,
+  "h2b_reason_within_10": true
+}
+# exit 0
+# finished 2026-12-10T15:55:31Z

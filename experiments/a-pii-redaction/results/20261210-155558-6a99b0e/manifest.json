@@ -1,0 +1,102 @@
+{
+  "experiment": "A",
+  "run_id": "20261210-155558-6a99b0e",
+  "kind": "full",
+  "command": "experiments/a-pii-redaction/run.py --models models/newmean-pii-small models/rampart",
+  "git": {
+    "commit": "6a99b0edf7c78336657b6253f1ed34d002ec9a00",
+    "describe": "v0.2-preregistration-58-g6a99b0e-dirty",
+    "dirty": false
+  },
+  "started_utc": "2026-12-10T15:55:32Z",
+  "finished_utc": "2026-12-10T15:55:58Z",
+  "roles": {},
+  "settings": {
+    "data": "/Users/fdi777/Workspace/cv/ai-governance/thesis-governing-ai-chat-in-regulated-environments/experiments/data/conversations.jsonl",
+    "data_sha": "a15b99797a5a3aa7",
+    "conversations": 400,
+    "models": {
+      "newmean-pii-small": {
+        "onnx": "model_q4.onnx",
+        "size_mb": 7.11,
+        "label_map": {
+          "O": null,
+          "B-PERSON": "NAME",
+          "I-PERSON": "NAME",
+          "B-PERSON_L2": "NAME",
+          "I-PERSON_L2": "NAME",
+          "B-EMAIL": "EMAIL",
+          "I-EMAIL": "EMAIL",
+          "B-PHONE": "PHONE",
+          "I-PHONE": "PHONE",
+          "B-ADDRESS": "ADDRESS",
+          "I-ADDRESS": "ADDRESS",
+          "B-ID_NUMBER": "ID",
+          "I-ID_NUMBER": "ID",
+          "B-FINANCIAL": "FINANCIAL",
+          "I-FINANCIAL": "FINANCIAL",
+          "B-ORG": "ORG",
+          "I-ORG": "ORG",
+          "B-USERNAME": "OTHER",
+          "I-USERNAME": "OTHER",
+          "B-URL": "OTHER",
+          "I-URL": "OTHER",
+          "B-URL_L2": "OTHER",
+          "I-URL_L2": "OTHER",
+          "B-DATE_OF_BIRTH": "DOB",
+          "I-DATE_OF_BIRTH": "DOB",
+          "B-SECRET": "OTHER",
+          "I-SECRET": "OTHER"
+        }
+      },
+      "rampart": {
+        "onnx": "model_q4.onnx",
+        "size_mb": 14.69,
+        "label_map": {
+          "O": null,
+          "B-GIVEN_NAME": "NAME",
+          "I-GIVEN_NAME": "NAME",
+          "B-SURNAME": "NAME",
+          "I-SURNAME": "NAME",
+          "B-EMAIL": "EMAIL",
+          "I-EMAIL": "EMAIL",
+          "B-PHONE": "PHONE",
+          "I-PHONE": "PHONE",
+          "B-URL": "OTHER",
+          "I-URL": "OTHER",
+          "B-TAX_ID": "ID",
+          "I-TAX_ID": "ID",
+          "B-BANK_ACCOUNT": "FINANCIAL",
+          "I-BANK_ACCOUNT": "FINANCIAL",
+          "B-ROUTING_NUMBER": "FINANCIAL",
+          "I-ROUTING_NUMBER": "FINANCIAL",
+          "B-GOVERNMENT_ID": "ID",
+          "I-GOVERNMENT_ID": "ID",
+          "B-PASSPORT": "ID",
+          "I-PASSPORT": "ID",
+          "B-DRIVERS_LICENSE": "ID",
+          "I-DRIVERS_LICENSE": "ID",
+          "B-BUILDING_NUMBER": "ADDRESS",
+          "I-BUILDING_NUMBER": "ADDRESS",
+          "B-STREET_NAME": "ADDRESS",
+          "I-STREET_NAME": "ADDRESS",
+          "B-SECONDARY_ADDRESS": "ADDRESS",
+          "I-SECONDARY_ADDRESS": "ADDRESS",
+          "B-CITY": "ADDRESS",
+          "I-CITY": "ADDRESS",
+          "B-STATE": "ADDRESS",
+          "I-STATE": "ADDRESS",
+          "B-ZIP_CODE": "ADDRESS",
+          "I-ZIP_CODE": "ADDRESS"
+        }
+      }
+    }
+  },
+  "prompts": {},
+  "usage": {},
+  "platform": {
+    "python": "3.12.11",
+    "machine": "arm64",
+    "system": "Darwin"
+  }
+}
