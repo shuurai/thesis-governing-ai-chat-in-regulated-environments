@@ -69,6 +69,18 @@ def judge_and_answer() -> tuple[Role, Role]:
     return a, j
 
 
+def second_judge() -> Role | None:
+    """MODEL_JUDGE2: an optional second judge for the agreement check after
+    Experiment C (decision D11). It must differ from the answer model and the
+    first judge."""
+    if not os.environ.get("MODEL_JUDGE2", "").strip():
+        return None
+    j2, a, j = role("judge2"), role("answer"), role("judge")
+    if j2.model in (a.model, j.model):
+        raise SystemExit(f"MODEL_JUDGE2 ({j2.model}) must differ from the answer model and the first judge")
+    return j2
+
+
 def max_cost() -> float:
     return float(os.environ.get("EXPERIMENT_MAX_COST_USD", "20"))
 

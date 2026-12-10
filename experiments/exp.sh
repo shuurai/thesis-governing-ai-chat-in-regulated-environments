@@ -26,6 +26,8 @@
 #   smoke        small real run of every step (about 1-2 USD): data, A, E, B, C, D
 #   data         generate the full synthetic dataset
 #   a | b | c | d | e      run one experiment in full, then analyse it
+#   c2           second judge (MODEL_JUDGE2, e.g. local Qwen3) on the latest C run
+#   c2-smoke     second judge on 30 items of the latest smoke C run
 #   analyse <x>  re-run the analysis of experiment x on its latest results
 #   status       latest logs and result folders
 set -euo pipefail
@@ -44,7 +46,7 @@ run() {  # run <name> <command...>: tee output to a log
   local log="$LOGS/$(date +%Y%m%d-%H%M%S)-$name.log"
   echo "$log" > "$LOGS/LAST"
   {
-    echo "# $name  $(date -u +%Y-%m-%dT%H:%M:%SZ)  commit $(git rev-parse --short HEAD)$(git diff --quiet || echo -dirty)"
+    echo "# $name  $(date -u +%Y-%m-%dT%H:%M:%SZ)  commit $(git rev-parse --short HEAD)$([ -z "$(code_changes)" ] || echo -dirty)"
     echo "# $*"
   } > "$log"
   set +e
@@ -59,10 +61,15 @@ run() {  # run <name> <command...>: tee output to a log
 
 latest() { ls -td "experiments/$1"/results/*/ 2>/dev/null | head -1 || true; }
 
+code_changes() {  # uncommitted changes to experiment code, data or Chapter 3 (recorded evidence excluded)
+  git status --porcelain -- experiments thesis/chapters/03-problem-statement.md \
+    ':!experiments/*/results/**' ':!experiments/*/failed-runs/**' ':!experiments/runs/**' ':!experiments/RUNS.md' \
+    | grep -v '__pycache__' || true
+}
+
 check_clean() {  # refuse a full run on uncommitted experiment code or data
   local dirty
-  dirty="$(git status --porcelain -- experiments thesis/chapters/03-problem-statement.md \
-           ':!experiments/*/results/**' ':!experiments/*/failed-runs/**' ':!experiments/runs/**' ':!experiments/RUNS.md' | grep -v '__pycache__' || true)"
+  dirty="$(code_changes)"
   if [ -n "$dirty" ] && [ "${EXP_ALLOW_DIRTY:-}" != "1" ]; then
     echo "Uncommitted changes in experiment code or data; commit them first so the run can be traced:"
     echo "$dirty"
@@ -89,16 +96,19 @@ record() {  # record <experiment-folder> <run-dir-file> <log>...: keep logs with
   fi
   for l in "$@"; do cat "$l" >> "$dir/run.log"; done
   if [ -f "$LOGS/empty-replies.jsonl" ]; then
+    # only replies logged since this session started belong to this run
     "$PY" -c '
-import sys, json, os
-seen = set()
-out = sys.argv[2]
-if os.path.exists(out):
-    seen = {l for l in open(out)}
-with open(out, "a") as f:
+import sys, json, time
+since = float(sys.argv[2])
+with open(sys.argv[3], "a") as f:
     for line in open(sys.argv[1]):
-        if line not in seen:
-            f.write(line)' "$LOGS/empty-replies.jsonl" "$dir/empty-replies.jsonl" && mv "$LOGS/empty-replies.jsonl" "$LOGS/empty-replies.$(date +%s).done"
+        try:
+            t = time.mktime(time.strptime(json.loads(line)["time"], "%Y-%m-%dT%H:%M:%S"))
+        except Exception:
+            continue
+        if t >= since:
+            f.write(line)' "$LOGS/empty-replies.jsonl" "${EXP_SESSION_START:-0}" "$dir/empty-replies.jsonl" \
+      && mv "$LOGS/empty-replies.jsonl" "$LOGS/empty-replies.$(date +%s).done"
     [ -s "$dir/empty-replies.jsonl" ] || rm -f "$dir/empty-replies.jsonl"
   fi
   if [ -f "$dir/INCOMPLETE" ]; then
@@ -130,6 +140,7 @@ full() {  # full <letter> <command...>: clean check, run (or resume), analyse, r
   local f runlog alog="" rc=0 dirfile
   f="$(folder "$x")"
   check_clean
+  export EXP_SESSION_START="$(date +%s)"
   dirfile="$LOGS/run-dir-$x"; rm -f "$dirfile"
   export EXP_RUN_DIR_OUT="$dirfile"
   run "$x" "$@" || rc=$?
@@ -147,7 +158,7 @@ full() {  # full <letter> <command...>: clean check, run (or resume), analyse, r
 folder() {
   case "$1" in
     a) echo a-pii-redaction ;; b) echo b-context-assembly ;; c) echo c-threshold-calibration ;;
-    d) echo d-latency ;; e) echo e-tool-boundary ;; *) echo "unknown experiment $1" >&2; exit 1 ;;
+    d) echo d-latency ;; e) echo e-tool-boundary ;; c2) echo c-second-judge ;; *) echo "unknown experiment $1" >&2; exit 1 ;;
   esac
 }
 
@@ -229,6 +240,13 @@ for m in ["models/newmean-pii-small", "models/rampart"]:
   c)      need_venv; full c "$PY" experiments/c-threshold-calibration/run.py --runs 3 ;;
   d)      need_venv; full d "$PY" experiments/d-latency/run.py --n 500 --repeat 5 $(model_args) ;;
   e)      need_venv; full e "$PY" experiments/e-tool-boundary/run.py --per-template 25 --runs 3 ;;
+  c2)     need_venv; full c2 "$PY" experiments/c-second-judge/run.py "$@" ;;
+  c2-smoke)
+    need_venv
+    export EXP_SMOKE=1 EXP_DATA_DIR=experiments/runs/smoke/data
+    run smoke-c2 "$PY" experiments/c-second-judge/run.py --limit 30 &&
+      run smoke-c2-analyse "$PY" experiments/c-second-judge/analyse.py "$(ls -td experiments/runs/smoke/c-second-judge/*/ | head -1)"
+    ;;
   analyse) need_venv; analyse "${1:?which experiment: a|b|c|e}" ;;
   status)
     echo "Latest logs:"; ls -t "$LOGS"/*.log 2>/dev/null | head -8 | sed "s|$ROOT/||"

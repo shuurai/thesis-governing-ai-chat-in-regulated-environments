@@ -10,6 +10,7 @@ Code, synthetic data and results behind Chapter 10. Each experiment folder has a
 | [`b-context-assembly/`](b-context-assembly/) | B — context assembly strategies | RQ1 |
 | [`c-threshold-calibration/`](c-threshold-calibration/) | C — evaluator threshold calibration per risk tier (core) | RQ3 |
 | [`d-latency/`](d-latency/) | D — end-to-end latency on iOS and Android | RQ4 |
+| [`c-second-judge/`](c-second-judge/) | C2 — agreement check: a second, local judge re-judges Experiment C (D11) | RQ3 |
 | [`e-tool-boundary/`](e-tool-boundary/) | E — tool use and the data boundary (model-executed tools vs device-side system actions) | RQ2 (H2b) |
 | [`data/`](data/) | Shared synthetic datasets and annotation guidelines | — |
 

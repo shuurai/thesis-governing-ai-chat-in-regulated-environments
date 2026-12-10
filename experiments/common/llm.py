@@ -13,6 +13,7 @@ import hashlib
 import json
 import os
 import random
+import re
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -267,8 +268,9 @@ class LLM:
 
 
 def parse_json(text: str) -> dict:
-    """Parse a JSON object from a model reply, tolerating code fences."""
-    t = text.strip()
+    """Parse a JSON object from a model reply, tolerating code fences and a
+    leading <think>...</think> block (Qwen3 and similar local models)."""
+    t = re.sub(r"<think>.*?</think>", "", text, flags=re.S).strip()
     if t.startswith("```"):
         t = t.split("\n", 1)[1] if "\n" in t else t
         t = t.rsplit("```", 1)[0]

@@ -15,6 +15,9 @@ async def main() -> None:
         print(f"{k}: {'set' if os.environ.get(k) else 'MISSING'}")
     llm = LLM(concurrency=3)
     roles = [env.role("generator")] + list(env.judge_and_answer())
+    j2 = env.second_judge()
+    if j2:
+        roles.append(j2)
     ok = True
     for r in roles:
         try:

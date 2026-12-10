@@ -2,6 +2,11 @@
 
 Newest first. One entry per milestone or notable decision.
 
+## 2026-12-10 — Second judge for Experiment C (D11), pacing and resuming
+
+- Decided before Experiment C runs: after C, a second judge from a different developer (Qwen3 32B, run locally with Ollama) re-judges run 1 of C with the same prompt, criteria and runs. Agreement (kappa per criterion, accept/reject at the chosen thresholds, fault detection) and H3 under the second judge are reported beside the first judge on the same subset. The H3 verdict still rests on the first judge (GLM 5.3 Flash, D1). Added to Chapter 3.
+- Requests are paced per provider; interrupted runs of B, C, E and the second judge resume from saved progress; every session is kept in the run folder and in `experiments/RUNS.md`.
+
 ## 2026-12-10 — H1 revised before any run
 
 - Decided with the author: full history is the reference for quality, not the practical baseline, since it grows with every turn and stops fitting smaller models. Experiment B now runs at 20, 40 and 80 messages with a fixed 1,500-token budget for the conversational part; recent turns only, filled to the budget, is the baseline.
