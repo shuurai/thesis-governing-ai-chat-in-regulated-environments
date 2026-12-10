@@ -15,20 +15,20 @@ Code, synthetic data and results behind Chapter 10. Each experiment folder has a
 
 ## Running
 
+Everything goes through one script; run `experiments/exp.sh help` for the list.
+
 ```bash
-python3 -m venv .venv && . .venv/bin/activate
-pip install -r experiments/requirements.txt
-python -m pytest experiments -q                       # offline tests
-python -m experiments.data.generate --n 400 --per-topic 50 --b 160   # synthetic data
-python experiments/a-pii-redaction/run.py --models models/<ner-model> ...
-python experiments/e-tool-boundary/run.py --per-template 25 --runs 3
-python experiments/b-context-assembly/run.py --runs 3
-python experiments/c-threshold-calibration/run.py --runs 3
-python experiments/d-latency/run.py --models models/<ner-model> ...
-python experiments/<x>/analyse.py experiments/<x>/results/<run>
+experiments/exp.sh setup     # .venv + requirements
+experiments/exp.sh test      # offline tests
+experiments/exp.sh ping      # keys and network: one tiny call per model role
+experiments/exp.sh models    # download the NER models into models/
+experiments/exp.sh smoke     # small real run of every step
+experiments/exp.sh data      # full synthetic dataset
+experiments/exp.sh e         # then a, b, c, d: each runs in full and is analysed
+experiments/exp.sh status    # latest logs and result folders
 ```
 
-Model responses are cached in `experiments/runs/cache/` (gitignored), so a re-run never pays twice. `EXPERIMENT_MAX_COST_USD` stops a run when the estimated spend reaches it. `EXP_FAKE=1` replaces the models with an offline stand-in for smoke tests; its output is never a result.
+Each command writes a log to `experiments/runs/logs/` (gitignored); `experiments/runs/logs/LAST` holds the newest one. Results go to `experiments/<x>/results/<date>-<commit>/`. Model responses are cached in `experiments/runs/cache/`, so a re-run never pays twice; `EXPERIMENT_MAX_COST_USD` stops a run when the estimated spend reaches it. `EXP_FAKE=1` replaces the models with an offline stand-in for smoke tests; its output is never a result.
 
 ## Rules for this public folder
 
