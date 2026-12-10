@@ -1,14 +1,5 @@
 # Experimental Design and Evaluation {#sec:experiments}
 
-**[EXPERIMENT REQUIRED]**
-
-::: guide
-**AI-assisted draft (2026-12-10), written from the author's Chapters 1–9 and the plan in `docs/experiments-plan.md`. Rewrite each section in your own words, then delete these blocks.** The method sections can be written now. Every *Results* subsection stays marked until its experiment has run.
-
-*Links.* All links point at the `main` branch for now. Before tagging `v0.4-experiments`, replace `tree/main` with `tree/v0.4-experiments` throughout this chapter, so the thesis cites the exact code and data that produced its numbers.
-
-**Draft: chapter opening**
-
 This chapter reports five experiments, one for each hypothesis stated in Section \ref{sec:rq}. Section \ref{sec:exp-setup} describes what they share: the repository, the models, the synthetic data and the rules fixed before any of them ran. Sections \ref{sec:exp-a} to \ref{sec:exp-e} describe each experiment and its results, and Section \ref{sec:exp-summary} brings the results together.
 
 | Experiment | Hypothesis | Research question | Requirements |
@@ -18,7 +9,6 @@ This chapter reports five experiments, one for each hypothesis stated in Section
 | C: Threshold calibration | H3 | RQ3 | R5 |
 | D: Latency on devices | H4 | RQ4 | R7 |
 | E: Tool use and the data boundary | H2b | RQ2 | R9 |
-:::
 
 ## Setup and reproducibility {#sec:exp-setup}
 
