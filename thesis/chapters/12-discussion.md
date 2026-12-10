@@ -46,5 +46,5 @@ Limits of the framework itself, as distinct from the threats to the experiments 
 **[YOU WRITE]**
 
 ::: guide
-What carries over to banking and healthcare (Section \ref{sec:case-others}), and what has to change.
+What carries over to banking and healthcare (Section \ref{sec:case-carryover}), and what has to change.
 :::

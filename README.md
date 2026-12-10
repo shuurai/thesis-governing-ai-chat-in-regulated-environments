@@ -23,7 +23,7 @@ A thesis written in the open. This repository is the public record of the work: 
 | [`06-memory-context.md`](thesis/chapters/06-memory-context.md) | Memory and Context Management | 3201 | 0 | 0 | 0 | drafted |
 | [`07-output-governance.md`](thesis/chapters/07-output-governance.md) | Output Governance: Accuracy, Safety and Evaluators | 4193 | 0 | 1 | 0 | in progress |
 | [`08-auditability.md`](thesis/chapters/08-auditability.md) | Auditability and Compliance Evidence | 3161 | 0 | 0 | 0 | drafted |
-| [`09-case-applications.md`](thesis/chapters/09-case-applications.md) | Case Applications | 0 | 3 | 0 | 0 | not started |
+| [`09-case-applications.md`](thesis/chapters/09-case-applications.md) | Case Applications | 0 | 8 | 0 | 0 | not started |
 | [`10-experiments.md`](thesis/chapters/10-experiments.md) | Experimental Design and Evaluation | 16 | 0 | 7 | 3 | not started |
 | [`11-threats-to-validity.md`](thesis/chapters/11-threats-to-validity.md) | Threats to Validity | 0 | 1 | 0 | 0 | not started |
 | [`12-discussion.md`](thesis/chapters/12-discussion.md) | Discussion | 0 | 6 | 0 | 0 | not started |
@@ -32,7 +32,7 @@ A thesis written in the open. This repository is the public record of the work: 
 | [`99-references.md`](thesis/chapters/99-references.md) | References | 0 | 0 | 0 | 0 | drafted |
 | [`a-deliverables.md`](thesis/appendices/a-deliverables.md) | Research Deliverables Checklist | 118 | 0 | 0 | 0 | drafted |
 | [`b-tools.md`](thesis/appendices/b-tools.md) | Open-Source Tools Referenced | 49 | 0 | 0 | 1 | not started |
-| | **Total** | **25270** | | | | **24 open markers** |
+| | **Total** | **25270** | | | | **29 open markers** |
 <!-- STATUS:END -->
 
 *Own words* excludes guide blocks, comments and markers. Refresh with `make status` (the pre-commit hook does it for you).
