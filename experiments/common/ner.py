@@ -16,12 +16,13 @@ from .rules import Span
 
 # model label keyword -> thesis class (Table 5.1). Order matters: first match wins.
 LABEL_MAP = [
-    (("person", "name", "first", "last", "surname", "given", "per"), "NAME"),
-    (("street", "address", "building", "city", "loc", "zip", "postcode"), "ADDRESS"),
+    (("username", "url", "ip_address"), "OTHER"),
+    (("street", "address", "building", "city", "state", "zip", "postcode", "loc"), "ADDRESS"),
+    (("person", "given", "surname", "first", "last", "name", "per"), "NAME"),
     (("email",), "EMAIL"), (("phone", "tel"), "PHONE"),
-    (("card", "credit"), "CARD"), (("iban", "account", "bank"), "IBAN"),
+    (("card", "credit"), "CARD"), (("iban", "account", "bank", "routing", "financial"), "FINANCIAL"),
     (("date", "dob", "birth"), "DOB"),
-    (("id", "passport", "ssn", "national", "social"), "ID"),
+    (("id", "passport", "ssn", "national", "social", "licen"), "ID"),
     (("org", "company", "employer"), "ORG"),
 ]
 
@@ -44,11 +45,21 @@ class OnnxNer:
         folder = Path(folder)
         self.name = name
         cfg = json.loads((folder / "config.json").read_text())
-        self.id2label = {int(k): v for k, v in cfg["id2label"].items()}
+        if "id2label" in cfg:
+            self.id2label = {int(k): v for k, v in cfg["id2label"].items()}
+        else:  # a plain list of tags, in output order
+            tags = cfg.get("tags") or cfg.get("labels")
+            if not isinstance(tags, list):
+                raise ValueError(f"{folder}/config.json has no id2label, tags or labels")
+            self.id2label = dict(enumerate(tags))
+        self.max_tokens = int(cfg.get("window", cfg.get("max_length", 256)))
         self.tok = Tokenizer.from_file(str(folder / "tokenizer.json"))
         self.tok.no_padding()
-        self.tok.enable_truncation(512)
-        path = folder / onnx_file if onnx_file else sorted(folder.rglob("*.onnx"), key=lambda p: p.stat().st_size)[0]
+        self.tok.enable_truncation(min(self.max_tokens, 512))
+        self.truncated = 0
+        # the published default file (onnx/model_q4.onnx for both candidates)
+        default = folder / "onnx" / "model_q4.onnx"
+        path = folder / onnx_file if onnx_file else (default if default.exists() else sorted(folder.rglob("*.onnx"))[0])
         self.onnx_path = path
         so = ort.SessionOptions()
         so.intra_op_num_threads = threads
@@ -60,6 +71,8 @@ class OnnxNer:
 
     def detect(self, text: str) -> list[Span]:
         enc = self.tok.encode(text)
+        if enc.overflowing:
+            self.truncated += 1
         feeds = {"input_ids": np.array([enc.ids], dtype=np.int64)}
         if "attention_mask" in self.inputs:
             feeds["attention_mask"] = np.array([enc.attention_mask], dtype=np.int64)

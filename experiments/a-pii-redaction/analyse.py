@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from experiments.common import manifest, stats  # noqa: E402
 
 CHECK_DIGIT = {"HKID", "CARD", "IBAN", "POLICY_NO"}
-STRUCTURED = {"PHONE", "EMAIL", "HKID", "CARD", "IBAN", "POLICY_NO", "CLAIM_NO", "DOB"}
+STRUCTURED = {"PHONE", "EMAIL", "HKID", "CARD", "IBAN", "POLICY_NO", "CLAIM_NO", "DOB", "ID", "FINANCIAL"}
 UNSTRUCT = {"NAME": "name", "OTHER_NAME": "name", "ADDRESS": "address"}
 
 

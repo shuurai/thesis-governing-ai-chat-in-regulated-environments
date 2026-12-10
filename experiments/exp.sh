@@ -82,11 +82,25 @@ case "$cmd" in
   ping)   need_venv; run ping "$PY" -m experiments.common.ping ;;
   models)
     need_venv
-    run models-newmean "$ROOT/.venv/bin/hf" download newmean-ai/pii-small --local-dir models/newmean-pii-small \
-      --include "*.json" "*.onnx" "*.onnx_data" "*.txt" "*.md" "onnx/*"
-    run models-rampart "$ROOT/.venv/bin/hf" download nationaldesignstudio/rampart --local-dir models/rampart \
-      --include "*.json" "*.onnx" "*.onnx_data" "*.txt" "*.md" "onnx/*"
-    run models-list bash -c 'find models -type f \( -name "*.onnx" -o -name "*.json" \) -exec ls -l {} \;'
+    run models "$PY" -c '
+from huggingface_hub import snapshot_download
+for repo, folder in [("newmean-ai/pii-small", "models/newmean-pii-small"),
+                     ("nationaldesignstudio/rampart", "models/rampart")]:
+    p = snapshot_download(repo, local_dir=folder,
+                          allow_patterns=["*.json", "*.txt", "*.md", "onnx/model_q4.onnx", "LICENSE", "NOTICE"])
+    print("downloaded", repo, "->", p)
+'
+    run models-list bash -c 'find models -type f -not -path "*/.cache/*" -exec ls -l {} \; | awk "{print \$5, \$9}"'
+    run models-check "$PY" -c '
+from pathlib import Path
+from experiments.common.ner import OnnxNer
+for m in ["models/newmean-pii-small", "models/rampart"]:
+    n = OnnxNer(Path(m), Path(m).name)
+    print(n.name, n.onnx_path.name, round(n.size_mb, 2), "MB", "inputs", sorted(n.inputs))
+    print("  labels -> classes:", n.mapping)
+    print("  sample:", [(s.label, "Chan Tai Man lives at 12 Lotus Street, Sha Tin, phone 9123 4567"[s.start:s.end])
+                       for s in n.detect("Chan Tai Man lives at 12 Lotus Street, Sha Tin, phone 9123 4567")])
+'
     ;;
   smoke)
     need_venv
