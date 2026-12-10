@@ -17,7 +17,10 @@ def git_state() -> dict:
     def run(*a):
         return subprocess.run(["git", *a], cwd=env.ROOT, capture_output=True, text=True).stdout.strip()
     return {"commit": run("rev-parse", "HEAD"), "describe": run("describe", "--tags", "--always", "--dirty"),
-            "dirty": bool(run("status", "--porcelain", "--", "experiments", "thesis/chapters/03-problem-statement.md"))}
+            # same scope as exp.sh check_clean: code, data and Chapter 3; recorded evidence excluded
+            "dirty": bool(run("status", "--porcelain", "--", "experiments", "thesis/chapters/03-problem-statement.md",
+                              ":!experiments/*/results/**", ":!experiments/*/failed-runs/**",
+                              ":!experiments/runs/**", ":!experiments/RUNS.md").replace("__pycache__", "").strip())}
 
 
 def file_hash(path: Path) -> str:

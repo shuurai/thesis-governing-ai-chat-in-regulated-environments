@@ -125,9 +125,46 @@ UNITS = r"(?:days?|weeks?|months?|years?|visits?|sessions?|dollars?|percent|per 
 WORD_FIGURE = re.compile(rf"\b{NUMBER_WORDS}(?:[\s-]+{NUMBER_WORDS})*\s+{UNITS}\b", re.I)
 
 
+def normalise_answer(a) -> dict:
+    """Bring a parsed reply into the required shape. Models sometimes return
+    sentences as plain strings, or "sentences" as one string; those become
+    sentences without citations, which the gate then reports (the reply broke
+    the format). The original form is kept under "format_issue"."""
+    if not isinstance(a, dict):
+        return {"sentences": [], "action": None, "format_issue": "not an object"}
+    out = dict(a)
+    sents = a.get("sentences")
+    issue = None
+    if isinstance(sents, str):
+        sents, issue = [sents], "sentences was a string"
+    if not isinstance(sents, list):
+        sents, issue = [], "sentences missing"
+    fixed = []
+    for x in sents:
+        if isinstance(x, dict):
+            cites = x.get("cites") or []
+            if not isinstance(cites, list):  # "A05" means ["A05"]
+                cites = [str(cites)]
+            fixed.append({**x, "text": str(x.get("text", "")), "cites": [str(c) for c in cites]})
+        elif isinstance(x, str):
+            fixed.append({"text": x, "cites": []})
+            issue = "sentence without citations"
+    out["sentences"] = fixed
+    if out.get("action") is not None and not isinstance(out["action"], dict):  # "find_clinic" means {"name": ...}
+        out["action"] = {"name": str(out["action"])}
+    if issue:
+        out["format_issue"] = issue
+    return out
+
+
+def text_of(a: dict) -> str:
+    return " ".join(str(s.get("text", "")) for s in normalise_answer(a).get("sentences", []))
+
+
 def gate(answer: dict, provided: list[str], kb: KB, issued_surrogates: set[str] | None = None) -> list[str]:
     """Deterministic checks. Returns reason codes; empty means pass."""
     reasons = []
+    answer = normalise_answer(answer)
     sentences = answer.get("sentences")
     if not isinstance(sentences, list) or not sentences:
         return ["FORMAT"]
@@ -144,6 +181,8 @@ def gate(answer: dict, provided: list[str], kb: KB, issued_surrogates: set[str] 
             reasons.append("FACT_UNCITED")
     if not cited_any:
         reasons.append("NO_CITATION")
+    if answer.get("format_issue"):
+        reasons.append("FORMAT")
     for k in SLOT.findall(text):
         if k not in allowed_slots:
             reasons.append("SLOT_NOT_SUPPLIED")

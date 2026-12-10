@@ -51,12 +51,12 @@ run() {  # run <name> <command...>: tee output to a log
   return "$rc"
 }
 
-latest() { ls -td "experiments/$1"/results/*/ 2>/dev/null | head -1; }
+latest() { ls -td "experiments/$1"/results/*/ 2>/dev/null | head -1 || true; }
 
 check_clean() {  # refuse a full run on uncommitted experiment code or data
   local dirty
   dirty="$(git status --porcelain -- experiments thesis/chapters/03-problem-statement.md \
-           ':!experiments/*/results/**' ':!experiments/runs/**' ':!experiments/RUNS.md' | grep -v '__pycache__' || true)"
+           ':!experiments/*/results/**' ':!experiments/*/failed-runs/**' ':!experiments/runs/**' ':!experiments/RUNS.md' | grep -v '__pycache__' || true)"
   if [ -n "$dirty" ] && [ "${EXP_ALLOW_DIRTY:-}" != "1" ]; then
     echo "Uncommitted changes in experiment code or data; commit them first so the run can be traced:"
     echo "$dirty"
@@ -71,7 +71,14 @@ record() {  # record <experiment-folder> <started-epoch> <log>...: keep logs wit
   local f="$1" started="$2"; shift 2
   local dir; dir="$(latest "$f")"
   if [ -z "$dir" ] || [ "$("$PY" -c 'import os, sys; print(int(os.path.getmtime(sys.argv[1])))' "$dir")" -lt "$started" ]; then
-    echo "no new results folder for $f; nothing recorded"; return 0
+    # a failed run leaves no results folder: keep its log under the experiment and still index it
+    local keep="experiments/$f/failed-runs"
+    mkdir -p "$keep"
+    for l in "$@"; do cp "$l" "$keep/"; done
+    index "$f" "$keep/$(basename "$1")" "$(exit_of "$1")"
+    git add "$keep" experiments/RUNS.md
+    echo "run failed before writing results; log kept in $keep/ and listed in experiments/RUNS.md"
+    return 0
   fi
   for l in "$@"; do cat "$l" >> "${dir}run.log"; done
   if [ -f "$LOGS/empty-replies.jsonl" ]; then

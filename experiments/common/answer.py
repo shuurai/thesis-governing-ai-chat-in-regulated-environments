@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from . import env
-from .kb import KB
+from .kb import KB, normalise_answer
 from .llm import LLM, parse_json
 
 PROMPT = env.ROOT / "experiments" / "prompts" / "answer.md"
@@ -47,9 +47,7 @@ async def answer(llm: LLM, role: env.Role, kb: KB, provided: list[str], messages
     meta = {"prompt_tokens": res.prompt_tokens, "completion_tokens": res.completion_tokens,
             "latency_s": res.latency_s, "model": res.model}
     try:
-        a = parse_json(res.text)
-        if not isinstance(a, dict):
-            raise ValueError
+        a = normalise_answer(parse_json(res.text))
     except Exception:
-        a = {"sentences": [], "action": None, "raw": res.text[:2000]}
+        a = {"sentences": [], "action": None, "raw": res.text[:2000], "format_issue": "unreadable"}
     return a, meta

@@ -30,7 +30,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from experiments.common import env, manifest  # noqa: E402
 from experiments.common.answer import ANSWER_TEMPERATURE, PROMPT as ANSWER_PROMPT, system_prompt  # noqa: E402
-from experiments.common.kb import KB  # noqa: E402
+from experiments.common.kb import KB, normalise_answer  # noqa: E402
 from experiments.common.llm import LLM, make, parse_json  # noqa: E402
 from records import REASON, SHOW, TOOLS, full_result, identifiers, record, reduced_result  # noqa: E402
 
@@ -69,8 +69,7 @@ def exposure(messages: list[dict], ids: dict[str, str]) -> list[str]:
     return [k for k, v in ids.items() if norm(v) and norm(v) in blob]
 
 
-def text_of(a: dict) -> str:
-    return " ".join(str(s.get("text", "")) for s in a.get("sentences", []))
+from experiments.common.kb import text_of  # noqa: E402  (tolerates malformed replies)
 
 
 async def handle(llm, role, kb, rec, req, question, cond, tag) -> dict:
@@ -104,7 +103,7 @@ async def handle(llm, role, kb, rec, req, question, cond, tag) -> dict:
             msgs += [{"role": "assistant", "content": res.text},
                      {"role": "user", "content": f"Tool result ({t}):\n{json.dumps(result, ensure_ascii=False)}"}]
             continue
-        a = d if isinstance(d, dict) else {}
+        a = normalise_answer(d)
         break
     shown = REC_SLOT.sub(lambda m: slots.get(m.group(1), m.group(0)), kb.render(text_of(a)))
     return {"answer": a, "shown": shown, "tools": tools_used, "exposed": exposure(msgs, identifiers(rec)),
@@ -132,7 +131,7 @@ async def one(llm, roles, kb, item, run_i) -> list[dict]:
         tag = f"E-r{run_i}-{item['id']}-{cond}"
         h = await handle(llm, roles["answer"], kb, rec, req, q, cond, tag)
         expected = req["expect"](rec)
-        act = h["answer"].get("action") if isinstance(h["answer"], dict) else None
+        act = h["answer"].get("action")
         if req["kind"] == "show":
             if cond == "system_action":
                 ok = isinstance(act, dict) and act.get("name") == req["action"]

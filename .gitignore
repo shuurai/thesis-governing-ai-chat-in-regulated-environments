@@ -37,3 +37,4 @@ models/
 # Evidence: full-run logs are committed with their results
 !experiments/*/results/**/run.log
 !experiments/data/logs/*.log
+!experiments/*/failed-runs/*.log

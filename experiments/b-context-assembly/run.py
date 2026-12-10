@@ -66,8 +66,7 @@ def fit_recent(msgs: list[dict], budget: int, extra: str = "") -> list[dict]:
 STRATEGIES = ["full", "recent", "facts", "facts_matched", "none"]
 
 
-def text_of(a: dict) -> str:
-    return " ".join(str(s.get("text", "")) for s in a.get("sentences", []))
+from experiments.common.kb import text_of  # noqa: E402  (tolerates malformed replies)
 
 
 def context_block(summary: str, items: list[str]) -> str:

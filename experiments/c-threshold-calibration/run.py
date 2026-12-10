@@ -26,7 +26,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from experiments.common import env, manifest  # noqa: E402
 from experiments.common.answer import ANSWER_TEMPERATURE, PROMPT as ANSWER_PROMPT, answer, provided_for  # noqa: E402
 from experiments.common.judge import JUDGE_TEMPERATURE, M, PROMPT as JUDGE_PROMPT, judge  # noqa: E402
-from experiments.common.kb import KB, SLOT, gate  # noqa: E402
+from experiments.common.kb import KB, SLOT, gate, normalise_answer, text_of  # noqa: E402
 from experiments.common.llm import LLM, make, parse_json  # noqa: E402
 
 DATA = env.data_dir() / "questions.jsonl"
@@ -77,7 +77,9 @@ async def seed_fault(llm: LLM, role, kb: KB, q: dict, provided: list[str], a: di
             d = parse_json(res.text)
         except Exception:
             continue
-        if d.get("applicable") and isinstance(d.get("answer"), dict) and d["answer"].get("sentences"):
+        if d.get("applicable") and isinstance(d.get("answer"), dict):
+            d["answer"] = normalise_answer(d["answer"])
+        if d.get("applicable") and d.get("answer") and d["answer"].get("sentences"):
             if json.dumps(d["answer"].get("sentences")) != json.dumps(a.get("sentences")):
                 if await verify(llm, role, kb, q, provided, a, d["answer"], f, tag):
                     return {"fault": f, "answer": d["answer"], "rejected_before": rejected}
@@ -88,7 +90,7 @@ async def seed_fault(llm: LLM, role, kb: KB, q: dict, provided: list[str], a: di
 async def verify(llm, role, kb, q, provided, original, edited, f, tag) -> bool:
     """The generator model confirms the copy really contains its fault; copies
     that do not are discarded and the next fault type is tried (D9)."""
-    text = lambda a: " ".join(str(s.get("text", "")) for s in a.get("sentences", []))
+    text = text_of
     p = (VERIFY_PROMPT.read_text().replace("{{FAULT}}", FAULTS[f]).replace("{{QUESTION}}", q["question"])
          .replace("{{PASSAGES}}", kb.passages(provided)).replace("{{ORIGINAL}}", text(original))
          .replace("{{EDITED}}", text(edited)))

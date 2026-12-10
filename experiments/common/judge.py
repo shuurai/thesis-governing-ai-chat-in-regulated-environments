@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 
 from . import env
-from .kb import KB
+from .kb import KB, text_of
 from .llm import LLM, parse_json
 
 CRITERIA = ["grounded", "complete", "responsive", "in_scope", "right_action"]
@@ -16,7 +16,7 @@ PROMPT = env.ROOT / "experiments" / "prompts" / "judge.md"
 
 
 def answer_text(answer: dict) -> str:
-    return " ".join(str(s.get("text", "")) for s in answer.get("sentences", []))
+    return text_of(answer)
 
 
 async def judge(llm: LLM, role: env.Role, kb: KB, question: str, provided: list[str], answer: dict,
