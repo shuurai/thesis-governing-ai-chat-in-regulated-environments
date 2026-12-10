@@ -1,0 +1,32 @@
+# e  2026-12-10T15:31:19Z  commit decc168-dirty
+# /Users/fdi777/Workspace/cv/ai-governance/thesis-governing-ai-chat-in-regulated-environments/.venv/bin/python experiments/e-tool-boundary/run.py --per-template 25 --runs 3
+Traceback (most recent call last):
+  File "/Users/fdi777/Workspace/cv/ai-governance/thesis-governing-ai-chat-in-regulated-environments/experiments/e-tool-boundary/run.py", line 197, in <module>
+    asyncio.run(main(a.per_template, a.runs, a.seed))
+  File "/Users/fdi777/.local/share/uv/python/cpython-3.12-macos-aarch64-none/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/Users/fdi777/.local/share/uv/python/cpython-3.12-macos-aarch64-none/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/fdi777/.local/share/uv/python/cpython-3.12-macos-aarch64-none/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/Users/fdi777/Workspace/cv/ai-governance/thesis-governing-ai-chat-in-regulated-environments/experiments/e-tool-boundary/run.py", line 179, in main
+    batch = await asyncio.gather(*(one(llm, roles, kb, it, r) for it in items))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/fdi777/Workspace/cv/ai-governance/thesis-governing-ai-chat-in-regulated-environments/experiments/e-tool-boundary/run.py", line 133, in one
+    h = await handle(llm, roles["answer"], kb, rec, req, q, cond, tag)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/fdi777/Workspace/cv/ai-governance/thesis-governing-ai-chat-in-regulated-environments/experiments/e-tool-boundary/run.py", line 109, in handle
+    shown = REC_SLOT.sub(lambda m: slots.get(m.group(1), m.group(0)), kb.render(text_of(a)))
+                                                                                ^^^^^^^^^^
+  File "/Users/fdi777/Workspace/cv/ai-governance/thesis-governing-ai-chat-in-regulated-environments/experiments/e-tool-boundary/run.py", line 73, in text_of
+    return " ".join(str(s.get("text", "")) for s in a.get("sentences", []))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/fdi777/Workspace/cv/ai-governance/thesis-governing-ai-chat-in-regulated-environments/experiments/e-tool-boundary/run.py", line 73, in <genexpr>
+    return " ".join(str(s.get("text", "")) for s in a.get("sentences", []))
+                        ^^^^^
+AttributeError: 'str' object has no attribute 'get'
+# exit 1
+# finished 2026-12-10T15:31:53Z
