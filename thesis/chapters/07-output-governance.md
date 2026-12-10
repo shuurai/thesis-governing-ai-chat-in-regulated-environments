@@ -67,7 +67,7 @@ This follows where regulators have drawn the line. Three sources reviewed in Cha
 - The Hong Kong Monetary Authority names robo-advisers in wealth management and insurance among the customer-facing uses of generative AI it is concerned with, and expects a human to remain in the loop while such applications are at an early stage [@hkma-genai2024].
 - The EU AI Act classifies AI used for risk assessment and pricing in life and health insurance as high-risk, with human oversight required by design [@euaiact2024, Annex III].
 
-None of these says that an assistant may never touch such questions. Each says that where an AI system's output bears on a person's financial or health decisions, the checks must be stricter and a person must be able to intervene. Tier 3 is how the design gives effect to that.
+None of these says that an assistant may never touch such questions. Each says that where an AI system's output bears on a person's financial or health decisions, the checks must be stricter and a person must be able to intervene. Tier 3 is how the design enforces that.
 
 ### What the tier decides {#sec:og-tier-effects}
 
@@ -81,18 +81,15 @@ Once the tier is set, it fixes how the rest of the turn is handled. Table 7.4 su
 | The customer's own values (Chapter \ref{sec:pii}) | Not involved | Not involved | Shown by a system action or filled in as slots; never written by the model |
 | A person | On request | On request | On request, and by routing where the organisation requires it |
 
-The deterministic checks do not vary. What varies with the tier is how much doubt the design tolerates in the part of the decision that rests on judgement, and how quickly it gives up on a generated answer in favour of something certain.
+The deterministic checks do not vary. What varies with the tier is how much doubt the design tolerates in the part of the decision that rests on judgement, and how quickly it gives up on a generated answer in favour of something definitive.
 
 ## Safe by construction {#sec:og-construction}
-
-**[YOU WRITE]**
-
-::: guide
-**Draft**
 
 The cheapest error to catch is the one that cannot be made. Five controls act before, or instead of, generation. Each removes a class of failure from Table 7.1 altogether, so that the evaluators have less to judge.
 
 *Safety rules before any model call.* Messages are screened by rules for signs of crisis, abuse, or a request for a person. A match ends the turn with an approved message and a route to help. The model is not asked.
+
+*Safety rules a model should catch.* Guardrails are still required as part of prompt so that model can pick out any missed crisis signals missed by the rules. Handling of such incidents differ in different companies, regions and capability. E.g. an insurer with simply no live human chat capability or service can only provide the standard response with SOS phone numbers for user to self help, while recording an incident event in the backend for a delayed review by a human officer. Obviously for real crisis, it might be too late, but this as much as a bot chat journey can provide as best of effort.
 
 *Approved knowledge only.* The model answers from passages the organisation has approved, with clinical and financial content approved beforehand by a person competent in that field (P7). This is the human in the loop placed where it scales: on the content, once, and not on every turn.
 
@@ -102,17 +99,11 @@ The cheapest error to catch is the one that cannot be made. Five controls act be
 
 *Approved actions only.* The model can propose only actions and tools the organisation has registered and switched on.
 
-This is the first half of the thesis's answer to the threshold dilemma. Determinism is not imposed on the whole reply. It is imposed on the parts of the reply where an error is intolerable and where the content allows it: the numbers, the identifiers, the sources and the actions. The prose around them stays generative.
-:::
+This is the first half of the thesis's answer to the threshold dilemma. Determinism is not imposed on the whole reply. It is imposed on the parts of the reply where an error is intolerable and where the content allows it: the numbers, the identifiers, the sources, the actions and semantic hidden intentions not catchable by rules. The prose around them stays generative.
 
 ## Evaluators {#sec:og-evaluators}
 
-**[YOU WRITE]**
-
-::: guide
-**Draft**
-
-What construction cannot rule out is checked after the model has written. Three kinds of evaluator are used, in this order.
+What construction cannot skip is checked after the model has generated a response. Three kinds of evaluator are used, in this order.
 
 **Deterministic checks.** Code checks what must always hold: every statement of fact carries a citation to an approved passage; only the slots that were supplied are used, and no other number appears; no identifier and no unissued surrogate appears; no forbidden statement appears; any proposed action is one that was offered; the language and length are right. These checks are exact, fast and explainable, and each failure has a reason code. They apply to every answer in every tier, and they are never relaxed: an answer that fails one is not shown.
 
@@ -126,15 +117,9 @@ No verdict is not a pass. If the judge fails to return a usable result, the answ
 
 **People.** Human judgement enters at three points. Content is approved before it is used (Section \ref{sec:og-construction}). A customer can ask for a person at any time, and is handed over [@hkma-genai2024]. And where the organisation requires it for a kind of Tier 3 request, the turn is routed to a person instead of being answered. Reviewing every answer by hand is not proposed: it does not scale, and it is not what the regulators reviewed in Section \ref{sec:bg-regulation} ask for.
 
-Each evaluator records its outcome and reason codes in the turn record (Chapter \ref{sec:audit}). This is the basis for explaining, later, why a given answer was shown or withheld.
-:::
+Each evaluator records its outcome and reason codes in the turn record (Chapter \ref{sec:audit}). This is the basis for explaining, later, why a given answer was passed for customer user or withheld.
 
 ## The score and the threshold {#sec:og-score}
-
-**[YOU WRITE]**
-
-::: guide
-**Draft**
 
 Section \ref{sec:problem-dilemma} stated the threshold problem in terms of a threshold $\tau$ without saying what is scored. This section fixes the definition.
 
@@ -155,7 +140,7 @@ Section \ref{sec:problem-dilemma} stated the threshold problem in terms of a thr
 Under this definition, $\tau_k = 1$ means the judge must be satisfied on every criterion in every run, and lower values tolerate some doubt. Experiment C sweeps $\tau$ for each tier and measures the risk and coverage that result.
 
 *Cost.* The judge adds model calls to every turn, and $m$ multiplies them. Three runs is chosen as the smallest number that exposes the judge's inconsistency; the latency it adds is reported in Experiment D.
-:::
+
 
 ::: guide
 **Decided by the author and fixed in advance (9 December 2026, Section \ref{sec:rq-criteria}):** the five criteria above; $m = 3$; for Tier 3, criteria 1, 2 and 4 are critical. Any change must be made in a dated commit before Experiment C runs.
