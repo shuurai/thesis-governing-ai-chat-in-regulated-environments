@@ -1,0 +1,28 @@
+{
+  "seed": 20261211,
+  "requested": 240,
+  "kept": 221,
+  "discarded": {
+    "letters or digits changed": 19
+  },
+  "by_type": {
+    "PHONE": 76,
+    "HKID": 76,
+    "CARD": 70,
+    "EMAIL": 70,
+    "POLICY_NO": 75,
+    "IBAN": 75
+  },
+  "generator": "deepseek:deepseek-flash",
+  "usage": {
+    "generator": {
+      "calls": 240,
+      "cached": 0,
+      "prompt_tokens": 60352,
+      "completion_tokens": 23432,
+      "cost_usd": 0.04622400000000001,
+      "seconds": 200.2858950868249,
+      "empty": 0
+    }
+  }
+}
