@@ -99,4 +99,19 @@ class OnnxNer:
             else:
                 cur = Span(a, b, lab, self.name)
                 spans.append(cur)
-        return spans
+        return join_pieces(spans, text)
+
+
+def join_pieces(spans: list[Span], text: str, max_gap: int = 3) -> list[Span]:
+    """Join neighbouring spans of the same class separated only by spaces or
+    punctuation ("Tai" + "Man", "91" + "23 4567"), as the models' own runtimes
+    do before redacting."""
+    out: list[Span] = []
+    for s in sorted(spans, key=lambda x: x.start):
+        if out and out[-1].label == s.label:
+            gap = text[out[-1].end:s.start]
+            if len(gap) <= max_gap and all(not c.isalnum() for c in gap):
+                out[-1] = Span(out[-1].start, max(out[-1].end, s.end), s.label, s.source)
+                continue
+        out.append(s)
+    return out

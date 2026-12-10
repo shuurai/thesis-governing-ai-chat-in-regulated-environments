@@ -5,8 +5,9 @@ layer merged with each candidate NER model. Detections are compared with the
 spans recorded when the data was generated.
 
 Scoring (fixed before the run, Chapter 3 and WRITING-LOG 2026-12-10):
-- recall: a gold identifier counts as found only if detections cover every one
-  of its characters (a partly covered identifier has leaked);
+- recall: a gold identifier counts as found only if detections cover every
+  letter and digit in it (a partly covered identifier has leaked; a stray
+  comma or space reveals nothing);
 - precision: a detection is correct if it overlaps a gold identifier; spans on
   text that is not a gold identifier are false positives;
 - conditions and treatments are context the answer needs (Table 5.1): they are
@@ -64,7 +65,7 @@ def units(conv: dict) -> list[tuple[str, list[dict], int]]:
 
 
 def covered(gold: dict, det: list[Span], text: str) -> bool:
-    need = {i for i in range(gold["start"], gold["end"]) if not text[i].isspace()}
+    need = {i for i in range(gold["start"], gold["end"]) if text[i].isalnum()}
     have = set()
     for d in det:
         have.update(range(d.start, d.end))
