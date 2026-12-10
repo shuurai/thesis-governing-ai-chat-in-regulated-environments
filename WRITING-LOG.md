@@ -2,6 +2,13 @@
 
 Newest first. One entry per milestone or notable decision.
 
+## 2026-12-10 — Decisions fixed before any experiment
+
+- Ground truth for Experiment C fixed in Chapter 3: one seeded-fault copy of every generated answer (five fault types), plus the author's review of 100 unaltered answers; coverage on unaltered answers, risk on the equal mix, reported as risk under a stress mix. H3 pass criteria unchanged.
+- D2: generator is `deepseek-flash`, same as the answer model. D3: NER candidates newmean-pii-small and Rampart. D5: Experiment D measured first on desktop CPU and WebAssembly as indicative; phones later. D6: non-retention test against the concierge of CareVoiceOS Next running locally.
+- Data retention by model providers (ZDR) is out of scope for the experiments: an architecture choice for a real deployment, not an experimental variable. Default provider routing is used.
+- No experiment has been run.
+
 ## 2026-12-10 — Judge model chosen
 
 - Decided (D1): the judge is `z-ai/glm-5.3-flash` (Z.ai GLM 5.3 Flash) through OpenRouter. The answer and generator models are `deepseek-flash` through DeepSeek directly. Judge and answer model come from different developers, as Chapter 3 requires.

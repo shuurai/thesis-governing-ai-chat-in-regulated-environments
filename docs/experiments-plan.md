@@ -25,9 +25,9 @@ Two providers are supported. Both speak the OpenAI chat-completions format, so o
 | Provider | Base URL | Model string | Notes |
 |---|---|---|---|
 | DeepSeek (direct) | `https://api.deepseek.com` | `deepseek-flash` | Current Flash model per DeepSeek's pricing page (checked 2026-12-10). Thinking mode is **on by default**; turn it off with `extra_body={"thinking": {"type": "disabled"}}`. In thinking mode `temperature` has no effect. |
-| OpenRouter | `https://openrouter.ai/api/v1` | Any OpenRouter model slug | Send `provider: {"data_collection": "deny", "zdr": true}` so only providers that neither keep nor train on data are used. Optional headers `HTTP-Referer` and `X-OpenRouter-Title` identify the project. |
+| OpenRouter | `https://openrouter.ai/api/v1` | Any OpenRouter model slug | Default provider routing. Optional headers `HTTP-Referer` and `X-OpenRouter-Title` identify the project. |
 
-*Zero data retention for the judge.* OpenRouter's page for `z-ai/glm-5.3-flash` (read 2026-12-10) does not mark any of its providers as zero-data-retention. If none is, requests with `zdr: true` will fail. Check with `curl -s https://openrouter.ai/api/v1/models/z-ai/glm-5.3-flash/endpoints` before the first run. If no endpoint qualifies, keep `data_collection: "deny"` and drop `zdr`; the data is synthetic, so this costs no privacy, and the choice is recorded in the run manifest.
+*Data retention is out of scope for the experiments.* Zero data retention and similar provider restrictions are choices for a real deployment's architecture, not a variable in these experiments, and the data is synthetic. Requests use each provider's default routing.
 
 Sources: DeepSeek *Models & Pricing* and *Thinking Mode* pages; OpenRouter *Quickstart* and *Provider selection* pages. Re-check both before the first run: model names and defaults change.
 
@@ -215,8 +215,8 @@ A comes before E and B because it needs no model calls and tests the shared data
 | # | Decision | Needed before |
 |---|---|---|
 | D1 | ~~The judge model~~ **Decided 2026-12-10:** `z-ai/glm-5.3-flash` through OpenRouter, a different developer (Z.ai) from the answer model (DeepSeek). Check whether a zero-data-retention endpoint serves it (see §2) | Step 0 |
-| D2 | Generator model: same as or different from the answer model | Step 2 |
-| D3 | Which NER models are evaluated in A | Step 3 |
-| D4 | Ground truth for C: seeded faults plus a human-labelled sample? Who is the second annotator? | Step 6 |
-| D5 | Where the device harness for D lives | Step 8 |
-| D6 | Running the non-retention test on a product test deployment | Step 9 |
+| D2 | **Decided 2026-12-10:** the generator is `deepseek:deepseek-flash`, the same as the answer model. The generator writes only the customer's side of conversations; the answer model never sees its own answers as input | Step 2 |
+| D3 | **Decided 2026-12-10:** newmean-pii-small (Apache-2.0) and Rampart (CC BY 4.0), the two candidates with permissive licences and an on-device build | Step 3 |
+| D4 | **Decided 2026-12-10:** seeded faults plus a review by the author of 100 unaltered answers; method fixed in Chapter 3 (*Ground truth for Experiment C*) | Step 6 |
+| D5 | **Decided 2026-12-10:** first measure on a desktop CPU (ONNX Runtime) and in WebAssembly (as an app's web view would run it), reported as indicative; phone measurements added later from a harness the author runs | Step 8 |
+| D6 | **Decided 2026-12-10:** run the planted-marker test against the concierge of CareVoiceOS Next running locally from the author's working copy | Step 9 |
