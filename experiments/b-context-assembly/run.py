@@ -165,19 +165,20 @@ async def main(runs: int, limit: int | None) -> None:
     roles = {"answer": answer_role, "judge": judge_role}
     kb = KB.load()
     convs = manifest.read_jsonl(DATA)[:limit] if limit else manifest.read_jsonl(DATA)
-    rows = []
-    for r in range(1, runs + 1):
-        batch = await asyncio.gather(*(one(llm, roles, kb, c, r) for c in convs))
-        rows.extend(x for b in batch for x in b)
-        print(f"run {r}: {len(convs)} conversations, cost so far ${llm.total_cost():.2f}", flush=True)
-    out = manifest.results_dir("b-context-assembly")
-    manifest.write_jsonl_gz(out / "outputs.jsonl.gz", rows)
-    manifest.write(out, experiment="B", roles=roles, settings={
-        "runs": runs, "conversations": len(convs), "data_sha": manifest.file_hash(DATA), "window_messages": W, "budget_tokens": BUDGET,
-        "summary_chars": SUMMARY_CHARS, "strategies": STRATEGIES, "answer_temperature": ANSWER_TEMPERATURE},
-        prompts=[ANSWER_PROMPT, MEM_PROMPT, CHECK_PROMPT], usage=llm.usage, started=started)
-    print(out)
-
+    settings = {"runs": runs, "conversations": len(convs), "limit": limit, "data_sha": manifest.file_hash(DATA),
+                "window_messages": W, "budget_tokens": BUDGET, "summary_chars": SUMMARY_CHARS,
+                "strategies": STRATEGIES, "answer_temperature": ANSWER_TEMPERATURE,
+                "roles": {k: v.spec for k, v in roles.items()}}
+    run = manifest.Run("b-context-assembly", settings)
+    items = [(r, c) for r in range(1, runs + 1) for c in convs]
+    await manifest.run_items(run, items, key=lambda it: f"r{it[0]}|{it[1]['id']}",
+                             work=lambda it: one(llm, roles, kb, it[1], it[0]), llm=llm, label="conversations x runs")
+    run.finish()
+    sessions = run.sessions()
+    manifest.write(run.dir, experiment="B", roles=roles, settings=settings,
+                   prompts=[ANSWER_PROMPT, MEM_PROMPT, CHECK_PROMPT],
+                   usage=manifest.total_usage(sessions), started=started, extra={"sessions": sessions})
+    print(run.dir)
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()

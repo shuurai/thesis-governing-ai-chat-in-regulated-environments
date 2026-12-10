@@ -173,19 +173,19 @@ async def main(per_template: int, runs: int, seed: int) -> None:
     roles = {"answer": answer_role, "judge": judge_role}
     kb = KB.load()
     items = build_items(per_template, seed)
-    rows = []
-    for r in range(1, runs + 1):
-        batch = await asyncio.gather(*(one(llm, roles, kb, it, r) for it in items))
-        rows.extend(x for b in batch for x in b)
-        print(f"run {r}: {len(items)} requests, cost so far ${llm.total_cost():.2f}", flush=True)
-    out = manifest.results_dir("e-tool-boundary")
-    manifest.write_jsonl_gz(out / "outputs.jsonl.gz", rows)
-    manifest.write(out, experiment="E", roles=roles, settings={
-        "per_template": per_template, "runs": runs, "seed": seed, "requests": len(items),
-        "conditions": CONDITIONS, "answer_temperature": ANSWER_TEMPERATURE},
-        prompts=[ANSWER_PROMPT, TOOL_PROMPT, CHECK_PROMPT], usage=llm.usage, started=started)
-    print(out)
-
+    settings = {"per_template": per_template, "runs": runs, "seed": seed, "requests": len(items),
+                "profiles_sha": manifest.file_hash(PROFILES), "conditions": CONDITIONS,
+                "answer_temperature": ANSWER_TEMPERATURE, "roles": {k: v.spec for k, v in roles.items()}}
+    run = manifest.Run("e-tool-boundary", settings)
+    work_items = [(r, it) for r in range(1, runs + 1) for it in items]
+    await manifest.run_items(run, work_items, key=lambda x: f"r{x[0]}|{x[1]['id']}",
+                             work=lambda x: one(llm, roles, kb, x[1], x[0]), llm=llm, label="requests x runs")
+    run.finish()
+    sessions = run.sessions()
+    manifest.write(run.dir, experiment="E", roles=roles, settings=settings,
+                   prompts=[ANSWER_PROMPT, TOOL_PROMPT, CHECK_PROMPT],
+                   usage=manifest.total_usage(sessions), started=started, extra={"sessions": sessions})
+    print(run.dir)
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()

@@ -134,21 +134,22 @@ async def main(runs: int, limit: int | None, only_tiers: list[int] | None) -> No
         qs = [q for q in qs if q["tier"] in only_tiers]
     if limit:
         qs = qs[:limit]
-    out = manifest.results_dir("c-threshold-calibration")
-    rows = []
-    for r in range(1, runs + 1):
-        batch = await asyncio.gather(*(one(llm, roles, kb, q, r, None) for q in qs))
-        rows.extend(batch)
-        print(f"run {r}: {len(batch)} questions, cost so far ${llm.total_cost():.2f}", flush=True)
-    manifest.write_jsonl_gz(out / "outputs.jsonl.gz", rows)
-    manifest.write(out, experiment="C", roles=roles, settings={
-        "runs": runs, "questions": len(qs), "data_sha": manifest.file_hash(DATA),
-        "kb_sha": manifest.file_hash(env.ROOT / "experiments/data/knowledge.yaml"),
-        "answer_temperature": ANSWER_TEMPERATURE, "judge_temperature": JUDGE_TEMPERATURE, "judge_runs": M,
-        "faults": list(FAULTS), "regeneration": {"1": 1, "2": 1, "3": 0}},
-        prompts=[ANSWER_PROMPT, JUDGE_PROMPT, FAULT_PROMPT, VERIFY_PROMPT], usage=llm.usage, started=started)
-    print(out)
-
+    settings = {"runs": runs, "questions": len(qs), "limit": limit, "tiers": only_tiers,
+                "data_sha": manifest.file_hash(DATA),
+                "kb_sha": manifest.file_hash(env.ROOT / "experiments/data/knowledge.yaml"),
+                "answer_temperature": ANSWER_TEMPERATURE, "judge_temperature": JUDGE_TEMPERATURE, "judge_runs": M,
+                "faults": list(FAULTS), "regeneration": {"1": 1, "2": 1, "3": 0},
+                "roles": {k: v.spec for k, v in roles.items()}}
+    run = manifest.Run("c-threshold-calibration", settings)
+    items = [(r, q) for r in range(1, runs + 1) for q in qs]
+    await manifest.run_items(run, items, key=lambda it: f"r{it[0]}|{it[1]['id']}",
+                             work=lambda it: one(llm, roles, kb, it[1], it[0], None), llm=llm, label="questions x runs")
+    run.finish()
+    sessions = run.sessions()
+    manifest.write(run.dir, experiment="C", roles=roles, settings=settings,
+                   prompts=[ANSWER_PROMPT, JUDGE_PROMPT, FAULT_PROMPT, VERIFY_PROMPT],
+                   usage=manifest.total_usage(sessions), started=started, extra={"sessions": sessions})
+    print(run.dir)
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()

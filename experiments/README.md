@@ -39,6 +39,11 @@ Each command writes a log to `experiments/runs/logs/` (gitignored); `experiments
 - The script stages all of this with `git add`; it is committed after review.
 - Smoke runs write to `experiments/runs/smoke/` and never touch `data/` or `results/`.
 
+### Interruptions and request pacing
+
+- Experiments B, C and E save every finished item at once (`progress.jsonl` in the run folder, marked `INCOMPLETE`). If a run stops — network, laptop, a provider refusing — the same command resumes it, skipping finished items; the folder then records every session in `sessions.jsonl` and `run.log`, and `RUNS.md` lists the interrupted session too. A run can only be resumed at the commit it started from; `EXP_ABANDON=1` abandons it (renamed `ABANDONED`) and starts afresh.
+- Requests are paced per provider: at most 8 at a time and 300 a minute to DeepSeek, 8 and 240 to OpenRouter (`PACING` in `common/llm.py`; `EXP_MAX_CONCURRENCY=1` sends one at a time). A 429 or server error pauses every request to that provider, honouring `Retry-After`; after 12 consecutive failures the run stops and can be resumed.
+
 ## Rules for this public folder
 
 1. **Synthetic data only.** No real customer, patient or employee data, and nothing derived from production conversations — not even "anonymised".

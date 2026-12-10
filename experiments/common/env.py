@@ -12,7 +12,15 @@ ROOT = Path(__file__).resolve().parents[2]
 PROVIDERS = {
     "deepseek": {"base_url": "https://api.deepseek.com", "key": "DEEPSEEK_API_KEY"},
     "openrouter": {"base_url": "https://openrouter.ai/api/v1", "key": "OPENROUTER_API_KEY"},
+    # a local or LAN Ollama server (OpenAI-compatible endpoint); OLLAMA_BASE_URL overrides
+    "ollama": {"base_url": "http://localhost:11434/v1", "key": "OLLAMA_API_KEY", "key_optional": True},
 }
+
+
+def base_url(provider: str) -> str:
+    if provider == "ollama":
+        return os.environ.get("OLLAMA_BASE_URL", PROVIDERS["ollama"]["base_url"]).rstrip("/")
+    return PROVIDERS[provider]["base_url"]
 
 
 @dataclass(frozen=True)
@@ -46,6 +54,8 @@ def role(name: str) -> Role:
     provider, model = spec.split(":", 1)
     if provider not in PROVIDERS:
         raise SystemExit(f"{var}: unknown provider {provider!r}; use one of {list(PROVIDERS)}")
+    if PROVIDERS[provider].get("key_optional"):
+        os.environ.setdefault(PROVIDERS[provider]["key"], "ollama")  # required by the client, ignored by Ollama
     if not os.environ.get(PROVIDERS[provider]["key"]):
         raise SystemExit(f"{PROVIDERS[provider]['key']} is empty in .env.local")
     return Role(name, provider, model)

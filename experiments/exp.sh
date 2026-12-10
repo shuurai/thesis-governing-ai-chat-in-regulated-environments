@@ -12,6 +12,12 @@
 # Smoke runs write to experiments/runs/smoke/ (gitignored) and never touch
 # experiments/data or results/.
 #
+# Resume: b, c and e save each finished item as they go. If a run stops
+# (network, laptop, provider refusing), its folder stays marked INCOMPLETE and
+# the same command resumes it, skipping finished items (same commit only;
+# EXP_ABANDON=1 abandons it). Requests are paced per provider (see
+# experiments/common/llm.py PACING; EXP_MAX_CONCURRENCY=1 for one at a time).
+#
 # Commands, in the usual order:
 #   setup        create .venv (with uv if installed) and install experiments/requirements.txt
 #   test         offline tests (no model calls)
@@ -67,11 +73,12 @@ check_clean() {  # refuse a full run on uncommitted experiment code or data
 
 exit_of() { grep '^# exit ' "$1" | tail -1 | sed 's/# exit //'; }
 
-record() {  # record <experiment-folder> <started-epoch> <log>...: keep logs with the results, index the run
-  local f="$1" started="$2"; shift 2
-  local dir; dir="$(latest "$f")"
-  if [ -z "$dir" ] || [ "$("$PY" -c 'import os, sys; print(int(os.path.getmtime(sys.argv[1])))' "$dir")" -lt "$started" ]; then
-    # a failed run leaves no results folder: keep its log under the experiment and still index it
+record() {  # record <experiment-folder> <run-dir-file> <log>...: keep logs with the results, index the run
+  local f="$1" dirfile="$2"; shift 2
+  local dir=""
+  [ -s "$dirfile" ] && dir="$(cat "$dirfile")" && dir="${dir#$ROOT/}"
+  if [ -z "$dir" ] || [ ! -d "$dir" ]; then
+    # the run failed before creating its folder: keep its log under the experiment and still index it
     local keep="experiments/$f/failed-runs"
     mkdir -p "$keep"
     for l in "$@"; do cp "$l" "$keep/"; done
@@ -80,20 +87,29 @@ record() {  # record <experiment-folder> <started-epoch> <log>...: keep logs wit
     echo "run failed before writing results; log kept in $keep/ and listed in experiments/RUNS.md"
     return 0
   fi
-  for l in "$@"; do cat "$l" >> "${dir}run.log"; done
+  for l in "$@"; do cat "$l" >> "$dir/run.log"; done
   if [ -f "$LOGS/empty-replies.jsonl" ]; then
     "$PY" -c '
-import sys, json, calendar, time
-since = float(sys.argv[1])
-for line in open(sys.argv[2]):
-    r = json.loads(line)
-    if time.mktime(time.strptime(r["time"], "%Y-%m-%dT%H:%M:%S")) >= since:
-        sys.stdout.write(line)' "$started" "$LOGS/empty-replies.jsonl" > "${dir}empty-replies.jsonl" || true
-    [ -s "${dir}empty-replies.jsonl" ] || rm -f "${dir}empty-replies.jsonl"
+import sys, json, os
+seen = set()
+out = sys.argv[2]
+if os.path.exists(out):
+    seen = {l for l in open(out)}
+with open(out, "a") as f:
+    for line in open(sys.argv[1]):
+        if line not in seen:
+            f.write(line)' "$LOGS/empty-replies.jsonl" "$dir/empty-replies.jsonl" && mv "$LOGS/empty-replies.jsonl" "$LOGS/empty-replies.$(date +%s).done"
+    [ -s "$dir/empty-replies.jsonl" ] || rm -f "$dir/empty-replies.jsonl"
   fi
-  index "$f" "${dir%/}" "$(exit_of "$1")"
-  git add "$dir" experiments/RUNS.md
-  echo "recorded: ${dir#$ROOT/} (staged with git add)"
+  if [ -f "$dir/INCOMPLETE" ]; then
+    index "$f" "$dir" "$(exit_of "$1") (incomplete)"
+    git add experiments/RUNS.md
+    echo "run incomplete: progress kept in $dir; run the same command again to resume"
+  else
+    index "$f" "$dir" "$(exit_of "$1")"
+    git add "$dir" experiments/RUNS.md
+    echo "recorded: $dir (staged with git add)"
+  fi
 }
 
 index() {  # index <experiment> <folder> <exit>: one line per full run in experiments/RUNS.md
@@ -109,18 +125,22 @@ print("%.2f" % sum(v.get("cost_usd", 0) for v in u.values()) if u else "-")' "$2
     "$3" "$cost" "$(basename "$2")" "$(rel="${2#$ROOT/}"; echo "${rel#experiments/}")" >> experiments/RUNS.md
 }
 
-full() {  # full <letter> <command...>: clean check, run, analyse, record
+full() {  # full <letter> <command...>: clean check, run (or resume), analyse, record
   local x="$1"; shift
-  local f started runlog alog="" rc=0
-  f="$(folder "$x")"; started="$(date +%s)"
+  local f runlog alog="" rc=0 dirfile
+  f="$(folder "$x")"
   check_clean
+  dirfile="$LOGS/run-dir-$x"; rm -f "$dirfile"
+  export EXP_RUN_DIR_OUT="$dirfile"
   run "$x" "$@" || rc=$?
+  unset EXP_RUN_DIR_OUT
   runlog="$(cat "$LOGS/LAST")"
   if [ "$rc" = 0 ] && [ -f "experiments/$f/analyse.py" ]; then
-    analyse "$x" || true
+    analyse "$x" "$(cat "$dirfile" 2>/dev/null)" || true
     alog="$(cat "$LOGS/LAST")"
   fi
-  record "$f" "$started" "$runlog" ${alog:+"$alog"}
+  record "$f" "$dirfile" "$runlog" ${alog:+"$alog"}
+  [ "$rc" = 3 ] && echo "To resume: experiments/exp.sh $x"
   return "$rc"
 }
 
@@ -131,9 +151,9 @@ folder() {
   esac
 }
 
-analyse() {
+analyse() {  # analyse <letter> [folder]
   local f; f="$(folder "$1")"
-  local dir; dir="$(latest "$f")"
+  local dir="${2:-}"; [ -n "$dir" ] || dir="$(latest "$f")"
   [ -n "$dir" ] || { echo "no results for $f"; exit 1; }
   [ -f "experiments/$f/analyse.py" ] && run "analyse-$1" "$PY" "experiments/$f/analyse.py" "$dir"
   return 0
