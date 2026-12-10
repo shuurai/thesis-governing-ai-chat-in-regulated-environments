@@ -1,0 +1,58 @@
+# data  2026-12-10T15:25:49Z  commit 8ed7932-dirty
+# /Users/fdi777/Workspace/cv/ai-governance/thesis-governing-ai-chat-in-regulated-environments/.venv/bin/python -m experiments.data.generate --n 400 --per-topic 50 --b 50 --lengths 20 40 80
+{
+  "seed": 20261210,
+  "requested": 400,
+  "conversations": 400,
+  "questions": 1498,
+  "entities": {
+    "CONDITION": 122,
+    "POLICY_NO": 169,
+    "EMAIL": 116,
+    "NAME": 344,
+    "HKID": 70,
+    "DOB": 84,
+    "OTHER_NAME": 78,
+    "TREATMENT": 147,
+    "PHONE": 163,
+    "ADDRESS": 105,
+    "CARD": 90,
+    "CLAIM_NO": 107,
+    "IBAN": 49
+  },
+  "generator": "deepseek:deepseek-flash",
+  "usage": {
+    "generator": {
+      "calls": 416,
+      "cached": 25,
+      "prompt_tokens": 129841,
+      "completion_tokens": 69254,
+      "cost_usd": 0.11644230000000001,
+      "seconds": 615.2501564314589,
+      "empty": 0
+    }
+  }
+}
+{
+  "per_length_requested": 50,
+  "written": 150,
+  "by_length": {
+    "20": 50,
+    "40": 50,
+    "80": 50
+  },
+  "in_memory": 51,
+  "usage": {
+    "generator": {
+      "calls": 840,
+      "cached": 24,
+      "prompt_tokens": 310089,
+      "completion_tokens": 303071,
+      "cost_usd": 0.4441040999999999,
+      "seconds": 1908.5136362342164,
+      "empty": 0
+    }
+  }
+}
+# exit 0
+# finished 2026-12-10T15:28:35Z

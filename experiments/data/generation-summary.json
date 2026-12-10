@@ -1,0 +1,33 @@
+{
+  "seed": 20261210,
+  "requested": 400,
+  "conversations": 400,
+  "questions": 1498,
+  "entities": {
+    "CONDITION": 122,
+    "POLICY_NO": 169,
+    "EMAIL": 116,
+    "NAME": 344,
+    "HKID": 70,
+    "DOB": 84,
+    "OTHER_NAME": 78,
+    "TREATMENT": 147,
+    "PHONE": 163,
+    "ADDRESS": 105,
+    "CARD": 90,
+    "CLAIM_NO": 107,
+    "IBAN": 49
+  },
+  "generator": "deepseek:deepseek-flash",
+  "usage": {
+    "generator": {
+      "calls": 416,
+      "cached": 25,
+      "prompt_tokens": 129841,
+      "completion_tokens": 69254,
+      "cost_usd": 0.11644230000000001,
+      "seconds": 615.2501564314589,
+      "empty": 0
+    }
+  }
+}
