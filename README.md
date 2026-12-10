@@ -89,7 +89,7 @@ sudo tlmgr install draftwatermark newunicodechar fancyhdr footnotehyper xurl boo
 
 That package list is exactly what the build loads (checked with `xelatex -recorder`); `tlmgr` skips any already installed. If a build ever stops with `File 'something.sty' not found`, run `sudo tlmgr install something`.
 
-No TeX at all? `make docx` needs only Pandoc, and GitHub Actions builds the PDF on every push (download it from the run's *Artifacts*).
+No TeX at all? `make docx` needs only Pandoc, and every push to `main` publishes the PDF as a GitHub release (see *Releases*).
 
 Linux: `apt install pandoc texlive-xetex texlive-latex-extra texlive-fonts-recommended lmodern`. Pandoc 2.11 or newer is needed for citations.
 
@@ -106,16 +106,32 @@ make hooks     # install the pre-commit hook (lint + status) — do this once
 
 Every page footer carries `mode · git describe · build date`, so any PDF can be traced back to an exact commit.
 
-## Milestones and releases
+## Releases
 
-Tag a milestone and push the tag; CI builds the PDFs and publishes a GitHub Release with the draft PDF, the final PDF (once no markers remain), a source archive and `SHA256SUMS.txt`.
+The PDF is released the way software is: every change produces a build, and milestones get a numbered release. `.github/workflows/release.yml` does it.
+
+**On every push to `main`**, GitHub Actions runs the public-safety check and `make status`, then `make final`, and publishes a **Latest build** pre-release (tag `build-<date>-<commit>`) with:
+
+| File | What it is |
+|---|---|
+| `thesis-<version>.pdf` | Final layout: the author's text only, guide blocks removed |
+| `thesis-<version>-draft.pdf` | Draft layout: guide blocks, watermark and open markers, for reviewers |
+| `SHA256SUMS.txt` | Fingerprints of both PDFs |
+
+The release notes carry the progress table. Only the newest build release is kept; older ones are removed.
+
+While open markers remain, `make final` refuses to build. The workflow then builds the final layout with the markers shown as tags and marks the release *pre-release*. Once no markers remain, the release is a full release.
+
+**For a milestone**, tag the commit and push the tag. This produces a permanent release named after the tag:
 
 ```sh
-git tag -s v0.1-outline -m "Outline and draft abstract"
-git push origin v0.1-outline
+git tag -s v0.3-architecture -m "Chapters 1-7 drafted"
+git push origin v0.3-architecture
 ```
 
-Suggested milestones: `v0.1-outline` → `v0.2-background` → `v0.3-architecture` → `v0.4-experiments` → `v0.5-results` → `v1.0-submission`.
+Suggested milestones: `v0.2-preregistration` (done) → `v0.3-architecture` → `v0.4-experiments` → `v0.5-results` → `v1.0-submission`.
+
+To see locally what a release will contain: `tools/build.sh --final --allow-markers`.
 
 ## Licence
 
