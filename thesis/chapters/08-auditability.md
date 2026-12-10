@@ -1,29 +1,10 @@
 # Auditability and Compliance Evidence {#sec:audit}
 
-**[YOU WRITE]**
-
-::: guide
-**AI-assisted draft (2026-12-10), written from the author's Chapters 1–7. Rewrite each section in your own words, then delete these blocks.**
-
-Three things to check as you rewrite:
-
-1. *Erasure and the audit record.* Section \ref{sec:audit-deletion} says what happens to audit records when a customer asks for erasure. It describes a design, not the law. How long an organisation must keep records, and whether that overrides an erasure request, differs by jurisdiction and sector; have it checked by someone qualified.
-2. *What a hash proves.* The draft is careful to say a hash proves nothing by itself. Keep that honesty; it is the point most likely to be challenged.
-3. *Status.* Turn records without text, and an append-only, chained log of governance decisions, are built in the case product. Verifying a customer's copy against a turn record is proposed.
-
-**Draft: chapter opening**
-
 This chapter sets out how the architecture can show what it did without keeping what was said. It addresses tension T4 and requirement R6. Section \ref{sec:audit-questions} starts from the questions an organisation must be able to answer. Section \ref{sec:audit-separation} separates the records kept for evidence from those kept for engineering. Section \ref{sec:audit-schema} defines the turn record and Section \ref{sec:audit-governance} the record of governance decisions. Section \ref{sec:audit-hashes} explains what the hashes in a turn record can and cannot prove, and Section \ref{sec:audit-integrity} how the records are protected from change. Section \ref{sec:audit-regulators} shows how the two claims the design makes, that conversation is not retained and that every decision is traceable, are evidenced. Section \ref{sec:audit-deletion} deals with erasure, and Section \ref{sec:audit-limits} with the limits.
-:::
 
 ## The questions that must be answerable {#sec:audit-questions}
 
-**[YOU WRITE]**
-
-::: guide
-**Draft**
-
-The usual way to make an assistant auditable is to keep its conversations. If something goes wrong, someone reads the transcript. This design has given that up (R1), so it has to be clear about what an audit is for. Table 8.1 lists the questions a complaint handler, an internal auditor or a regulator is likely to ask, and whether each can be answered without the transcript.
+The usual way to make an assistant auditable is to keep its conversations. If something goes wrong, someone reads the transcript. This design rejects this path (R1), so it has to be clear about what an audit is for. Table 8.1 lists the questions a complaint handler, an internal auditor or a regulator is likely to ask, and whether each can be answered without the transcript.
 
 | Question | Answerable without the conversation? | From |
 |---|---|---|
@@ -38,16 +19,10 @@ The usual way to make an assistant auditable is to keep its conversations. If so
 | What exactly did the customer write, and what exactly did the assistant reply? | No, unless the customer provides their copy | The customer's device |
 
 Everything about *how the system behaved* can be answered from records that hold no conversation. Only the words themselves cannot, and they are held by the person they belong to. The rest of the chapter builds on that division.
-:::
 
 ## Two kinds of record, kept apart {#sec:audit-separation}
 
-**[YOU WRITE]**
-
-::: guide
-**Draft**
-
-Engineers and auditors both want records of what a system did, and it is tempting to serve both from one store. The design keeps two, because their purposes pull in opposite directions.
+Engineers and auditors both want records of what a system did, and it is tempting to serve both from one store. The design keeps two, because their purposes affects the architecture and data auditability in opposite directions.
 
 | | Observability traces | Audit records |
 |---|---|---|
@@ -60,14 +35,8 @@ Engineers and auditors both want records of what a system did, and it is temptin
 A single store fails one purpose or the other. Kept for years, engineering traces become a long-lived copy of whatever payloads they hold, which is what R1 forbids. Kept for days, or open to routine editing, they are no evidence at all.
 
 Traces deserve particular care, because they are the most likely place for conversation to be retained by accident. A tracing tool such as Langfuse [@langfuse] is built to capture the inputs and outputs of model calls. In this design the payloads it receives are already tokenised, it is configured not to capture message text, its retention is short, and it is included in the checks of Section \ref{sec:audit-regulators}.
-:::
 
 ## The turn record {#sec:audit-schema}
-
-**[YOU WRITE]**
-
-::: guide
-**Draft**
 
 For every turn, whatever its outcome, the backend writes one record. Table 8.2 lists its fields.
 
@@ -88,17 +57,11 @@ For every turn, whatever its outcome, the backend writes one record. Table 8.2 l
 | Hashes | A keyed hash of the tokenised question and of the answer as sent | Lets a copy be verified later (Section \ref{sec:audit-hashes}) |
 | Outcome and feedback | Final outcome; the customer's rating and reason code, if given | Result |
 
-*What is deliberately absent.* The record holds no message text, no answer text, no summary, no memory item, no tool result, no value of any slot, and no surrogate mapping. Every field is an identifier, a version, a count, a code or a hash. A person reading the whole audit store learns how the assistant behaved, and nothing a customer said.
+*What is deliberately absent.* The record holds no message text, no answer text, no summary, no memory item, no tool result, no value of any slot, and no surrogate mapping. Every field is an identifier, a version, a count, a code or a hash. A person reading the whole audit store learns how the assistant behaved, and nothing about what a customer said or saved.
 
 *Reason codes carry the explanation.* A check that fails records *why* in a fixed vocabulary: an uncited statement, a number outside a slot, an unissued surrogate, a criterion the judge marked *no*. This is what makes a decision explainable after the event. The explanation is not a narrative written by a model; it is the list of rules and criteria that were applied and what each returned.
-:::
 
 ## The governance log {#sec:audit-governance}
-
-**[YOU WRITE]**
-
-::: guide
-**Draft**
 
 A turn record says which policy version decided. That is only useful if the policy itself has a history. The second audit record is therefore a log of the decisions people make about the system:
 
@@ -113,18 +76,12 @@ A turn record says which policy version decided. That is only useful if the poli
 Each entry records who decided, in what role, when, and what changed from which version to which. The person who asks for a change and the person who approves it are different people.
 
 Together the two records answer the question an auditor actually asks, which is rarely "what happened in this turn?" alone. It is "what happened, under which rules, and who decided those rules?" The turn record answers the first part and points to the second.
-:::
 
 ## What the hashes prove {#sec:audit-hashes}
 
-**[YOU WRITE]**
+The turn record holds a hash of the question and of the answer. It is worth being definitive about what that achieves.
 
-::: guide
-**Draft**
-
-The turn record holds a hash of the question and of the answer. It is worth being exact about what that achieves.
-
-*A hash proves nothing alone.* It is a fingerprint. It cannot be turned back into the text, and looking at it tells an auditor nothing about what was said. It becomes evidence only when someone presents a text and asks whether it matches.
+*A hash proves nothing alone.* It is a one way fingerprint. It is not reversible and cannot be turned back into the text, and looking at it tells an auditor nothing about what was said. It becomes evidence only when someone presents a text and asks whether it matches.
 
 *Who can present the text.* The customer. The chat is on their device, in the form it was exchanged. If a customer disputes an answer ("the assistant told me this was covered"), they can show their copy. The organisation recomputes the hash of that copy and compares it with the turn record. A match shows that this is the answer the system sent at that time, under the versions recorded. A mismatch shows the copy has been altered or does not belong to that turn. The evidence is held by the customer and verified by the organisation, and neither can fabricate it without the other.
 
@@ -132,35 +89,23 @@ The turn record holds a hash of the question and of the answer. It is worth bein
 
 *What is hashed.* The question is hashed in its tokenised form, so the fingerprint is of text that already carries no identifiers. The answer is hashed as sent to the device, with figures filled in and surrogates not yet restored.
 
-*The limit.* Verification depends on the customer still having the chat. Once they start a new chat or lose the device, their copy is gone, and the hash can no longer be matched to anything. The turn record still shows everything in Table 8.1 except the words.
-:::
+*The limit.* Verification depends on the customer still having the chat. Once they start a new chat or lose the device, their copy is gone, and the hash can no longer be matched to anything. The turn record still shows everything in Table 8.1 except the original written text.
 
 ## Integrity of the records {#sec:audit-integrity}
 
-**[YOU WRITE]**
-
-::: guide
-**Draft**
-
 Evidence is only as good as the assurance that it has not been changed. Four measures protect the audit records.
 
-*Append-only.* Records are written once. There is no operation to edit or delete a single record.
+*Append-only.* Records are written once. There is no operation to edit or delete a single record. This is guaranteed on the functional level. Obviously with absolute infrastructure level control, written or delete permission is always possible to the data store. We assume operational governance protects against that in such enterprise oriented systems.
 
 *Chained.* Each entry in the governance log includes a hash of the entry before it, so that removing or altering an entry breaks the chain from that point on and is detectable. The same technique can be applied to turn records in batches, by recording a hash over each period's records in the governance log.
 
 *Separated access.* Those who operate the assistant cannot write to the audit store except through the pipeline, and those who read it for audit cannot change the assistant. The hashing key is held by neither.
 
-*Independent time.* Records are stamped from a trusted clock and not from the device.
+*Independent time.* Records are stamped from a trusted clock on the server against a single point of reference and not from the device.
 
 These measures protect against quiet alteration. They do not protect against an operator who changes the pipeline so that it writes false records from then on. That is a matter for change control and independent review, which the governance log supports by recording every change of version.
-:::
 
 ## Demonstrating compliance {#sec:audit-regulators}
-
-**[YOU WRITE]**
-
-::: guide
-**Draft**
 
 The design makes two claims to a regulator. They need different kinds of evidence.
 
@@ -183,16 +128,10 @@ Table 8.3 maps the expectations reviewed in Section \ref{sec:bg-regulation} to t
 | Monitor output | Evaluator outcomes per turn; acceptance and fallback rates per tier |
 | Keep a person in control | Content approvals; hand-overs recorded as outcomes; owners of thresholds and limits |
 | Be able to explain a decision | Reason codes; versions; source references |
-:::
 
 ## Erasure and the audit record {#sec:audit-deletion}
 
-**[YOU WRITE]**
-
-::: guide
-**Draft**
-
-When a customer asks to be erased, Section \ref{sec:memory-lifecycle} described what happens to the edge context: the device clears it, and the backend destroys the customer's key so that no sealed context can be opened again. The services context is erased under the organisation's existing process for service data (R10). That leaves the audit records.
+When a customer requests for memory or context related to conversation or any other parts of the application to be erased, Section \ref{sec:memory-lifecycle} described what happens to the edge context: the device clears it, and the backend destroys the customer's key so that no sealed context can be opened again. The services context is erased under the organisation's existing process for service data (R10). That leaves the audit records.
 
 *What they contain.* No conversation. They do contain a pseudonymous reference to the customer, and while that reference can be linked back to a person, the records are personal data.
 
@@ -206,22 +145,15 @@ When a customer asks to be erased, Section \ref{sec:memory-lifecycle} described 
 In either case the erasure itself is recorded in the governance log: that a request was received, what was done, and when. The record of an erasure holds no more than is needed to show it happened.
 
 Because the audit records never held conversation, the difficult case found in systems that keep transcripts, where the evidence *is* the personal data, does not arise in the same form. What remains to be decided is only how long a reference stays linkable.
-:::
 
 ## Limitations {#sec:audit-limits}
 
-**[YOU WRITE]**
+*The words are not available to the organisation.* A complaint that turns on exactly what was said can be resolved only if the customer still has their copy. Where they do not, the organisation can show which sources, values and checks produced the answer, but not the original answer itself.
 
-::: guide
-**Draft**
-
-*The words are not available to the organisation.* A complaint that turns on exactly what was said can be resolved only if the customer still has their copy. Where they do not, the organisation can show which sources, values and checks produced the answer, but not the answer.
-
-*Absence is shown by testing, not proved.* The planted-marker test gives strong evidence for the paths it exercises. It cannot rule out a store nobody thought to search.
+*Absence is shown by testing, not proved.* The planted-marker test gives strong evidence for the paths it exercises. It cannot rule out a data store nobody thought to search.
 
 *Records are written by the system they describe.* The integrity measures detect later alteration. They do not make a faulty or dishonest pipeline write true records.
 
 *Pseudonymous is not anonymous.* While the link exists, audit records are personal data and must be protected as such.
 
 *Monitoring is indirect.* As Section \ref{sec:og-limits} noted, live answers cannot be sampled for review after the event. The audit records show the outcome of every check, which is a great deal, but a reviewer cannot read what the checks passed.
-:::
