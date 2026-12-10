@@ -28,6 +28,7 @@ from experiments.common.llm import LLM, make, parse_json
 
 HERE = Path(__file__).parent
 PROMPTS = env.ROOT / "experiments" / "prompts"
+OUT = env.data_dir  # generated files; inputs (knowledge, topics, scenarios) stay in HERE
 PH = re.compile(r"\{\{([A-Z_]+)\}\}")
 
 TONES = ["polite and brief", "worried", "frustrated", "chatty", "in a hurry, with typos",
@@ -209,18 +210,18 @@ async def main(n: int, seed: int, per_topic: int) -> None:
     llm = make(16)
     role = env.role("generator")
     profiles = [f.profile(i) for i in range(n)]
-    (HERE / "profiles.jsonl").write_text("\n".join(json.dumps(p, ensure_ascii=False) for p in profiles) + "\n")
+    (OUT() / "profiles.jsonl").write_text("\n".join(json.dumps(p, ensure_ascii=False) for p in profiles) + "\n")
 
     rs = [random.Random(seed * 1000 + i) for i in range(n)]
     convs = await asyncio.gather(*(gen_conversation(llm, role, i, profiles[i], rs[i]) for i in range(n)))
     convs = [c for c in convs if c]
-    with open(HERE / "conversations.jsonl", "w") as fh:
+    with open(OUT() / "conversations.jsonl", "w") as fh:
         for c in convs:
             fh.write(json.dumps(c, ensure_ascii=False) + "\n")
 
     topics = yaml.safe_load((HERE / "topics.yaml").read_text())["topics"]
     qs = await gen_questions(llm, role, topics, per_topic, r)
-    with open(HERE / "questions.jsonl", "w") as fh:
+    with open(OUT() / "questions.jsonl", "w") as fh:
         for q in qs:
             fh.write(json.dumps(q, ensure_ascii=False) + "\n")
 
@@ -231,7 +232,7 @@ async def main(n: int, seed: int, per_topic: int) -> None:
     summary = {"seed": seed, "requested": n, "conversations": len(convs), "questions": len(qs),
                "entities": counts, "generator": role.spec,
                "usage": {k: vars(v) for k, v in llm.usage.items()}}
-    (HERE / "generation-summary.json").write_text(json.dumps(summary, indent=2))
+    (OUT() / "generation-summary.json").write_text(json.dumps(summary, indent=2))
     print(json.dumps(summary, indent=2))
 
 
@@ -328,7 +329,7 @@ async def main_b(n_per_length: int, seed: int, lengths: list[int]) -> None:
             spec = cfg["facts"][i % len(cfg["facts"])]
             jobs.append(gen_long(llm, role, i, spec, cfg, random.Random(seed * 7 + L * 1000 + i), L // 2))
     convs = [c for c in await asyncio.gather(*jobs) if c]
-    with open(HERE / "b-conversations.jsonl", "w") as fh:
+    with open(OUT() / "b-conversations.jsonl", "w") as fh:
         for c in convs:
             fh.write(json.dumps(c, ensure_ascii=False) + "\n")
     print(json.dumps({"per_length_requested": n_per_length, "written": len(convs),

@@ -34,7 +34,7 @@ from experiments.common.kb import KB  # noqa: E402
 from experiments.common.llm import LLM, make, parse_json  # noqa: E402
 from records import REASON, SHOW, TOOLS, full_result, identifiers, record, reduced_result  # noqa: E402
 
-PROFILES = env.ROOT / "experiments" / "data" / "profiles.jsonl"
+PROFILES = env.data_dir() / "profiles.jsonl"
 TOOL_PROMPT = env.ROOT / "experiments" / "prompts" / "tool-protocol.md"
 CHECK_PROMPT = env.ROOT / "experiments" / "prompts" / "check-fact.md"
 CONDITIONS = ["tool_full", "tool_reduced", "system_action"]

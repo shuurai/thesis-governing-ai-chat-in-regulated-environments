@@ -28,7 +28,16 @@ experiments/exp.sh e         # then a, b, c, d: each runs in full and is analyse
 experiments/exp.sh status    # latest logs and result folders
 ```
 
-Each command writes a log to `experiments/runs/logs/` (gitignored); `experiments/runs/logs/LAST` holds the newest one. Results go to `experiments/<x>/results/<date>-<commit>/`. Model responses are cached in `experiments/runs/cache/`, so a re-run never pays twice; `EXPERIMENT_MAX_COST_USD` stops a run when the estimated spend reaches it. `EXP_FAKE=1` replaces the models with an offline stand-in for smoke tests; its output is never a result.
+Each command writes a log to `experiments/runs/logs/` (gitignored); `experiments/runs/logs/LAST` holds the newest one. Model responses are cached in `experiments/runs/cache/`, so a re-run never pays twice; `EXPERIMENT_MAX_COST_USD` stops a run when the estimated spend reaches it. `EXP_FAKE=1` replaces the models with an offline stand-in for tests; its output is never a result.
+
+### Evidence kept for every full run
+
+- A full run (`data`, `a`–`e`) refuses to start while experiment code or data has uncommitted changes, so every result maps to a commit. (`EXP_ALLOW_DIRTY=1` overrides; the run folder is then marked `-dirty`.)
+- Each run gets its own folder, `experiments/<x>/results/<UTC date>-<UTC time>-<commit>/`, holding `manifest.json` (models, settings, prompt hashes, token use), `outputs.jsonl.gz` (every model output and verdict), `analysis.json` and `summary.csv`, `run.log` (the full console log of the run and its analysis) and, if any, `empty-replies.jsonl`. Runs never overwrite each other.
+- [`RUNS.md`](RUNS.md) lists every full run: time, commit, exit code, estimated cost and folder. Failed runs are listed too.
+- The dataset is committed with its generation log in `data/logs/`.
+- The script stages all of this with `git add`; it is committed after review.
+- Smoke runs write to `experiments/runs/smoke/` and never touch `data/` or `results/`.
 
 ## Rules for this public folder
 

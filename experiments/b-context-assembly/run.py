@@ -41,7 +41,7 @@ from experiments.common.answer import ANSWER_TEMPERATURE, PROMPT as ANSWER_PROMP
 from experiments.common.kb import KB, _terms  # noqa: E402
 from experiments.common.llm import make, parse_json  # noqa: E402
 
-DATA = env.ROOT / "experiments" / "data" / "b-conversations.jsonl"
+DATA = env.data_dir() / "b-conversations.jsonl"
 MEM_PROMPT = env.ROOT / "experiments" / "prompts" / "memory-update.md"
 CHECK_PROMPT = env.ROOT / "experiments" / "prompts" / "check-context.md"
 W = 10

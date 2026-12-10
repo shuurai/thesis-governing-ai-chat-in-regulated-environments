@@ -25,9 +25,14 @@ def file_hash(path: Path) -> str:
 
 
 def results_dir(experiment: str) -> Path:
+    """One folder per run: <UTC date>-<UTC time>-<commit>. Full runs go to
+    experiments/<x>/results/ (committed as evidence); smoke runs to
+    experiments/runs/smoke/<x>/ (gitignored). A run never overwrites another."""
     g = git_state()
-    d = env.ROOT / "experiments" / experiment / "results" / f"{time.strftime('%Y%m%d')}-{g['commit'][:7]}"
-    d.mkdir(parents=True, exist_ok=True)
+    run_id = f"{time.strftime('%Y%m%d-%H%M%S', time.gmtime())}-{g['commit'][:7]}" + ("-dirty" if g["dirty"] else "")
+    base = env.ROOT / "experiments" / ("runs/smoke/" + experiment if env.is_smoke() else experiment + "/results")
+    d = base / run_id
+    d.mkdir(parents=True, exist_ok=False)
     return d
 
 
@@ -35,6 +40,9 @@ def write(out: Path, *, experiment: str, roles: dict, settings: dict, prompts: l
           usage: dict, started: float, extra: dict | None = None) -> None:
     m = {
         "experiment": experiment,
+        "run_id": out.name,
+        "kind": "smoke" if env.is_smoke() else "full",
+        "command": " ".join(__import__("sys").argv),
         "git": git_state(),
         "started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(started)),
         "finished_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),

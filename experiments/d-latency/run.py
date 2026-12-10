@@ -25,12 +25,12 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from experiments.common import manifest, stats  # noqa: E402
+from experiments.common import env, manifest, stats  # noqa: E402
 from experiments.common.env import ROOT  # noqa: E402
 from experiments.common.kb import KB  # noqa: E402
 from experiments.common.rules import detect, merge, redact  # noqa: E402
 
-DATA = Path(os.environ.get("EXP_DATA", ROOT / "experiments" / "data" / "conversations.jsonl"))
+DATA = Path(os.environ.get("EXP_DATA", env.data_dir() / "conversations.jsonl"))
 
 
 def ms(f, *a):

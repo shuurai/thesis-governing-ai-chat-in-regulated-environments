@@ -33,3 +33,7 @@ experiments/**/*.tmp
 # Downloaded NER models for Experiments A and D (fetched from their model cards; not redistributed here)
 models/
 .pytest_cache/
+
+# Evidence: full-run logs are committed with their results
+!experiments/*/results/**/run.log
+!experiments/data/logs/*.log

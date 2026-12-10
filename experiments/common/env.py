@@ -61,3 +61,18 @@ def judge_and_answer() -> tuple[Role, Role]:
 
 def max_cost() -> float:
     return float(os.environ.get("EXPERIMENT_MAX_COST_USD", "20"))
+
+
+def data_dir() -> Path:
+    """Generated datasets. Full runs use experiments/data (committed); smoke runs
+    set EXP_DATA_DIR to a scratch folder so they never overwrite the real data."""
+    d = Path(os.environ.get("EXP_DATA_DIR", ROOT / "experiments" / "data"))
+    if not d.is_absolute():
+        d = ROOT / d
+    d.mkdir(parents=True, exist_ok=True)
+    return d
+
+
+def is_smoke() -> bool:
+    return os.environ.get("EXP_SMOKE") == "1" or os.environ.get("EXP_FAKE") == "1"
+

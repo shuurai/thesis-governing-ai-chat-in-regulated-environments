@@ -29,7 +29,7 @@ from experiments.common.judge import JUDGE_TEMPERATURE, M, PROMPT as JUDGE_PROMP
 from experiments.common.kb import KB, SLOT, gate  # noqa: E402
 from experiments.common.llm import LLM, make, parse_json  # noqa: E402
 
-DATA = env.ROOT / "experiments" / "data" / "questions.jsonl"
+DATA = env.data_dir() / "questions.jsonl"
 FAULT_PROMPT = env.ROOT / "experiments" / "prompts" / "seed-fault.md"
 VERIFY_PROMPT = env.ROOT / "experiments" / "prompts" / "verify-fault.md"
 FAULTS = {

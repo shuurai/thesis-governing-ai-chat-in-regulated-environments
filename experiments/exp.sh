@@ -4,6 +4,14 @@
 # Every command writes a log to experiments/runs/logs/<time>-<command>.log
 # (gitignored) and records its path in experiments/runs/logs/LAST.
 #
+# Evidence: a full run (data, a-e) refuses to start on uncommitted experiment
+# code (EXP_ALLOW_DIRTY=1 overrides; the run is then marked -dirty). Each run
+# writes its own folder experiments/<x>/results/<UTC date-time>-<commit>/ with
+# manifest, outputs, analysis and run.log (the full console log), adds a line
+# to experiments/RUNS.md, and stages both with git add for review and commit.
+# Smoke runs write to experiments/runs/smoke/ (gitignored) and never touch
+# experiments/data or results/.
+#
 # Commands, in the usual order:
 #   setup        create .venv (with uv if installed) and install experiments/requirements.txt
 #   test         offline tests (no model calls)
@@ -38,11 +46,76 @@ run() {  # run <name> <command...>: tee output to a log
   local rc=${PIPESTATUS[0]}
   set -e
   echo "# exit $rc" >> "$log"
+  echo "# finished $(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$log"
   echo "log: ${log#$ROOT/}"
   return "$rc"
 }
 
 latest() { ls -td "experiments/$1"/results/*/ 2>/dev/null | head -1; }
+
+check_clean() {  # refuse a full run on uncommitted experiment code or data
+  local dirty
+  dirty="$(git status --porcelain -- experiments thesis/chapters/03-problem-statement.md \
+           ':!experiments/*/results/**' ':!experiments/runs/**' ':!experiments/RUNS.md' | grep -v '__pycache__' || true)"
+  if [ -n "$dirty" ] && [ "${EXP_ALLOW_DIRTY:-}" != "1" ]; then
+    echo "Uncommitted changes in experiment code or data; commit them first so the run can be traced:"
+    echo "$dirty"
+    echo "(EXP_ALLOW_DIRTY=1 runs anyway; the run is then marked -dirty)"
+    exit 1
+  fi
+}
+
+exit_of() { grep '^# exit ' "$1" | tail -1 | sed 's/# exit //'; }
+
+record() {  # record <experiment-folder> <started-epoch> <log>...: keep logs with the results, index the run
+  local f="$1" started="$2"; shift 2
+  local dir; dir="$(latest "$f")"
+  if [ -z "$dir" ] || [ "$("$PY" -c 'import os, sys; print(int(os.path.getmtime(sys.argv[1])))' "$dir")" -lt "$started" ]; then
+    echo "no new results folder for $f; nothing recorded"; return 0
+  fi
+  for l in "$@"; do cat "$l" >> "${dir}run.log"; done
+  if [ -f "$LOGS/empty-replies.jsonl" ]; then
+    "$PY" -c '
+import sys, json, calendar, time
+since = float(sys.argv[1])
+for line in open(sys.argv[2]):
+    r = json.loads(line)
+    if time.mktime(time.strptime(r["time"], "%Y-%m-%dT%H:%M:%S")) >= since:
+        sys.stdout.write(line)' "$started" "$LOGS/empty-replies.jsonl" > "${dir}empty-replies.jsonl" || true
+    [ -s "${dir}empty-replies.jsonl" ] || rm -f "${dir}empty-replies.jsonl"
+  fi
+  index "$f" "${dir%/}" "$(exit_of "$1")"
+  git add "$dir" experiments/RUNS.md
+  echo "recorded: ${dir#$ROOT/} (staged with git add)"
+}
+
+index() {  # index <experiment> <folder> <exit>: one line per full run in experiments/RUNS.md
+  local cost
+  cost="$("$PY" -c '
+import json, sys, pathlib
+p = pathlib.Path(sys.argv[1]) / "manifest.json"
+u = json.loads(p.read_text()).get("usage", {}) if p.exists() else {}
+print("%.2f" % sum(v.get("cost_usd", 0) for v in u.values()) if u else "-")' "$2" 2>/dev/null || echo "?")"
+  [ -f experiments/RUNS.md ] || printf '%s\n\n%s\n%s\n' "# Full experiment runs" \
+    "| UTC time | Run | Commit | Exit | Est. cost (USD) | Folder |" "|---|---|---|---|---|---|" > experiments/RUNS.md
+  printf '| %s | %s | %s | %s | %s | [%s](%s) |\n' "$(date -u +%Y-%m-%dT%H:%MZ)" "$1" "$(git rev-parse --short HEAD)" \
+    "$3" "$cost" "$(basename "$2")" "$(rel="${2#$ROOT/}"; echo "${rel#experiments/}")" >> experiments/RUNS.md
+}
+
+full() {  # full <letter> <command...>: clean check, run, analyse, record
+  local x="$1"; shift
+  local f started runlog alog="" rc=0
+  f="$(folder "$x")"; started="$(date +%s)"
+  check_clean
+  run "$x" "$@" || rc=$?
+  runlog="$(cat "$LOGS/LAST")"
+  if [ "$rc" = 0 ] && [ -f "experiments/$f/analyse.py" ]; then
+    analyse "$x" || true
+    alog="$(cat "$LOGS/LAST")"
+  fi
+  record "$f" "$started" "$runlog" ${alog:+"$alog"}
+  return "$rc"
+}
 
 folder() {
   case "$1" in
@@ -104,21 +177,31 @@ for m in ["models/newmean-pii-small", "models/rampart"]:
     ;;
   smoke)
     need_venv
+    export EXP_SMOKE=1 EXP_DATA_DIR=experiments/runs/smoke/data
     run smoke-data "$PY" -m experiments.data.generate --n 24 --per-topic 3 --b 2 --lengths 20 80
     run smoke-a "$PY" experiments/a-pii-redaction/run.py $(model_args)
     run smoke-e "$PY" experiments/e-tool-boundary/run.py --per-template 2 --runs 1
     run smoke-b "$PY" experiments/b-context-assembly/run.py --runs 1 --limit 4
     run smoke-c "$PY" experiments/c-threshold-calibration/run.py --runs 1 --limit 30
     run smoke-d "$PY" experiments/d-latency/run.py --n 50 --repeat 2 $(model_args)
-    echo "Smoke run done. Results folders from this run will be overwritten by the full runs."
+    echo "Smoke run done: results in experiments/runs/smoke/ (not committed; experiments/data untouched)."
     ;;
-  data)   need_venv; run data "$PY" -m experiments.data.generate --n 400 --per-topic 50 --b 50 --lengths 20 40 80 ;;
-  a)      need_venv; models_present || echo "warning: NER models missing, running rules only (experiments/exp.sh models)"
-          run a "$PY" experiments/a-pii-redaction/run.py $(model_args); analyse a ;;
-  b)      need_venv; run b "$PY" experiments/b-context-assembly/run.py --runs 3; analyse b ;;
-  c)      need_venv; run c "$PY" experiments/c-threshold-calibration/run.py --runs 3; analyse c ;;
-  d)      need_venv; run d "$PY" experiments/d-latency/run.py --n 500 --repeat 5 $(model_args) ;;
-  e)      need_venv; run e "$PY" experiments/e-tool-boundary/run.py --per-template 25 --runs 3; analyse e ;;
+  data)
+    need_venv; check_clean
+    started="$(date +%s)"
+    run data "$PY" -m experiments.data.generate --n 400 --per-topic 50 --b 50 --lengths 20 40 80
+    mkdir -p experiments/data/logs
+    cp "$(cat "$LOGS/LAST")" "experiments/data/logs/$(basename "$(cat "$LOGS/LAST")")"
+    index data experiments/data "$(exit_of "$(cat "$LOGS/LAST")")"
+    git add experiments/data/*.jsonl experiments/data/generation-summary.json experiments/data/logs experiments/RUNS.md
+    echo "data staged with git add; commit it before running experiments (full runs need a clean tree)"
+    ;;
+  a)      need_venv; models_present || { echo "NER models missing: experiments/exp.sh models"; exit 1; }
+          full a "$PY" experiments/a-pii-redaction/run.py $(model_args) ;;
+  b)      need_venv; full b "$PY" experiments/b-context-assembly/run.py --runs 3 ;;
+  c)      need_venv; full c "$PY" experiments/c-threshold-calibration/run.py --runs 3 ;;
+  d)      need_venv; full d "$PY" experiments/d-latency/run.py --n 500 --repeat 5 $(model_args) ;;
+  e)      need_venv; full e "$PY" experiments/e-tool-boundary/run.py --per-template 25 --runs 3 ;;
   analyse) need_venv; analyse "${1:?which experiment: a|b|c|e}" ;;
   status)
     echo "Latest logs:"; ls -t "$LOGS"/*.log 2>/dev/null | head -8 | sed "s|$ROOT/||"

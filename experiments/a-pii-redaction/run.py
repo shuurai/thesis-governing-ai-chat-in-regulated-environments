@@ -27,12 +27,12 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from experiments.common import manifest  # noqa: E402
+from experiments.common import env, manifest  # noqa: E402
 from experiments.common.env import ROOT  # noqa: E402
 from experiments.common.rules import Span, detect, merge  # noqa: E402
 
 import os
-DATA = Path(os.environ.get("EXP_DATA", ROOT / "experiments" / "data" / "conversations.jsonl"))
+DATA = Path(os.environ.get("EXP_DATA", env.data_dir() / "conversations.jsonl"))
 IDENTIFIERS = {"PHONE", "EMAIL", "HKID", "CARD", "IBAN", "POLICY_NO", "CLAIM_NO", "DOB", "NAME", "OTHER_NAME", "ADDRESS"}
 CONTEXT = {"CONDITION", "TREATMENT"}
 GROUP = {"NAME": "name", "OTHER_NAME": "name", "ADDRESS": "address"}
