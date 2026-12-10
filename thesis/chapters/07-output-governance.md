@@ -135,16 +135,11 @@ Section \ref{sec:problem-dilemma} stated the threshold problem in terms of a thr
 
 *Critical criteria.* Because the score is a proportion, it can hide a serious fault. An answer that omits a waiting period fails only one criterion, and can still score well if everything else about it is fine. For Tier 3, criteria 1 (grounded), 2 (complete enough) and 4 (in scope) are therefore *critical*: a single *no* on any of them, in any run, rejects the answer whatever its score.
 
-*Acceptance.* An answer in tier $k$ is accepted when all deterministic checks pass, no critical criterion for that tier has failed, and $s \ge \tau_k$. The deterministic checks are not part of the score and have no threshold: they are a gate. The threshold governs only the part of the decision that rests on judgement.
+*Acceptance.* An answer in tier $k$ is accepted when all deterministic checks pass, no critical criterion for that tier has failed, and $s \ge \tau_k$. The deterministic checks are not part of the score and have no threshold: they are a gate. The threshold governs only the part of the decision that rests on judgement. The deterministic check result is not passed through as input for the judge to avoid criterion drifts and complication. However, a future judge model can be updated with this in added consideration, to perform a comparable score. That is outside the scope of this thesis.
 
 Under this definition, $\tau_k = 1$ means the judge must be satisfied on every criterion in every run, and lower values tolerate some doubt. Experiment C sweeps $\tau$ for each tier and measures the risk and coverage that result.
 
 *Cost.* The judge adds model calls to every turn, and $m$ multiplies them. Three runs is chosen as the smallest number that exposes the judge's inconsistency; the latency it adds is reported in Experiment D.
-
-
-::: guide
-**Decided by the author and fixed in advance (9 December 2026, Section \ref{sec:rq-criteria}):** the five criteria above; $m = 3$; for Tier 3, criteria 1, 2 and 4 are critical. Any change must be made in a dated commit before Experiment C runs.
-:::
 
 ## Fallbacks: what happens when an answer is not accepted {#sec:og-fallbacks}
 
