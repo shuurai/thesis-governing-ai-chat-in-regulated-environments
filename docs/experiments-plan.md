@@ -27,6 +27,8 @@ Two providers are supported. Both speak the OpenAI chat-completions format, so o
 | DeepSeek (direct) | `https://api.deepseek.com` | `deepseek-flash` | Current Flash model per DeepSeek's pricing page (checked 2026-12-10). Thinking mode is **on by default**; turn it off with `extra_body={"thinking": {"type": "disabled"}}`. In thinking mode `temperature` has no effect. |
 | OpenRouter | `https://openrouter.ai/api/v1` | Any OpenRouter model slug | Send `provider: {"data_collection": "deny", "zdr": true}` so only providers that neither keep nor train on data are used. Optional headers `HTTP-Referer` and `X-OpenRouter-Title` identify the project. |
 
+*Zero data retention for the judge.* OpenRouter's page for `z-ai/glm-5.3-flash` (read 2026-12-10) does not mark any of its providers as zero-data-retention. If none is, requests with `zdr: true` will fail. Check with `curl -s https://openrouter.ai/api/v1/models/z-ai/glm-5.3-flash/endpoints` before the first run. If no endpoint qualifies, keep `data_collection: "deny"` and drop `zdr`; the data is synthetic, so this costs no privacy, and the choice is recorded in the run manifest.
+
 Sources: DeepSeek *Models & Pricing* and *Thinking Mode* pages; OpenRouter *Quickstart* and *Provider selection* pages. Re-check both before the first run: model names and defaults change.
 
 ### Model roles
@@ -37,7 +39,7 @@ Each role is set separately, as `provider:model`, so that any role can use eithe
 |---|---|---|
 | `generator` | Writing the synthetic conversations (§4) | `deepseek:deepseek-flash` |
 | `answer` | The concierge being tested (Experiments B, C, E) | `deepseek:deepseek-flash` |
-| `judge` | The judge of Chapter 7 (Experiment C; task success in B and E) | An OpenRouter model from a different family, chosen before the run **[DECIDE]** |
+| `judge` | The judge of Chapter 7 (Experiment C; task success in B and E) | `openrouter:z-ai/glm-5.3-flash` (Z.ai GLM 5.3 Flash; decided 2026-12-10) |
 
 The `generator` should ideally differ from the `answer` model too, so the model being tested is not answering text it wrote itself. Record the choice either way.
 
@@ -212,7 +214,7 @@ A comes before E and B because it needs no model calls and tests the shared data
 
 | # | Decision | Needed before |
 |---|---|---|
-| D1 | The judge model (a different family from the answer model) | Step 0 |
+| D1 | ~~The judge model~~ **Decided 2026-12-10:** `z-ai/glm-5.3-flash` through OpenRouter, a different developer (Z.ai) from the answer model (DeepSeek). Check whether a zero-data-retention endpoint serves it (see §2) | Step 0 |
 | D2 | Generator model: same as or different from the answer model | Step 2 |
 | D3 | Which NER models are evaluated in A | Step 3 |
 | D4 | Ground truth for C: seeded faults plus a human-labelled sample? Who is the second annotator? | Step 6 |

@@ -2,6 +2,11 @@
 
 Newest first. One entry per milestone or notable decision.
 
+## 2026-12-10 — Judge model chosen
+
+- Decided (D1): the judge is `z-ai/glm-5.3-flash` (Z.ai GLM 5.3 Flash) through OpenRouter. The answer and generator models are `deepseek-flash` through DeepSeek directly. Judge and answer model come from different developers, as Chapter 3 requires.
+- To check before the first run: whether a zero-data-retention endpoint serves the judge model. If not, OpenRouter requests use `data_collection: "deny"` without `zdr`; the data is synthetic.
+
 ## 2026-12-10 — Experiment plan
 
 - Plan for the experiments in `docs/experiments-plan.md`: model access through DeepSeek directly (`deepseek-flash`) and OpenRouter (restricted to providers that keep no data), keys in `.env.local`; synthetic data in two layers so that identifier labels are exact; code layout; order of work.
