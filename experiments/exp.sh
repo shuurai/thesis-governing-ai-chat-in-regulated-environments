@@ -5,7 +5,7 @@
 # (gitignored) and records its path in experiments/runs/logs/LAST.
 #
 # Commands, in the usual order:
-#   setup        create .venv and install experiments/requirements.txt
+#   setup        create .venv (with uv if installed) and install experiments/requirements.txt
 #   test         offline tests (no model calls)
 #   ping         one tiny call per model role: checks keys and network
 #   models       download the two NER models into models/ (Hugging Face)
@@ -65,10 +65,18 @@ model_args() { models_present && printf -- "--models %s" "${MODELS[*]}" || true;
 cmd="${1:-help}"; shift || true
 case "$cmd" in
   setup)
-    command -v python3 >/dev/null || { echo "python3 not found"; exit 1; }
-    python3 -c 'import sys; assert sys.version_info >= (3, 10), sys.version' || { echo "Python 3.10+ needed"; exit 1; }
-    [ -d .venv ] || python3 -m venv .venv
-    run setup "$ROOT/.venv/bin/pip" install -q -r experiments/requirements.txt
+    if command -v uv >/dev/null; then
+      # uv downloads a suitable Python if the machine lacks one
+      [ -x .venv/bin/python ] && .venv/bin/python -c 'import sys; assert sys.version_info >= (3, 10)' 2>/dev/null \
+        || run setup-venv uv venv --python 3.12 --clear .venv
+      run setup uv pip install --python .venv/bin/python -q -r experiments/requirements.txt
+    else
+      python3 -c 'import sys; assert sys.version_info >= (3, 10)' 2>/dev/null \
+        || { echo "Python 3.10+ needed: install uv (https://docs.astral.sh/uv/) or a newer python3"; exit 1; }
+      [ -d .venv ] || python3 -m venv .venv
+      run setup "$ROOT/.venv/bin/pip" install -q -r experiments/requirements.txt
+    fi
+    "$PY" --version
     ;;
   test)   need_venv; run test "$PY" -m pytest experiments -q ;;
   ping)   need_venv; run ping "$PY" -m experiments.common.ping ;;
