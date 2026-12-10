@@ -38,6 +38,8 @@ Go back to R1–R10 (Section \ref{sec:problem-requirements}): met, partly met or
 **[YOU WRITE]**
 
 ::: guide
+Open with the framing: the thesis proposes and tests a governed design; it does not claim a product ready for every sector or market. Weak points are stated as limits of the proposition, not as failures.
+
 Limits of the framework itself, as distinct from the threats to the experiments in Chapter \ref{sec:threats}: e.g. the customer loses memory with a lost device; redaction lowers rather than removes identifiability; some requests cannot be answered without the model seeing the data.
 :::
 

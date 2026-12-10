@@ -154,4 +154,6 @@ A hospital or clinic assistant books appointments, answers questions about servi
 | Audit without transcripts | As designed | As designed | As designed |
 
 The parts of the design that concern where data lives and what is recorded carry over without change. What differs between sectors is the mix of tiers and how much the identifier and content split achieves. Both affect how much of the assistant's work can be generative, and neither changes the architecture.
+
+The weaker points these sketches expose are accepted as such. The design is a proposition for how a governed chat assistant can be built in a regulated sector, tested on one case. It does not claim to be ready for every market, and the sketches show where it holds and where further work would be needed before it could be.
 :::
