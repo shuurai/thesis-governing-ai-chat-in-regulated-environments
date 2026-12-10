@@ -40,6 +40,7 @@ class Usage:
     completion_tokens: int = 0
     cost_usd: float = 0.0
     seconds: float = 0.0
+    empty: int = 0
 
 
 @dataclass
@@ -84,6 +85,8 @@ class LLM:
         temperature = self.temperature_default if temperature is None else temperature
         req = {"model": role.model, "messages": messages, "temperature": temperature,
                "max_tokens": max_tokens, "json": json_mode, "seed": seed, "tag": tag}
+        if role.provider == "openrouter":
+            req["reasoning"] = "off"  # part of the cache key: replies made with reasoning on are not reused
         key = hashlib.sha256(json.dumps([role.spec, req], sort_keys=True).encode()).hexdigest()
         path = CACHE / key[:2] / f"{key}.json"
         u = self.usage.setdefault(role.name, Usage())
@@ -102,6 +105,10 @@ class LLM:
         extra: dict = {}
         if role.provider == "deepseek":
             extra["thinking"] = {"type": "disabled"}  # so temperature applies; latency
+        if role.provider == "openrouter":
+            # reasoning off: otherwise a reasoning model can spend the whole allowance
+            # thinking and return an empty reply (seen in the smoke run with the judge)
+            extra["reasoning"] = {"enabled": False}
         if json_mode:
             kwargs["response_format"] = {"type": "json_object"}
         if seed is not None:
@@ -110,17 +117,31 @@ class LLM:
             kwargs["extra_body"] = extra
 
         async with self.sem:
+            text, resp, err = "", None, None
             for attempt in range(6):
                 t0 = time.perf_counter()
                 try:
                     resp = await self._client(role.provider).chat.completions.create(**kwargs)
                     text = resp.choices[0].message.content or ""
-                    break
-                except Exception as e:  # rate limits, timeouts, 5xx
+                except Exception as e:  # rate limits, timeouts, 5xx, or reasoning that cannot be disabled
+                    err = e
+                    if "reasoning" in str(e).lower() and kwargs.get("extra_body", {}).get("reasoning", {}).get("enabled") is False:
+                        kwargs["extra_body"]["reasoning"] = {"effort": "minimal"}
+                        kwargs["max_tokens"] = max(kwargs["max_tokens"] * 4, 2000)
+                        continue
                     if attempt == 5:
                         raise
                     await asyncio.sleep(min(60, 2 ** attempt + random.random()))
-            latency = time.perf_counter() - t0
+                    continue
+                if text.strip():
+                    break
+                # empty reply: give the model room and try again; never cache an empty reply
+                kwargs["max_tokens"] = min(kwargs["max_tokens"] * 2, 8000)
+            if not text.strip():  # recorded by the caller as an unreadable reply; not cached
+                u.calls += 1
+                u.empty += 1
+                return Result("", 0, 0, time.perf_counter() - t0, False, role.model)
+        latency = time.perf_counter() - t0
 
         pt = getattr(resp.usage, "prompt_tokens", 0) or 0
         ct = getattr(resp.usage, "completion_tokens", 0) or 0

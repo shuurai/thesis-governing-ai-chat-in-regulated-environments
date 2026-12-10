@@ -239,23 +239,34 @@ async def main(n: int, seed: int, per_topic: int) -> None:
 
 # ------------------------------------------------------------ Experiment B conversations
 
-SEGMENT = 10  # exchanges per generator call
+SEGMENT = 5  # exchanges asked for per generator call; shorter replies are kept and continued
+
+
+def pairs(raw: list) -> list[dict]:
+    """Customer/assistant pairs in order; anything out of order is dropped."""
+    out: list[dict] = []
+    for m in raw:
+        if not isinstance(m, dict) or "text" not in m:
+            continue
+        role = "user" if str(m.get("role", "")).lower() in ("customer", "user") else "assistant"
+        if (role == "user") == (len(out) % 2 == 0):
+            out.append({"role": role, "content": str(m["text"]).strip()})
+    return out[: len(out) // 2 * 2]
 
 
 async def gen_long(llm: LLM, role, idx: int, spec: dict, cfg: dict, r: random.Random, exchanges: int) -> dict | None:
-    """One long conversation for Experiment B, written in segments of up to ten
-    exchanges. Identifiers are written as surrogates directly: B compares
-    context strategies under the same redaction."""
+    """One long conversation for Experiment B, written five exchanges at a time,
+    then the final question in its own call. Identifiers are written as
+    surrogates directly: B compares context strategies under the same redaction."""
     in_memory = r.random() < 1 / 3   # the fact lives only in a long-term memory item
     mention_at = r.randint(1, 3)
     dis = r.sample(cfg["distractors"], min(len(cfg["distractors"]), 2 + exchanges // 8))
     tmpl = (PROMPTS / "generate-long-conversation.md").read_text()
     msgs: list[dict] = []
-    final = ""
-    n_seg = -(-exchanges // SEGMENT)
-    for seg in range(n_seg):
-        n = min(SEGMENT, exchanges - seg * SEGMENT)
-        first, last = seg == 0, seg == n_seg - 1
+    calls = 0
+    while len(msgs) // 2 < exchanges and calls < exchanges // SEGMENT * 2 + 4:
+        n = min(SEGMENT, exchanges - len(msgs) // 2)
+        first = not msgs
         if first and not in_memory:
             mention = f"In customer message {mention_at}, the customer {spec['mention']}."
         else:
@@ -265,30 +276,35 @@ async def gen_long(llm: LLM, role, idx: int, spec: dict, cfg: dict, r: random.Ra
                                  "\nDo not greet again; carry on naturally, with follow-up questions where it fits.")
         p = (tmpl.replace("{{N}}", str(n)).replace("{{MENTION}}", mention).replace("{{CONTINUATION}}", cont)
              .replace("{{DISTRACTORS}}", "; ".join(dis))
-             .replace("{{FINAL}}", ("After the last exchange, write the final customer message, in which the customer "
-                                    + spec["final"] + ". It must not restate the fact.") if last else
-                      "Do not write a final message: return \"final\": \"\".")
              .replace("{{IDS}}", "The customer mentions their name as {{NAME}} once, and their policy number as "
                       "{{POLICY_NO}} once, written exactly like that." if first else "No names or numbers."))
-        part = None
-        for attempt in range(3):
-            res = await llm.chat(role, [{"role": "user", "content": p}], temperature=1.0, max_tokens=4000,
-                                 json_mode=True, tag=f"B-{idx}-{exchanges}-s{seg}-{attempt}")
-            try:
-                d = parse_json(res.text)
-                part = [{"role": "user" if m["role"] == "customer" else "assistant", "content": str(m["text"])}
-                        for m in d["messages"]]
-                fin = str(d.get("final", ""))
-            except Exception:
-                continue
-            if len(part) >= n * 2 - 1 and (not last or fin.strip()):
-                break
-            part = None
-        if part is None:
-            return None
-        msgs += part[: n * 2]
-        if last:
-            final = fin
+        res = await llm.chat(role, [{"role": "user", "content": p}], temperature=1.0, max_tokens=3000,
+                             json_mode=True, tag=f"B-{idx}-{exchanges}-c{calls}")
+        calls += 1
+        try:
+            part = pairs(parse_json(res.text)["messages"])
+        except Exception:
+            continue
+        if first and not in_memory and len(part) < 2 * mention_at:
+            continue  # the fact must be in this first part
+        msgs += part[: 2 * n]
+    if len(msgs) // 2 < exchanges:
+        return None
+    fp = (PROMPTS / "generate-final-question.md").read_text()
+    fp = (fp.replace("{{LAST}}", "\n".join(f"{m['role']}: {m['content']}" for m in msgs[-4:]))
+          .replace("{{FINAL}}", spec["final"]).replace("{{FACT}}", spec["fact"]))
+    final = ""
+    for attempt in range(3):
+        res = await llm.chat(role, [{"role": "user", "content": fp}], temperature=1.0, max_tokens=300,
+                             json_mode=True, tag=f"B-{idx}-{exchanges}-final-{attempt}")
+        try:
+            final = str(parse_json(res.text)["final"]).strip()
+        except Exception:
+            continue
+        if final:
+            break
+    if not final:
+        return None
     sub = {"{{NAME}}": "[NAME_1]", "{{POLICY_NO}}": "[POLICY_NO_1]"}
     for m in msgs:
         for k, v in sub.items():
@@ -299,7 +315,7 @@ async def gen_long(llm: LLM, role, idx: int, spec: dict, cfg: dict, r: random.Ra
     return {"id": f"B-{exchanges * 2:03d}-{idx:04d}", "length": exchanges * 2, "fact_id": spec["id"],
             "fact": spec["fact"], "success": spec["success"],
             "fact_location": "memory_item" if in_memory else "early_turn", "mention_at": mention_at,
-            "messages": msgs, "final": final, "memory_items": items}
+            "messages": msgs, "final": final, "memory_items": items, "generator_calls": calls}
 
 
 async def main_b(n_per_length: int, seed: int, lengths: list[int]) -> None:
