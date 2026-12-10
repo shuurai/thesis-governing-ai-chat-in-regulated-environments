@@ -133,7 +133,7 @@ Section \ref{sec:problem-dilemma} stated the threshold problem in terms of a thr
 
 *The score.* The judge is run $m$ times on the same answer; this thesis uses $m = 3$. The score $s \in [0,1]$ is the share of all criterion judgements, across the $m$ runs, that are *yes*: fifteen verdicts for five criteria and three runs. Running the judge more than once turns its own inconsistency into information: an answer the judge accepts only some of the time is a borderline answer, and scores as one.
 
-*Critical criteria.* A share can hide a serious fault: an answer that omits a waiting period can still score well if everything else about it is fine. For Tier 3, criteria 1 (grounded), 2 (complete enough) and 4 (in scope) are therefore *critical*: a single *no* on any of them, in any run, rejects the answer whatever its score.
+*Critical criteria.* Because the score is a proportion, it can hide a serious fault. An answer that omits a waiting period fails only one criterion, and can still score well if everything else about it is fine. For Tier 3, criteria 1 (grounded), 2 (complete enough) and 4 (in scope) are therefore *critical*: a single *no* on any of them, in any run, rejects the answer whatever its score.
 
 *Acceptance.* An answer in tier $k$ is accepted when all deterministic checks pass, no critical criterion for that tier has failed, and $s \ge \tau_k$. The deterministic checks are not part of the score and have no threshold: they are a gate. The threshold governs only the part of the decision that rests on judgement.
 
