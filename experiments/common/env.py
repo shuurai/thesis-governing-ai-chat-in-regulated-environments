@@ -1,0 +1,63 @@
+"""Load .env.local from the repository root and resolve model roles."""
+from __future__ import annotations
+
+import os
+from dataclasses import dataclass
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+ROOT = Path(__file__).resolve().parents[2]
+
+PROVIDERS = {
+    "deepseek": {"base_url": "https://api.deepseek.com", "key": "DEEPSEEK_API_KEY"},
+    "openrouter": {"base_url": "https://openrouter.ai/api/v1", "key": "OPENROUTER_API_KEY"},
+}
+
+
+@dataclass(frozen=True)
+class Role:
+    name: str
+    provider: str
+    model: str
+
+    @property
+    def spec(self) -> str:
+        return f"{self.provider}:{self.model}"
+
+
+def load() -> None:
+    env = ROOT / ".env.local"
+    if os.environ.get("EXP_FAKE") == "1" and not env.exists():  # offline smoke tests only
+        load_dotenv(ROOT / ".env.example", override=False)
+        os.environ["DEEPSEEK_API_KEY"] = os.environ.get("DEEPSEEK_API_KEY") or "fake"
+        os.environ["OPENROUTER_API_KEY"] = os.environ.get("OPENROUTER_API_KEY") or "fake"
+        return
+    if not env.exists():
+        raise SystemExit(f"{env} not found. Copy .env.example to .env.local and fill it in.")
+    load_dotenv(env, override=False)
+
+
+def role(name: str) -> Role:
+    var = f"MODEL_{name.upper()}"
+    spec = os.environ.get(var, "").strip()
+    if ":" not in spec:
+        raise SystemExit(f"{var} must be provider:model, got {spec!r}")
+    provider, model = spec.split(":", 1)
+    if provider not in PROVIDERS:
+        raise SystemExit(f"{var}: unknown provider {provider!r}; use one of {list(PROVIDERS)}")
+    if not os.environ.get(PROVIDERS[provider]["key"]):
+        raise SystemExit(f"{PROVIDERS[provider]['key']} is empty in .env.local")
+    return Role(name, provider, model)
+
+
+def judge_and_answer() -> tuple[Role, Role]:
+    """The answering model and the judge must differ (Chapter 3)."""
+    a, j = role("answer"), role("judge")
+    if a.model == j.model:
+        raise SystemExit(f"MODEL_ANSWER and MODEL_JUDGE are the same model ({a.model}); Chapter 3 requires different models.")
+    return a, j
+
+
+def max_cost() -> float:
+    return float(os.environ.get("EXPERIMENT_MAX_COST_USD", "20"))

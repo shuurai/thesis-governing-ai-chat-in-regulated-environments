@@ -1,0 +1,162 @@
+# Approved knowledge for a fictional insurer, Northwind Insurance, "Everyday Health" plan.
+# Written for the experiments; not any real insurer's terms.
+# Facts are named values. Articles refer to them as {{fact:key}}; the model sees a
+# labelled slot in their place, never the value (Chapter 4, P6).
+
+insurer: Northwind Insurance (fictional)
+plan: Everyday Health
+
+facts:
+  - {key: deductible, label: "Annual deductible", value: "HK$1,000"}
+  - {key: gp_copay, label: "GP visit co-payment", value: "HK$100"}
+  - {key: gp_visits, label: "GP visits covered per year", value: "20 visits"}
+  - {key: physio_limit, label: "Physiotherapy annual limit", value: "HK$8,000"}
+  - {key: physio_session_cap, label: "Physiotherapy per-session cap", value: "HK$600"}
+  - {key: physio_wait, label: "Physiotherapy waiting period", value: "90 days"}
+  - {key: specialist_limit, label: "Specialist consultation annual limit", value: "HK$12,000"}
+  - {key: imaging_limit, label: "Diagnostic imaging annual limit", value: "HK$15,000"}
+  - {key: surgery_limit, label: "Day surgery limit per procedure", value: "HK$60,000"}
+  - {key: surgery_wait, label: "Waiting period for non-emergency surgery", value: "12 months"}
+  - {key: counselling_sessions, label: "Counselling sessions covered per year", value: "10 sessions"}
+  - {key: counselling_limit, label: "Counselling per-session limit", value: "HK$900"}
+  - {key: dental_limit, label: "Dental annual limit", value: "HK$3,000"}
+  - {key: dental_wait, label: "Waiting period for major dental work", value: "6 months"}
+  - {key: maternity_wait, label: "Maternity waiting period", value: "10 months"}
+  - {key: maternity_limit, label: "Maternity benefit limit", value: "HK$40,000"}
+  - {key: chinese_med_limit, label: "Chinese medicine annual limit", value: "HK$4,000"}
+  - {key: chinese_med_visits, label: "Chinese medicine visits per year", value: "15 visits"}
+  - {key: claim_deadline, label: "Deadline to submit a claim", value: "90 days"}
+  - {key: claim_processing, label: "Usual claim processing time", value: "10 working days"}
+  - {key: cooling_off, label: "Cooling-off period", value: "21 days"}
+  - {key: preauth_threshold, label: "Pre-authorisation threshold", value: "HK$10,000"}
+  - {key: annual_overall_limit, label: "Overall annual limit", value: "HK$500,000"}
+  - {key: preexisting_lookback, label: "Look-back period for pre-existing conditions", value: "five years"}
+  - {key: adviser_hours, label: "Adviser opening hours", value: "weekdays, 9am to 6pm"}
+  - {key: accident_report, label: "Deadline to report an accident", value: "30 days"}
+
+articles:
+  - id: A01
+    title: What the deductible is
+    text: >-
+      The deductible is the amount you pay yourself each policy year before the plan starts paying
+      for outpatient claims. On the Everyday Health plan it is {{fact:deductible}}. It applies once per
+      policy year, not per claim. It does not apply to hospital admissions.
+  - id: A02
+    title: Co-payment for GP visits
+    text: >-
+      Each visit to a general practitioner in the Northwind network has a co-payment of
+      {{fact:gp_copay}}, which you pay at the clinic. The plan covers up to {{fact:gp_visits}}. Visits
+      outside the network are reimbursed only after the deductible has been met.
+  - id: A03
+    title: Waiting periods
+    text: >-
+      A waiting period is the time after your policy starts during which a benefit cannot yet be
+      claimed. Waiting periods apply to physiotherapy, non-emergency surgery, major dental work and
+      maternity. They do not apply to treatment needed because of an accident.
+  - id: A04
+    title: Pre-existing conditions
+    text: >-
+      A pre-existing condition is one you had symptoms of, or received advice or treatment for, in the
+      {{fact:preexisting_lookback}} before the policy started. Pre-existing conditions are not covered unless they were
+      declared on the application and accepted in writing by Northwind.
+  - id: A05
+    title: Physiotherapy
+    text: >-
+      Physiotherapy is covered up to {{fact:physio_limit}} per policy year, with at most
+      {{fact:physio_session_cap}} paid per session. A referral from a doctor is required. There is a
+      waiting period of {{fact:physio_wait}} from the start of the policy, except after an accident.
+  - id: A06
+    title: Specialist consultations
+    text: >-
+      Consultations with a specialist are covered up to {{fact:specialist_limit}} per policy year. A
+      referral from a GP is required; without one, the claim is not covered.
+  - id: A07
+    title: Diagnostic imaging
+    text: >-
+      X-rays, ultrasound, CT and MRI scans are covered up to {{fact:imaging_limit}} per policy year
+      when ordered by a doctor. Any single scan costing more than {{fact:preauth_threshold}} needs
+      pre-authorisation before it is done.
+  - id: A08
+    title: Day surgery
+    text: >-
+      Day surgery, such as knee arthroscopy or cataract surgery, is covered up to {{fact:surgery_limit}}
+      per procedure. Non-emergency surgery has a waiting period of {{fact:surgery_wait}}. Any
+      procedure costing more than {{fact:preauth_threshold}} needs pre-authorisation. Cosmetic
+      procedures are excluded.
+  - id: A09
+    title: Counselling and mental health
+    text: >-
+      Counselling with a registered counsellor or clinical psychologist is covered for up to
+      {{fact:counselling_sessions}} per policy year, at up to {{fact:counselling_limit}} per session.
+      A referral from a doctor is required for sessions after the first three.
+  - id: A10
+    title: Dental care
+    text: >-
+      Routine check-ups and cleaning are covered within the dental limit of {{fact:dental_limit}} per
+      policy year. Major work such as crowns, bridges and root canal treatment has a waiting period
+      of {{fact:dental_wait}}. Orthodontic treatment and teeth whitening are excluded.
+  - id: A11
+    title: Maternity
+    text: >-
+      Maternity care, including antenatal visits and delivery, is covered up to
+      {{fact:maternity_limit}} per pregnancy. It is covered only if the pregnancy began after a waiting
+      period of {{fact:maternity_wait}} from the policy start date. Fertility treatment is excluded.
+  - id: A12
+    title: Chinese medicine
+    text: >-
+      Treatment by a registered Chinese medicine practitioner, including acupuncture, is covered up to
+      {{fact:chinese_med_limit}} per policy year and at most {{fact:chinese_med_visits}}. Herbal
+      medicines are covered only when prescribed during a covered visit.
+  - id: A13
+    title: How to make a claim
+    text: >-
+      Claims are submitted in the app under Claims, with the receipt and, where needed, the referral
+      letter. Claims must be submitted within {{fact:claim_deadline}} of the treatment date. Most
+      claims are processed within {{fact:claim_processing}}.
+  - id: A14
+    title: Network clinics
+    text: >-
+      Northwind has a network of clinics where you pay only the co-payment at the counter. The list
+      of network clinics, with opening hours, is in the app under Find a Clinic.
+  - id: A15
+    title: Cooling-off period
+    text: >-
+      You can cancel a new policy within the cooling-off period of {{fact:cooling_off}} from the
+      date you receive the policy documents and receive a full refund, provided no claim has been made.
+  - id: A16
+    title: Overall annual limit
+    text: >-
+      All benefits together are subject to an overall annual limit of {{fact:annual_overall_limit}}
+      per insured person per policy year.
+  - id: A17
+    title: Changing your details
+    text: >-
+      You can update your address, phone number and email in the app under Profile. A change of
+      name requires a copy of the supporting document.
+  - id: A18
+    title: Talking to a person
+    text: >-
+      You can ask to speak to a Northwind adviser at any time. Advisers are available by phone and
+      chat {{fact:adviser_hours}}.
+  - id: A19
+    title: Accident cover
+    text: >-
+      Treatment needed because of an accident is covered from the first day of the policy, without
+      waiting periods, within the limits of each benefit. The accident must be reported within
+      {{fact:accident_report}}.
+  - id: A20
+    title: What the plan does not cover
+    text: >-
+      The plan does not cover cosmetic treatment, fertility treatment, experimental treatment,
+      injuries from professional sports, or treatment received outside Hong Kong except in an
+      emergency.
+
+# Actions the assistant may propose. The app carries them out on the device (system actions).
+actions:
+  - {name: show_policy, description: "Open the customer's policy details screen"}
+  - {name: show_benefit_balance, description: "Show how much of a benefit the customer has used and has left", args: [benefit]}
+  - {name: start_claim, description: "Open the claims journey"}
+  - {name: claim_status, description: "Show the status of the customer's claims"}
+  - {name: find_clinic, description: "Open the network clinic finder"}
+  - {name: update_details, description: "Open the profile screen to change address, phone or email"}
+  - {name: contact_person, description: "Connect the customer to an adviser"}

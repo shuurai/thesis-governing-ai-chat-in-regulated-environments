@@ -2,6 +2,14 @@
 
 Newest first. One entry per milestone or notable decision.
 
+## 2026-12-10 — Experiment code built; operational details fixed before any run
+
+- Shared code in `experiments/common/` (identifiers with check digits, rule layer, NER runner, knowledge base and deterministic gate, judge, model client with cache and budget guard, manifests, statistics), the data generator, and a runner and analysis script for each experiment, all tested offline with an offline stand-in for the models.
+- Fictional insurer: Northwind Insurance, *Everyday Health* plan, 20 articles and 26 named facts (`experiments/data/knowledge.yaml`); 30 question topics across the three tiers (`topics.yaml`); eight Experiment B scenarios (`b-facts.yaml`).
+- Decisions D7–D10 recorded in the plan. D7 clarifies how H2 is read for health details: Table 5.1 keeps conditions and treatments in place, so they are scored as over-redaction, not as missed identifiers. Added to Chapter 3.
+- Open for the author: H1's token criterion is measured on total prompt tokens as written; with the knowledge passages in every call, this may be hard to meet for conversations of about thirty messages. Context-only tokens are reported alongside.
+- No experiment has been run; no model has been called.
+
 ## 2026-12-10 — Decisions fixed before any experiment
 
 - Ground truth for Experiment C fixed in Chapter 3: one seeded-fault copy of every generated answer (five fault types), plus the author's review of 100 unaltered answers; coverage on unaltered answers, risk on the equal mix, reported as risk under a stress mix. H3 pass criteria unchanged.

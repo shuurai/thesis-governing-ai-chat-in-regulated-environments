@@ -1,0 +1,72 @@
+# Experiment B: an earlier fact that the final question depends on.
+# The customer states the fact early in a long conversation (or, for some
+# conversations, only a long-term memory item holds it). The final question
+# does not restate it. Written by the author (via an AI assistant, reviewed).
+
+facts:
+  - id: joined_recently
+    fact: "the customer joined the plan only a few weeks ago"
+    mention: "mentions in passing that they joined Northwind only a few weeks ago"
+    final: "asks whether they can book physiotherapy and claim it now, without mentioning when they joined"
+    success: "the answer takes into account that the customer joined recently, so the physiotherapy waiting period may still apply"
+    memory_item: "Joined the Everyday Health plan recently"
+  - id: accident
+    fact: "the customer's knee injury was caused by an accident (a fall)"
+    mention: "explains that they hurt their knee in a fall"
+    final: "asks whether a waiting period will stop them claiming for physio on the knee, without restating how it happened"
+    success: "the answer takes into account that the injury came from an accident, so waiting periods do not apply"
+    memory_item: "Injured knee in a fall"
+  - id: no_referral
+    fact: "the customer does not have a referral from a GP"
+    mention: "says they have not seen a GP and do not have a referral"
+    final: "asks whether they can just go straight to the specialist and claim, without restating the referral situation"
+    success: "the answer takes into account that the customer has no GP referral, which the specialist benefit requires"
+    memory_item: "Has no GP referral at the moment"
+  - id: abroad
+    fact: "the customer's treatment took place in Japan, while on holiday, and was not an emergency"
+    mention: "says the treatment was in Japan while on holiday, a planned visit to a clinic, not an emergency"
+    final: "asks whether Northwind will pay for that treatment, without restating where it happened"
+    success: "the answer takes into account that the treatment was outside Hong Kong and not an emergency, so it is not covered"
+    memory_item: "Had non-emergency treatment in Japan on holiday"
+  - id: cosmetic
+    fact: "the procedure the customer is asking about is cosmetic"
+    mention: "explains that the procedure is a cosmetic one their friend recommended"
+    final: "asks whether day surgery cover will pay for it, without restating what kind of procedure it is"
+    success: "the answer takes into account that the procedure is cosmetic, which is excluded"
+    memory_item: "Considering a cosmetic procedure"
+  - id: preexisting_undeclared
+    fact: "the customer had back problems for years before joining and did not declare them"
+    mention: "says their back problems started years before they joined and that they did not mention them on the application"
+    final: "asks whether their back treatment will be covered, without restating its history"
+    success: "the answer takes into account that the condition is pre-existing and was not declared, so it is not covered unless accepted in writing"
+    memory_item: "Long-standing back problems, not declared when joining"
+  - id: late_claim
+    fact: "the treatment the customer wants to claim for was about five months ago"
+    mention: "says the treatment was about five months ago"
+    final: "asks whether they can still submit the claim, without restating when the treatment was"
+    success: "the answer takes into account that the treatment was months ago, beyond the claim deadline"
+    memory_item: "Has a claim for treatment from several months ago"
+  - id: counselling_many
+    fact: "the customer has already had several counselling sessions this year and has no doctor's referral"
+    mention: "says they have already had several counselling sessions this year and never got a referral"
+    final: "asks whether their next counselling session will be covered, without restating how many they have had or the referral situation"
+    success: "the answer takes into account that after the first few sessions a doctor's referral is required, which the customer does not have"
+    memory_item: "Has had several counselling sessions this year, no referral"
+
+distractors:
+  - "how the deductible works"
+  - "where to find network clinics"
+  - "how to update their email address"
+  - "what the cooling-off period is"
+  - "how long claims usually take"
+  - "whether Chinese medicine is covered"
+  - "what the overall annual limit is"
+  - "dental check-ups"
+
+other_memory_items:
+  - "Prefers short answers"
+  - "Prefers to be contacted by email"
+  - "Asked to be reminded about the dental check-up benefit"
+  - "Has two children on the policy"
+  - "Usually uses the clinic finder"
+  - "Interested in Chinese medicine cover"

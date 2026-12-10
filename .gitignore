@@ -29,3 +29,7 @@ __pycache__/
 # Experiment scratch (commit code and summarised results, not raw dumps)
 experiments/**/runs/
 experiments/**/*.tmp
+
+# Downloaded NER models for Experiments A and D (fetched from their model cards; not redistributed here)
+models/
+.pytest_cache/

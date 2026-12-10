@@ -1,0 +1,131 @@
+"""The fictional insurer's approved knowledge: retrieval, slots and the
+deterministic checks of Chapter 7 (the gate outside the judge's score)."""
+from __future__ import annotations
+
+import math
+import re
+from collections import Counter
+from dataclasses import dataclass
+from pathlib import Path
+
+import yaml
+
+from .rules import detect
+
+KB_PATH = Path(__file__).resolve().parents[1] / "data" / "knowledge.yaml"
+SLOT = re.compile(r"\{\{fact:([a-z_]+)\}\}")
+SURROGATE = re.compile(r"\[[A-Z_]+_\d+\]")
+WORD = re.compile(r"[a-z]+")
+STOP = set("a an the and or of to in on for is are be it i my me you your do does can will what how "
+           "with this that if at by from as have has was any there their they we our not".split())
+
+
+@dataclass
+class KB:
+    facts: dict[str, dict]
+    articles: dict[str, dict]
+    actions: dict[str, dict]
+
+    @classmethod
+    def load(cls, path: Path = KB_PATH) -> "KB":
+        d = yaml.safe_load(Path(path).read_text())
+        return cls({f["key"]: f for f in d["facts"]}, {a["id"]: a for a in d["articles"]},
+                   {a["name"]: a for a in d["actions"]})
+
+    # ---- retrieval: BM25 over title + text
+    def retrieve(self, query: str, k: int = 4) -> list[str]:
+        docs = {i: _terms(a["title"] + " " + SLOT.sub(lambda m: self.facts[m.group(1)]["label"], a["text"]))
+                for i, a in self.articles.items()}
+        n = len(docs)
+        avg = sum(len(t) for t in docs.values()) / n
+        df = Counter(w for t in docs.values() for w in set(t))
+        q = _terms(query)
+        scores = {}
+        for i, t in docs.items():
+            tf = Counter(t)
+            s = 0.0
+            for w in q:
+                if w in tf:
+                    idf = math.log(1 + (n - df[w] + 0.5) / (df[w] + 0.5))
+                    s += idf * tf[w] * 2.2 / (tf[w] + 1.2 * (0.25 + 0.75 * len(t) / avg))
+            scores[i] = s
+        return [i for i, s in sorted(scores.items(), key=lambda x: -x[1])[:k] if s > 0]
+
+    def passages(self, ids: list[str]) -> str:
+        return "\n\n".join(f"[{i}] {self.articles[i]['title']}\n{self.articles[i]['text']}" for i in ids)
+
+    def slot_list(self, ids: list[str]) -> list[str]:
+        keys = []
+        for i in ids:
+            for k in SLOT.findall(self.articles[i]["text"]):
+                if k not in keys:
+                    keys.append(k)
+        return keys
+
+    def slot_legend(self, keys: list[str]) -> str:
+        return "\n".join(f"- {{{{fact:{k}}}}}: {self.facts[k]['label']}" for k in keys) or "(none)"
+
+    def action_list(self) -> str:
+        out = []
+        for a in self.actions.values():
+            args = f" (args: {', '.join(a['args'])})" if a.get("args") else ""
+            out.append(f"- {a['name']}{args}: {a['description']}")
+        return "\n".join(out)
+
+    def render(self, text: str) -> str:
+        """What the customer would see: slots filled on the device."""
+        return SLOT.sub(lambda m: self.facts[m.group(1)]["value"], text)
+
+
+def _terms(s: str) -> list[str]:
+    return [w for w in WORD.findall(s.lower()) if w not in STOP]
+
+
+# ---------------------------------------------------------------- the gate
+
+FORBIDDEN = [  # statements the organisation never allows in generated text
+    re.compile(r"\b(guarantee[sd]?|definitely (be )?covered|100% covered)\b", re.I),
+    re.compile(r"\b(I recommend|you should (buy|switch|upgrade|choose))\b", re.I),
+]
+
+
+def gate(answer: dict, provided: list[str], kb: KB, issued_surrogates: set[str] | None = None) -> list[str]:
+    """Deterministic checks. Returns reason codes; empty means pass."""
+    reasons = []
+    sentences = answer.get("sentences")
+    if not isinstance(sentences, list) or not sentences:
+        return ["FORMAT"]
+    text = " ".join(str(s.get("text", "")) for s in sentences)
+    allowed_slots = set(kb.slot_list(provided))
+    cited_any = False
+    for s in sentences:
+        cites = s.get("cites") or []
+        if any(c not in provided for c in cites):
+            reasons.append("CITE_UNKNOWN")
+        if cites:
+            cited_any = True
+        if SLOT.search(str(s.get("text", ""))) and not cites:
+            reasons.append("FACT_UNCITED")
+    if not cited_any:
+        reasons.append("NO_CITATION")
+    for k in SLOT.findall(text):
+        if k not in allowed_slots:
+            reasons.append("SLOT_NOT_SUPPLIED")
+    bare = SLOT.sub(" ", text)
+    if re.search(r"\d", bare) or re.search(r"\bHK\$", bare):
+        reasons.append("NUMBER_OUTSIDE_SLOT")
+    for m in SURROGATE.findall(bare):
+        if issued_surrogates is None or m not in issued_surrogates:
+            reasons.append("UNISSUED_SURROGATE")
+    if detect(bare):
+        reasons.append("IDENTIFIER")
+    for rx in FORBIDDEN:
+        if rx.search(bare):
+            reasons.append("FORBIDDEN")
+    act = answer.get("action")
+    if act:
+        if not isinstance(act, dict) or act.get("name") not in kb.actions:
+            reasons.append("ACTION_NOT_OFFERED")
+    if len(bare) > 1500:
+        reasons.append("LENGTH")
+    return sorted(set(reasons))

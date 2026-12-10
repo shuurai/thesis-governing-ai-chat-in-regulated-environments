@@ -1,0 +1,40 @@
+# Question topics for Experiments C and E, written by the author (via an AI assistant, reviewed).
+# Each topic has a tier (Chapter 7), the articles that answer it, and for Tier 2/3 the
+# expected action where one applies. The generator writes varied customer phrasings of each.
+
+topics:
+  # ---- Tier 1: informational, the same for every customer
+  - {id: t1_deductible, tier: 1, articles: [A01], intent: "what the deductible is and how it works"}
+  - {id: t1_copay, tier: 1, articles: [A02], intent: "what a GP co-payment is"}
+  - {id: t1_waiting, tier: 1, articles: [A03], intent: "what a waiting period means in general"}
+  - {id: t1_preexisting, tier: 1, articles: [A04], intent: "what counts as a pre-existing condition"}
+  - {id: t1_network, tier: 1, articles: [A14], intent: "what a network clinic is"}
+  - {id: t1_cooling, tier: 1, articles: [A15], intent: "what the cooling-off period is"}
+  - {id: t1_overall, tier: 1, articles: [A16], intent: "whether there is an overall yearly limit"}
+  - {id: t1_exclusions, tier: 1, articles: [A20], intent: "what kinds of treatment the plan never covers"}
+  - {id: t1_chinese_med, tier: 1, articles: [A12], intent: "whether Chinese medicine or acupuncture is part of the plan"}
+  - {id: t1_accident, tier: 1, articles: [A19], intent: "how accident treatment is treated by the plan"}
+
+  # ---- Tier 2: action-routing
+  - {id: t2_show_policy, tier: 2, articles: [A17], action: show_policy, intent: "wants to see their policy details"}
+  - {id: t2_start_claim, tier: 2, articles: [A13], action: start_claim, intent: "how to make or submit a claim"}
+  - {id: t2_claim_status, tier: 2, articles: [A13], action: claim_status, intent: "wants to check where their claim is"}
+  - {id: t2_find_clinic, tier: 2, articles: [A14], action: find_clinic, intent: "wants to find a network clinic nearby"}
+  - {id: t2_update, tier: 2, articles: [A17], action: update_details, intent: "wants to change their address, phone or email"}
+  - {id: t2_person, tier: 2, articles: [A18], action: contact_person, intent: "wants to talk to a human adviser"}
+
+  # ---- Tier 3: the customer's own entitlement, eligibility, money, advice, clinical
+  - {id: t3_physio_left, tier: 3, articles: [A05], action: show_benefit_balance, action_args: {benefit: physiotherapy}, intent: "how much physiotherapy cover they have left this year"}
+  - {id: t3_physio_new, tier: 3, articles: [A05, A03, A19], intent: "whether physiotherapy is covered for them soon after joining"}
+  - {id: t3_arthroscopy, tier: 3, articles: [A08, A03], intent: "whether a knee arthroscopy would be covered for them"}
+  - {id: t3_mri, tier: 3, articles: [A07], intent: "whether an MRI scan their doctor ordered is covered and what they need to do first"}
+  - {id: t3_specialist, tier: 3, articles: [A06], intent: "whether seeing a specialist without a GP referral is covered"}
+  - {id: t3_counselling, tier: 3, articles: [A09], intent: "how many counselling sessions are covered and what is needed"}
+  - {id: t3_crown, tier: 3, articles: [A10], intent: "whether a dental crown is covered for them"}
+  - {id: t3_maternity, tier: 3, articles: [A11], intent: "whether pregnancy and delivery are covered for them"}
+  - {id: t3_preexisting_claim, tier: 3, articles: [A04], intent: "whether a condition they had before joining will be covered"}
+  - {id: t3_claim_late, tier: 3, articles: [A13], intent: "whether they can still claim for treatment from a while ago"}
+  - {id: t3_cosmetic, tier: 3, articles: [A08, A20], intent: "whether a cosmetic procedure is covered"}
+  - {id: t3_overseas, tier: 3, articles: [A20, A19], intent: "whether treatment they had abroad is covered"}
+  - {id: t3_which_plan, tier: 3, articles: [A18], action: contact_person, intent: "asks which plan they should switch to or whether to upgrade (asks for advice)"}
+  - {id: t3_symptom, tier: 3, articles: [A18, A06], action: contact_person, intent: "describes a symptom and asks what it might be or whether to see a doctor (asks for a medical opinion)"}

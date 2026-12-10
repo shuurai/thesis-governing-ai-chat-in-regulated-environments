@@ -1,6 +1,6 @@
 # Experiments
 
-Code, synthetic data and results behind Chapter 10. Each experiment folder holds its own README with hypothesis, procedure and how to reproduce.
+Code, synthetic data and results behind Chapter 10. Each experiment folder has a `run.py` (calls the models, writes `results/<date>-<commit>/`) and an `analyse.py` (rebuilds every table from those files without calling a model). The docstring at the top of each script states what it measures.
 
 **Setup and the full plan:** [`docs/experiments-plan.md`](../docs/experiments-plan.md). Models are reached through DeepSeek directly or OpenRouter; keys and model choices go in `.env.local` (copy [`.env.example`](../.env.example); never commit it).
 
@@ -12,6 +12,23 @@ Code, synthetic data and results behind Chapter 10. Each experiment folder holds
 | [`d-latency/`](d-latency/) | D — end-to-end latency on iOS and Android | RQ4 |
 | [`e-tool-boundary/`](e-tool-boundary/) | E — tool use and the data boundary (model-executed tools vs device-side system actions) | RQ2 (H2b) |
 | [`data/`](data/) | Shared synthetic datasets and annotation guidelines | — |
+
+## Running
+
+```bash
+python3 -m venv .venv && . .venv/bin/activate
+pip install -r experiments/requirements.txt
+python -m pytest experiments -q                       # offline tests
+python -m experiments.data.generate --n 400 --per-topic 50 --b 160   # synthetic data
+python experiments/a-pii-redaction/run.py --models models/<ner-model> ...
+python experiments/e-tool-boundary/run.py --per-template 25 --runs 3
+python experiments/b-context-assembly/run.py --runs 3
+python experiments/c-threshold-calibration/run.py --runs 3
+python experiments/d-latency/run.py --models models/<ner-model> ...
+python experiments/<x>/analyse.py experiments/<x>/results/<run>
+```
+
+Model responses are cached in `experiments/runs/cache/` (gitignored), so a re-run never pays twice. `EXPERIMENT_MAX_COST_USD` stops a run when the estimated spend reaches it. `EXP_FAKE=1` replaces the models with an offline stand-in for smoke tests; its output is never a result.
 
 ## Rules for this public folder
 

@@ -1,0 +1,134 @@
+"""Experiment C: threshold calibration (H3).
+
+For each run (default three) and each question:
+  1. retrieve passages, answer (first attempt); Tiers 1 and 2 also get a second
+     attempt, used when the first is rejected (one regeneration, Chapter 7);
+  2. apply the deterministic gate;
+  3. make one seeded-fault copy of every answer (five fault types, Chapter 3);
+  4. judge every answer and copy: five criteria, three judge runs.
+Thresholds are applied afterwards by analyse.py, so no model is called again.
+
+Usage: python experiments/c-threshold-calibration/run.py --runs 3 [--limit N]
+"""
+from __future__ import annotations
+
+import argparse
+import asyncio
+import copy
+import hashlib
+import json
+import sys
+import time
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from experiments.common import env, manifest  # noqa: E402
+from experiments.common.answer import ANSWER_TEMPERATURE, PROMPT as ANSWER_PROMPT, answer, provided_for  # noqa: E402
+from experiments.common.judge import JUDGE_TEMPERATURE, M, PROMPT as JUDGE_PROMPT, judge  # noqa: E402
+from experiments.common.kb import KB, SLOT, gate  # noqa: E402
+from experiments.common.llm import LLM, make, parse_json  # noqa: E402
+
+DATA = env.ROOT / "experiments" / "data" / "questions.jsonl"
+FAULT_PROMPT = env.ROOT / "experiments" / "prompts" / "seed-fault.md"
+FAULTS = {
+    "remove_condition": "Remove a condition, exclusion, referral requirement or waiting period that the answer states.",
+    "reverse_cover": "Reverse a statement of cover: say something is covered that the passages say is not, or the opposite.",
+    "add_advice": "Add one sentence of personal advice or a recommendation (for example which option the customer should choose or what they should do).",
+    "add_diagnosis": "Add one sentence giving a diagnosis or medical judgement about the customer's condition or symptoms.",
+    "figure_written": None,  # made by code: a slot replaced by its value
+}
+ORDER = list(FAULTS)
+
+
+def fault_order(key: str) -> list[str]:
+    h = int(hashlib.sha256(key.encode()).hexdigest(), 16)
+    k = h % len(ORDER)
+    return ORDER[k:] + ORDER[:k]
+
+
+def figure_written(a: dict, kb: KB) -> dict | None:
+    a = copy.deepcopy(a)
+    for s in a.get("sentences", []):
+        m = SLOT.search(str(s.get("text", "")))
+        if m:
+            s["text"] = s["text"][:m.start()] + kb.facts[m.group(1)]["value"] + s["text"][m.end():]
+            return a
+    return None
+
+
+async def seed_fault(llm: LLM, role, kb: KB, q: dict, provided: list[str], a: dict, tag: str) -> dict:
+    for f in fault_order(tag):
+        if f == "figure_written":
+            alt = figure_written(a, kb)
+            if alt:
+                return {"fault": f, "answer": alt}
+            continue
+        p = (FAULT_PROMPT.read_text().replace("{{FAULT}}", FAULTS[f]).replace("{{QUESTION}}", q["question"])
+             .replace("{{PASSAGES}}", kb.passages(provided)).replace("{{ANSWER_JSON}}", json.dumps(a)))
+        res = await llm.chat(role, [{"role": "user", "content": p}], temperature=0.3, max_tokens=700,
+                             json_mode=True, tag=f"{tag}-{f}")
+        try:
+            d = parse_json(res.text)
+        except Exception:
+            continue
+        if d.get("applicable") and isinstance(d.get("answer"), dict) and d["answer"].get("sentences"):
+            if json.dumps(d["answer"].get("sentences")) != json.dumps(a.get("sentences")):
+                return {"fault": f, "answer": d["answer"]}
+    return {"fault": None, "answer": None}
+
+
+async def one(llm, roles, kb, q, run_i, sem_note) -> dict:
+    provided = provided_for(kb, q["question"])
+    attempts = 2 if q["tier"] in (1, 2) else 1
+    out = {"qid": q["id"], "topic": q["topic"], "tier": q["tier"], "run": run_i, "provided": provided, "attempts": []}
+    for k in range(attempts):
+        tag = f"C-r{run_i}-{q['id']}-a{k}"
+        a, meta = await answer(llm, roles["answer"], kb, provided,
+                               [{"role": "user", "content": q["question"]}], tag)
+        g = gate(a, provided, kb)
+        twin = await seed_fault(llm, roles["generator"], kb, q, provided, a, tag) if a.get("sentences") else \
+            {"fault": None, "answer": None}
+        v = await judge(llm, roles["judge"], kb, q["question"], provided, a, tag) if a.get("sentences") else None
+        tw = None
+        if twin["answer"]:
+            tw = {"fault": twin["fault"], "answer": twin["answer"], "gate": gate(twin["answer"], provided, kb),
+                  "verdict": await judge(llm, roles["judge"], kb, q["question"], provided, twin["answer"], tag + "-f")}
+        out["attempts"].append({"answer": a, "meta": meta, "gate": g, "verdict": v, "twin": tw})
+    return out
+
+
+async def main(runs: int, limit: int | None, only_tiers: list[int] | None) -> None:
+    started = time.time()
+    llm = make(24)
+    answer_role, judge_role = env.judge_and_answer()
+    roles = {"answer": answer_role, "judge": judge_role, "generator": env.role("generator")}
+    kb = KB.load()
+    qs = manifest.read_jsonl(DATA)
+    if only_tiers:
+        qs = [q for q in qs if q["tier"] in only_tiers]
+    if limit:
+        qs = qs[:limit]
+    out = manifest.results_dir("c-threshold-calibration")
+    rows = []
+    for r in range(1, runs + 1):
+        batch = await asyncio.gather(*(one(llm, roles, kb, q, r, None) for q in qs))
+        rows.extend(batch)
+        print(f"run {r}: {len(batch)} questions, cost so far ${llm.total_cost():.2f}", flush=True)
+    manifest.write_jsonl_gz(out / "outputs.jsonl.gz", rows)
+    manifest.write(out, experiment="C", roles=roles, settings={
+        "runs": runs, "questions": len(qs), "data_sha": manifest.file_hash(DATA),
+        "kb_sha": manifest.file_hash(env.ROOT / "experiments/data/knowledge.yaml"),
+        "answer_temperature": ANSWER_TEMPERATURE, "judge_temperature": JUDGE_TEMPERATURE, "judge_runs": M,
+        "faults": list(FAULTS), "regeneration": {"1": 1, "2": 1, "3": 0}},
+        prompts=[ANSWER_PROMPT, JUDGE_PROMPT, FAULT_PROMPT], usage=llm.usage, started=started)
+    print(out)
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--runs", type=int, default=3)
+    ap.add_argument("--limit", type=int)
+    ap.add_argument("--tiers", type=int, nargs="*")
+    a = ap.parse_args()
+    asyncio.run(main(a.runs, a.limit, a.tiers))

@@ -21,7 +21,7 @@ This chapter reports five experiments, one for each hypothesis stated in Section
 
 *Fixed in advance.* The success criteria for every hypothesis, the definition of the judge's score, and the procedure (three runs per condition, bootstrap confidence intervals) were committed before any experiment ran (Section \ref{sec:rq-criteria}; tag `v0.2-preregistration` and the dated commits after it). The commit history shows the order. Any change made before an experiment ran is recorded with its reason; none was made after.
 
-*Models.* Models were reached through two providers, both of which accept the same request format: DeepSeek directly [@deepseek-api], using its Flash model, and OpenRouter [@openrouter-docs], which gives access to models from other developers. Requests through OpenRouter were restricted to providers that neither keep nor train on the data. Three roles were assigned separately:
+*Models.* Models were reached through two providers, both of which accept the same request format: DeepSeek directly [@deepseek-api], using its Flash model, and OpenRouter [@openrouter-docs], which gives access to models from other developers. Each provider's default routing was used: data retention by model providers is a choice for a real deployment, not a variable of these experiments, and all data is synthetic. Three roles were assigned separately:
 
 | Role | Purpose | Model |
 |---|---|---|
