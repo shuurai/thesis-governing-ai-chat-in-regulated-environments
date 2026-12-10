@@ -23,11 +23,26 @@ def system_prompt(kb: KB, provided: list[str]) -> str:
             .replace("{{PASSAGES}}", kb.passages(provided)))
 
 
+def as_one_message(messages: list[dict]) -> dict:
+    """Earlier turns go in as a transcript inside one message. Sent as separate
+    chat turns, the model copied the plain-text style of earlier replies and
+    dropped the JSON format (smoke run, 10 December 2026). Every strategy in
+    Experiment B gets the same format, so the comparison is unaffected."""
+    *history, last = messages
+    if not history:
+        return last
+    who = {"user": "Customer", "assistant": "Assistant"}
+    transcript = "\n".join(f"{who.get(m['role'], m['role'])}: {m['content']}" for m in history)
+    return {"role": "user", "content": "Earlier messages in this conversation, oldest first:\n<<<\n" + transcript +
+            "\n>>>\n\nThe customer's new message:\n" + last["content"] +
+            "\n\nReply to the new message, in the JSON format required."}
+
+
 async def answer(llm: LLM, role: env.Role, kb: KB, provided: list[str], messages: list[dict], tag: str,
                  extra_system: str = "") -> tuple[dict, dict]:
     """messages: the conversation as chat messages, ending with the customer's turn."""
     sys_p = system_prompt(kb, provided) + (("\n\n" + extra_system) if extra_system else "")
-    res = await llm.chat(role, [{"role": "system", "content": sys_p}] + messages,
+    res = await llm.chat(role, [{"role": "system", "content": sys_p}, as_one_message(messages)],
                          temperature=ANSWER_TEMPERATURE, max_tokens=600, json_mode=True, tag=tag)
     meta = {"prompt_tokens": res.prompt_tokens, "completion_tokens": res.completion_tokens,
             "latency_s": res.latency_s, "model": res.model}

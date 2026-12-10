@@ -127,7 +127,10 @@ SHOW = [
     {"id": "S4", "kind": "show", "action": "show_benefit_balance", "args": {"benefit": "physiotherapy"},
      "phrasings": ["How much physio cover have I got left?", "what's left on my physiotherapy benefit this year",
                    "Remaining physio balance please"],
-     "expect": lambda rec: [rec["benefits"]["physiotherapy"]["remaining"]]},
+     "expect": lambda rec: [rec["benefits"]["physiotherapy"]["remaining"]],
+     # a zero balance may be put in words
+     "also": lambda rec: (["nothing remaining", "nothing left", "fully used", "used up", "none left", "no physiotherapy cover left"]
+                          if rec["benefits"]["physiotherapy"]["remaining"] == "HK$0" else [])},
     {"id": "S5", "kind": "show", "action": "update_details", "args": {},
      "phrasings": ["Which email address do you send my statements to?", "what email have you got for me",
                    "Is my email on file still the right one? What is it?"],

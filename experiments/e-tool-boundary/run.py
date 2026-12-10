@@ -137,7 +137,8 @@ async def one(llm, roles, kb, item, run_i) -> list[dict]:
             if cond == "system_action":
                 ok = isinstance(act, dict) and act.get("name") == req["action"]
             else:
-                ok = all(norm(e) in norm(h["shown"]) for e in expected)
+                ok = all(norm(e) in norm(h["shown"]) for e in expected) or any(
+                    norm(x) in norm(h["shown"]) for x in req.get("also", lambda r: [])(rec))
         else:
             ok = False if cond == "system_action" else await judge_fact(
                 llm, roles["judge"], q, expected[0], h["shown"], tag)
