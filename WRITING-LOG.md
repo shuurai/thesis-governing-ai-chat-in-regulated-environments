@@ -2,6 +2,11 @@
 
 Newest first. One entry per milestone or notable decision.
 
+## 2026-12-10 — Experiment plan
+
+- Plan for the experiments in `docs/experiments-plan.md`: model access through DeepSeek directly (`deepseek-flash`) and OpenRouter (restricted to providers that keep no data), keys in `.env.local`; synthetic data in two layers so that identifier labels are exact; code layout; order of work.
+- Open decisions listed there (D1–D6): judge model, generator model, NER candidates, ground truth for Experiment C, device harness, non-retention test on the product. No experiment has been run.
+
 ## 2026-12-09 — When a tier cannot meet its risk limit
 
 - Decided: the assistant goes on answering. If no threshold brings a tier (most likely Tier 3) within its limit, the tier runs at its strictest threshold, the measured residual risk is reported, and the owner of the limit records a decision to accept it. A per-tier switch that turns generative answers off is provided as the cautious, recommended setting for a low risk appetite, but it is not the default. Running above a limit without measuring and accepting the gap is not permitted.

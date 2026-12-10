@@ -2,6 +2,8 @@
 
 Code, synthetic data and results behind Chapter 10. Each experiment folder holds its own README with hypothesis, procedure and how to reproduce.
 
+**Setup and the full plan:** [`docs/experiments-plan.md`](../docs/experiments-plan.md). Models are reached through DeepSeek directly or OpenRouter; keys and model choices go in `.env.local` (copy [`.env.example`](../.env.example); never commit it).
+
 | Folder | Experiment | Research question |
 |---|---|---|
 | [`a-pii-redaction/`](a-pii-redaction/) | A — PII redaction effectiveness (regex vs. hybrid regex + on-device NER) | RQ2 |

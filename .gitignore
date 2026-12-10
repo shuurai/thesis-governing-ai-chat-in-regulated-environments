@@ -6,6 +6,11 @@ release/
 # Local-only list of terms that must never appear in this public repo
 .private-terms
 
+# Secrets for the experiments (API keys). Copy .env.example to .env.local.
+.env
+.env.local
+.env.*.local
+
 # LaTeX leftovers
 *.aux
 *.log
