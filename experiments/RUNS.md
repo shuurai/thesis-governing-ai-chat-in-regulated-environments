@@ -8,3 +8,6 @@
 | 2026-12-10T15:55Z | a-pii-redaction | 6a99b0e | 0 | - | [20261210-155558-6a99b0e](a-pii-redaction/results/20261210-155558-6a99b0e) |
 | 2026-12-10T15:57Z | d-latency | 6a99b0e | 0 | - | [20261210-155715-6a99b0e](d-latency/results/20261210-155715-6a99b0e) |
 | 2026-12-10T16:08Z | a2-data | 1070853 | 0 | - | [data](data) |
+| 2026-12-10T16:11Z | a2-robustness | 236a103 | 0 | - | [20261210-161107-236a103](a2-robustness/results/20261210-161107-236a103) |
+| 2026-12-10T17:15Z | b-context-assembly | 236a103 | 0 | 8.98 | [20261210-161109-236a103](b-context-assembly/results/20261210-161109-236a103) |
+| 2026-12-10T23:01Z | c-threshold-calibration | 236a103 | 0 | 9.73 | [20261210-171554-236a103](c-threshold-calibration/results/20261210-171554-236a103) |

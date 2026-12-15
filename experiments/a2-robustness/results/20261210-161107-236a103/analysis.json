@@ -1,0 +1,63 @@
+{
+  "units": 3696,
+  "freeform_messages": 221,
+  "still_valid_after_typo": {
+    "wrong_digit": {
+      "valid": 0,
+      "n": 313
+    },
+    "transposed": {
+      "valid": 3,
+      "n": 313
+    },
+    "extra_char": {
+      "valid": 61,
+      "n": 313
+    },
+    "dropped_char": {
+      "valid": 13,
+      "n": 313
+    },
+    "loose_separators": {
+      "valid": 268,
+      "n": 276
+    }
+  },
+  "recall_all_labels": {
+    "free-form/free-form/hybrid:newmean-pii-small": 0.98,
+    "free-form/free-form/hybrid:rampart": 0.948,
+    "free-form/free-form/model-only:newmean-pii-small": 0.925,
+    "free-form/free-form/model-only:rampart": 0.414,
+    "free-form/free-form/rules": 0.948,
+    "typos/dropped_char/hybrid:newmean-pii-small": 0.929,
+    "typos/dropped_char/hybrid:rampart": 0.603,
+    "typos/dropped_char/model-only:newmean-pii-small": 0.929,
+    "typos/dropped_char/model-only:rampart": 0.603,
+    "typos/dropped_char/rules": 0.024,
+    "typos/extra_char/hybrid:newmean-pii-small": 0.911,
+    "typos/extra_char/hybrid:rampart": 0.435,
+    "typos/extra_char/model-only:newmean-pii-small": 0.911,
+    "typos/extra_char/model-only:rampart": 0.429,
+    "typos/extra_char/rules": 0.009,
+    "typos/loose_separators/hybrid:newmean-pii-small": 0.953,
+    "typos/loose_separators/hybrid:rampart": 0.885,
+    "typos/loose_separators/model-only:newmean-pii-small": 0.881,
+    "typos/loose_separators/model-only:rampart": 0.727,
+    "typos/loose_separators/rules": 0.684,
+    "typos/none/hybrid:newmean-pii-small": 1.0,
+    "typos/none/hybrid:rampart": 1.0,
+    "typos/none/model-only:newmean-pii-small": 0.946,
+    "typos/none/model-only:rampart": 0.609,
+    "typos/none/rules": 1.0,
+    "typos/transposed/hybrid:newmean-pii-small": 0.971,
+    "typos/transposed/hybrid:rampart": 0.748,
+    "typos/transposed/model-only:newmean-pii-small": 0.942,
+    "typos/transposed/model-only:rampart": 0.603,
+    "typos/transposed/rules": 0.386,
+    "typos/wrong_digit/hybrid:newmean-pii-small": 0.969,
+    "typos/wrong_digit/hybrid:rampart": 0.748,
+    "typos/wrong_digit/model-only:newmean-pii-small": 0.94,
+    "typos/wrong_digit/model-only:rampart": 0.603,
+    "typos/wrong_digit/rules": 0.397
+  }
+}

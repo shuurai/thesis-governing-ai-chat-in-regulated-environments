@@ -1,0 +1,84 @@
+# b  2026-12-10T16:11:08Z  commit 236a103
+# /Users/fdi777/Workspace/cv/ai-governance/thesis-governing-ai-chat-in-regulated-environments/.venv/bin/python experiments/b-context-assembly/run.py --runs 3
+new run 20261210-161109-236a103
+conversations x runs: 450 in all, 0 already done, 450 to do
+  50/450 done this session; estimated cost this session $7.14
+  100/450 done this session; estimated cost this session $7.92
+  150/450 done this session; estimated cost this session $8.26
+  200/450 done this session; estimated cost this session $8.87
+  250/450 done this session; estimated cost this session $8.87
+  300/450 done this session; estimated cost this session $8.88
+  350/450 done this session; estimated cost this session $8.98
+  400/450 done this session; estimated cost this session $8.98
+  450/450 done this session; estimated cost this session $8.98
+/Users/fdi777/Workspace/cv/ai-governance/thesis-governing-ai-chat-in-regulated-environments/experiments/b-context-assembly/results/20261210-161109-236a103
+# exit 0
+# finished 2026-12-10T17:15:53Z
+# analyse-b  2026-12-10T17:15:53Z  commit 236a103
+# /Users/fdi777/Workspace/cv/ai-governance/thesis-governing-ai-chat-in-regulated-environments/.venv/bin/python experiments/b-context-assembly/analyse.py /Users/fdi777/Workspace/cv/ai-governance/thesis-governing-ai-chat-in-regulated-environments/experiments/b-context-assembly/results/20261210-161109-236a103
+{
+  "per_length": {
+    "20": {
+      "facts_minus_full": [
+        0.22000000000000003,
+        0.12,
+        0.31333333333333335
+      ],
+      "facts_minus_recent": [
+        0.18,
+        0.08000000000000002,
+        0.27999999999999997
+      ],
+      "matched_minus_all_items": [
+        0.013333333333333308,
+        -0.06666666666666665,
+        0.09333333333333332
+      ],
+      "token_ratio_facts_to_full": 0.7713907674213467
+    },
+    "40": {
+      "facts_minus_full": [
+        0.1333333333333333,
+        0.033333333333333326,
+        0.23333333333333334
+      ],
+      "facts_minus_recent": [
+        0.31999999999999995,
+        0.22666666666666668,
+        0.4066666666666667
+      ],
+      "matched_minus_all_items": [
+        -0.0733333333333333,
+        -0.16666666666666669,
+        0.020000000000000018
+      ],
+      "token_ratio_facts_to_full": 0.4233327916722064
+    },
+    "80": {
+      "facts_minus_full": [
+        0.08666666666666667,
+        0.0,
+        0.17999999999999994
+      ],
+      "facts_minus_recent": [
+        0.56,
+        0.48000000000000004,
+        0.64
+      ],
+      "matched_minus_all_items": [
+        -0.10666666666666669,
+        -0.19999999999999996,
+        -0.013333333333333308
+      ],
+      "token_ratio_facts_to_full": 0.2151252096044729
+    }
+  },
+  "summary_update_calls_mean": 19.333333333333332,
+  "summary_update_prompt_tokens_mean": 33678.11555555555,
+  "h1_verdict_length": 80,
+  "h1_within_5_of_full": true,
+  "h1_15_above_recent": true,
+  "h1_tokens_at_most_half": true
+}
+# exit 0
+# finished 2026-12-10T17:15:53Z

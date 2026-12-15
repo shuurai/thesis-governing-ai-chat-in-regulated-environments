@@ -1,0 +1,21 @@
+{
+  "runs": 3,
+  "conversations": 150,
+  "limit": null,
+  "data_sha": "c3e090e148de71ab",
+  "window_messages": 10,
+  "budget_tokens": 1500,
+  "summary_chars": 1000,
+  "strategies": [
+    "full",
+    "recent",
+    "facts",
+    "facts_matched",
+    "none"
+  ],
+  "answer_temperature": 0.7,
+  "roles": {
+    "answer": "deepseek:deepseek-flash",
+    "judge": "openrouter:z-ai/glm-5.3-flash"
+  }
+}

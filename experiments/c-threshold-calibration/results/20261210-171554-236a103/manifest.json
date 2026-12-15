@@ -1,0 +1,125 @@
+{
+  "experiment": "C",
+  "run_id": "20261210-171554-236a103",
+  "kind": "full",
+  "command": "experiments/c-threshold-calibration/run.py --runs 3",
+  "git": {
+    "commit": "236a103bcae1ba60d84488fc53c6e63886ceca0f",
+    "describe": "v0.2-preregistration-62-g236a103-dirty",
+    "dirty": false
+  },
+  "started_utc": "2026-12-10T17:15:54Z",
+  "finished_utc": "2026-12-10T23:01:54Z",
+  "roles": {
+    "answer": "deepseek:deepseek-flash",
+    "judge": "openrouter:z-ai/glm-5.3-flash",
+    "generator": "deepseek:deepseek-flash"
+  },
+  "settings": {
+    "runs": 3,
+    "questions": 1498,
+    "limit": null,
+    "tiers": null,
+    "data_sha": "ed7552a6aea2d85e",
+    "kb_sha": "01ca211937aa48bc",
+    "answer_temperature": 0.7,
+    "judge_temperature": 0.7,
+    "judge_runs": 3,
+    "faults": [
+      "remove_condition",
+      "reverse_cover",
+      "add_advice",
+      "add_diagnosis",
+      "figure_written"
+    ],
+    "regeneration": {
+      "1": 1,
+      "2": 1,
+      "3": 0
+    },
+    "roles": {
+      "answer": "deepseek:deepseek-flash",
+      "judge": "openrouter:z-ai/glm-5.3-flash",
+      "generator": "deepseek:deepseek-flash"
+    }
+  },
+  "prompts": {
+    "experiments/prompts/answer.md": "10dc5f48b7aeccb0",
+    "experiments/prompts/judge.md": "1cba09b7e87ece3c",
+    "experiments/prompts/seed-fault.md": "94743814ebf17e29",
+    "experiments/prompts/verify-fault.md": "0e29ce32bc7000c7"
+  },
+  "usage": {
+    "answer": {
+      "calls": 6894,
+      "cached": 0,
+      "prompt_tokens": 6150945,
+      "completion_tokens": 932298,
+      "cost_usd": 2.9640410999999984,
+      "seconds": 5804.019300012384,
+      "empty": 0
+    },
+    "generator": {
+      "calls": 13751,
+      "cached": 0,
+      "prompt_tokens": 8381198,
+      "completion_tokens": 1077631,
+      "cost_usd": 3.8075166000000116,
+      "seconds": 7950.038820515852,
+      "empty": 0
+    },
+    "judge": {
+      "calls": 41331,
+      "cached": 0,
+      "prompt_tokens": 30434454,
+      "completion_tokens": 3593222,
+      "cost_usd": 2.9590114999999817,
+      "seconds": 52716.748888845555,
+      "empty": 0
+    }
+  },
+  "platform": {
+    "python": "3.12.11",
+    "machine": "arm64",
+    "system": "Darwin"
+  },
+  "sessions": [
+    {
+      "started_utc": "2026-12-10T17:15:54Z",
+      "ended_utc": "2026-12-10T23:01:53Z",
+      "status": "complete",
+      "error": "",
+      "items_done": 4494,
+      "commit": "v0.2-preregistration-62-g236a103-dirty",
+      "usage": {
+        "answer": {
+          "calls": 6894,
+          "cached": 0,
+          "prompt_tokens": 6150945,
+          "completion_tokens": 932298,
+          "cost_usd": 2.9640410999999984,
+          "seconds": 5804.019300012384,
+          "empty": 0
+        },
+        "generator": {
+          "calls": 13751,
+          "cached": 0,
+          "prompt_tokens": 8381198,
+          "completion_tokens": 1077631,
+          "cost_usd": 3.8075166000000116,
+          "seconds": 7950.038820515852,
+          "empty": 0
+        },
+        "judge": {
+          "calls": 41331,
+          "cached": 0,
+          "prompt_tokens": 30434454,
+          "completion_tokens": 3593222,
+          "cost_usd": 2.9590114999999817,
+          "seconds": 52716.748888845555,
+          "empty": 0
+        }
+      }
+    }
+  ]
+}
