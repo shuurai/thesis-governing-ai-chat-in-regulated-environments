@@ -2,6 +2,13 @@
 
 Newest first. One entry per milestone or notable decision.
 
+## 2026-12-16 — H3 re-examined after the tag (D16, D17)
+
+- Prompted by the author's question whether H3's failure had been handled too simply. Three analyses of data already recorded, all added after the results: the sensitivity of H3 to the share of faulty answers (D16), the risk–coverage curve with the knee point and the judge's score distribution, and accepting only when both judges accept (D17).
+- What they show: the risk criterion failed on the stress mix (half the pool faulty) and would be met at 3% faulty or less; the coverage criterion fails at every share, because good answers already score the maximum; the residual risk is one fault, omitted conditions, which the judge scores as perfect about a third of the time; two judges together halve coverage for little gain. The verdict on H3 is unchanged.
+- Chapters revised accordingly: Chapter 10 (Experiment C, with Figures 10.1 and 10.2 and a new Table 10.4), Chapter 11 (a criterion that could hardly be met; five analyses added after the fact), Chapter 12 (RQ3 rewritten), Chapter 13 (a confirmatory test with criteria fixed in advance), Chapter 14 and the abstract's draft passage. The conclusion no longer says a threshold "cannot" reach Tier 3's limit; it says these judges did not, and presents the closing position as Chapter 7's, with conditions moved to the deterministic side.
+- These commits come after tag `v0.4-experiments`.
+
 ## 2026-12-16 — Experiments recorded and Chapters 10–14 drafted (`v0.4-experiments`)
 
 - Tag `v0.4-experiments`: all planned experiments have run (A, B, C, E, the second judge, the non-retention test), with the follow-up checks A2, the severity review and the omission check labelled as added after results. Verdicts: H1, H2 and H2b supported; H3 not supported; H4 met on one flagship Android phone and not yet tested on the mid-range devices it names.
