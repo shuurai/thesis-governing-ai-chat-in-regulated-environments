@@ -53,6 +53,7 @@ design (no text). The harness counts how many it finds, separately from the mark
 | Run | Content capture | Conversational markers found | Memory statements found as text | Gaps |
 |---|---|---|---|---|
 | [20261216-081603-default](results/20261216-081603-default/summary.json) | Off (default) | 0 | 0 | Raw files of the trace store (compressed by its engine; its tables were searched) |
+| [20261216-083551-capture-on](results/20261216-083551-capture-on/summary.json) | On, 7 days | 28 (trace store and its raw upload files only) | 10 (same places) | None |
 
 In the default run, 21 turns were sent (15 answered, 3 hand-offs, 3 crisis replies), 5 answers
 repeated a marker, and 2 statements were saved to memory and read back through the customer's
@@ -60,7 +61,27 @@ memory screen. The trace store received 35 traces (72 spans) during the chats; a
 Container log lines could be planted in 3 of 14 containers; the logs of all 14 were read the same
 way. All 42 question and answer hashes were found in the turn records, as designed.
 
-**Observation.** Because the hashes are unkeyed, anyone who can read the turn records can confirm
+With content capture on (a setting only the Data Compliance Officer can change, kept 1 to 30
+days), markers were found in the trace store and in the trace service's raw upload files in
+object storage, and nowhere else. Each was located by field: all 8 model calls that held a marker
+held it in their **output**, none in their input. The inputs declared as customer text (the
+message, earlier turns, the running summary, memories) were captured as a placeholder, as
+designed. The outputs were captured as written: 5 answers repeating a name the customer gave, and
+3 statements the model extracted for memory. The second is the sharper finding: a statement that
+long-term memory keeps sealed with the customer's key was readable, while capture lasted, in the
+trace store.
+
+**Findings.**
+
+1. With the default settings, nothing the customer wrote or the assistant answered was kept.
+2. Masking customer text applies to what goes into a model call; with capture on, what comes out
+   is kept as written, and model output restates customer text (an answer naming the person, a
+   statement for memory, a summary). Customer text has to be masked on both sides of a captured
+   call, or capture limited to outputs that cannot carry it.
+3. Captured content in the trace store is deleted when its capture period ends. Whether the trace
+   service's raw upload files in object storage go with it was not tested here; they need their
+   own expiry.
+4. **Observation.** Because the hashes are unkeyed, anyone who can read the turn records can confirm
 a guessed message by hashing it. That matters for short, predictable messages (a crisis message,
 a fixed reply). A hash keyed with a tenant secret keeps the purpose (a customer can prove what
 was said by showing the text) without allowing the guess.
