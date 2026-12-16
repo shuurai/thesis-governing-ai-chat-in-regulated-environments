@@ -33,10 +33,7 @@ before launch because compliance cannot approve how customer data is kept on the
 device and on the server, what of it is sent to the model, and the redaction,
 evaluation and access controls required around that path. The same pattern is reported by industry surveys. In May and June 2024, 55% of 2,770 leaders told Deloitte that their organization had avoided certain generative AI use cases
 because of data issues, and the concerns they rated highest were putting sensitive data into models, data privacy and data security (58%, 58% and 57% of leaders had at least a high level of concern)
-[@deloitte-genai-q3-2024]. EIOPA reported the same from 347 European insurers later in 2025, where data privacy, security and regulatory compliance (including the GDPR and the AI Act) were the barriers most often said to slow adoption, and
-undertakings described a step-by-step rollout that keeps customer-facing uses
-back at the early stage, or keeps a person checking the output
-[@eiopa-genai2026]. Or it launches with settings so strict (no memory, narrow
+[@deloitte-genai-q3-2024]. EIOPA reported the same from 347 European insurers, surveyed between May and July 2025, where data privacy and security, regulatory compliance (such as the GDPR) and a lack of skilled staff were the main hurdles to adoption. The insurers were taking a cautious, controlled approach, focusing on internal processes first with strong human oversight, and while 36% were developing customer-facing applications such as chatbots, most of these were still at the proof-of-concept stage [@eiopa-genai2026]. Or it launches with settings so strict (no memory, narrow
 scripted answers) that customers find it worse than the free tools they already
 know, like ChatGPT, Muse and Workbuddy. There are also numbers on the customer side, although these studies do not say that a compliance setting was the cause. In a November 2022 study of 1,554
 people who had recently used a sales or support chatbot, 63% said it had no
