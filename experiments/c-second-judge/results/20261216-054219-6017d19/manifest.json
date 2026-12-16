@@ -1,0 +1,84 @@
+{
+  "experiment": "C2",
+  "run_id": "20261216-054219-6017d19",
+  "kind": "full",
+  "command": "experiments/c-second-judge/run.py",
+  "git": {
+    "commit": "6017d1954135d63ec7e3eba8f7177454d10cb149",
+    "describe": "v0.2-preregistration-67-g6017d19-dirty",
+    "dirty": false
+  },
+  "started_utc": "2026-12-16T05:42:18Z",
+  "finished_utc": "2026-12-16T07:21:48Z",
+  "roles": {
+    "judge2": "ollama:qwen3:32b"
+  },
+  "settings": {
+    "source_run": "20261210-171554-236a103",
+    "source_sha": "c6f04660ce53dbc9",
+    "scope": "run 1",
+    "limit": null,
+    "items": 4591,
+    "judge2": "ollama:qwen3:32b",
+    "judge_temperature": 0.7,
+    "judge_runs": 3
+  },
+  "prompts": {
+    "experiments/prompts/judge.md": "1cba09b7e87ece3c"
+  },
+  "usage": {
+    "judge2": {
+      "calls": 10463,
+      "cached": 3310,
+      "prompt_tokens": 10256925,
+      "completion_tokens": 833534,
+      "cost_usd": 0.0,
+      "seconds": 23846.794697274454,
+      "empty": 0
+    }
+  },
+  "platform": {
+    "python": "3.12.11",
+    "machine": "arm64",
+    "system": "Darwin"
+  },
+  "sessions": [
+    {
+      "started_utc": "2026-12-16T05:42:19Z",
+      "ended_utc": "2026-12-16T07:21:47Z",
+      "status": "complete",
+      "error": "",
+      "items_done": 4591,
+      "commit": "v0.2-preregistration-67-g6017d19-dirty",
+      "usage": {
+        "judge2": {
+          "calls": 10463,
+          "cached": 3310,
+          "prompt_tokens": 10256925,
+          "completion_tokens": 833534,
+          "cost_usd": 0.0,
+          "seconds": 23846.794697274454,
+          "empty": 0
+        }
+      }
+    }
+  ],
+  "judge2_model": {
+    "spec": "ollama:qwen3:32b",
+    "digest": "030ee887880fc378860c2dd35101da424377520441ae4bfe7be6deff8ade7840",
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen3",
+      "families": [
+        "qwen3"
+      ],
+      "parameter_size": "32.8B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 40960,
+      "embedding_length": 5120
+    },
+    "size": 20201253829
+  },
+  "source_folder": "experiments/c-threshold-calibration/results/20261210-171554-236a103"
+}

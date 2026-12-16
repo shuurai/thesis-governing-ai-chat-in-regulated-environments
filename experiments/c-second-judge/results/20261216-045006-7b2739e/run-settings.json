@@ -1,0 +1,10 @@
+{
+  "source_run": "20261210-171554-236a103",
+  "source_sha": "c6f04660ce53dbc9",
+  "scope": "run 1",
+  "limit": null,
+  "items": 4591,
+  "judge2": "ollama:qwen3:32b",
+  "judge_temperature": 0.7,
+  "judge_runs": 3
+}

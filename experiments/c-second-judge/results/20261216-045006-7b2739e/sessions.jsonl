@@ -1,0 +1,1 @@
+{"started_utc": "2026-12-16T04:50:06Z", "ended_utc": "2026-12-16T05:40:50Z", "status": "interrupted", "error": "CancelledError()", "items_done": 0, "commit": "v0.2-preregistration-66-g7b2739e-dirty", "usage": {"judge2": {"calls": 3310, "cached": 0, "prompt_tokens": 2439342, "completion_tokens": 199584, "cost_usd": 0.0, "seconds": 8883.951608891599, "empty": 0}}}

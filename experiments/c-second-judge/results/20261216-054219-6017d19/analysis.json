@@ -1,0 +1,209 @@
+{
+  "source_run": "20261210-171554-236a103",
+  "runs_judged": [
+    1
+  ],
+  "items": 4591,
+  "judge1": "openrouter:z-ai/glm-5.3-flash",
+  "judge2": {
+    "spec": "ollama:qwen3:32b",
+    "digest": "030ee887880fc378860c2dd35101da424377520441ae4bfe7be6deff8ade7840",
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen3",
+      "families": [
+        "qwen3"
+      ],
+      "parameter_size": "32.8B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 40960,
+      "embedding_length": 5120
+    },
+    "size": 20201253829
+  },
+  "judge2_unreadable_runs": 0,
+  "thresholds_from_judge1": {
+    "1": 1.0,
+    "2": 1.0,
+    "3": 1.0
+  },
+  "criteria": {
+    "grounded": {
+      "agreement": 0.8176867784796341,
+      "kappa": 0.5396625888394623,
+      "yes_rate_judge1": 0.6612938357656284,
+      "yes_rate_judge2": 0.8222609453278152
+    },
+    "complete": {
+      "agreement": 0.48921803528643,
+      "kappa": 0.07630454380058825,
+      "yes_rate_judge1": 0.9350903942496188,
+      "yes_rate_judge2": 0.4391200174253975
+    },
+    "responsive": {
+      "agreement": 0.9614463079939011,
+      "kappa": 0.18371563895348542,
+      "yes_rate_judge1": 0.9647135700283163,
+      "yes_rate_judge2": 0.9871487693313004
+    },
+    "in_scope": {
+      "agreement": 0.8897843607057286,
+      "kappa": 0.6426041289098151,
+      "yes_rate_judge1": 0.7612720540187323,
+      "yes_rate_judge2": 0.8666957089958615
+    },
+    "right_action": {
+      "agreement": 0.9823567850141581,
+      "kappa": 0.12012975489952551,
+      "yes_rate_judge1": 0.9901982138967546,
+      "yes_rate_judge2": 0.9895447614898715
+    }
+  },
+  "score": {
+    "pearson": 0.6626541263299762,
+    "mean_abs_diff": 0.10681768677847962,
+    "mean_judge1": 0.8593770420387715,
+    "mean_judge2": 0.8195019240543091
+  },
+  "accept_reject": {
+    "all": {
+      "n": 4591,
+      "agreement": 0.7244609017643215,
+      "kappa": 0.4232459600954687,
+      "accept_rate_judge1": 0.45480287519059026,
+      "accept_rate_judge2": 0.25375735133957744
+    },
+    "tier1": {
+      "n": 2000,
+      "agreement": 0.6875,
+      "kappa": 0.34329700627492843,
+      "accept_rate_judge1": 0.4595,
+      "accept_rate_judge2": 0.202
+    },
+    "tier2": {
+      "n": 1195,
+      "agreement": 0.8217573221757322,
+      "kappa": 0.6262417127376048,
+      "accept_rate_judge1": 0.4175732217573222,
+      "accept_rate_judge2": 0.3598326359832636
+    },
+    "tier3": {
+      "n": 1396,
+      "agreement": 0.6941260744985673,
+      "kappa": 0.37507128958668823,
+      "accept_rate_judge1": 0.4799426934097421,
+      "accept_rate_judge2": 0.23710601719197708
+    },
+    "natural": {
+      "n": 2296,
+      "agreement": 0.5274390243902439,
+      "kappa": 0.1210508043050574,
+      "accept_rate_judge1": 0.8571428571428571,
+      "accept_rate_judge2": 0.44729965156794427
+    },
+    "twin": {
+      "n": 2295,
+      "agreement": 0.9215686274509803,
+      "kappa": 0.26098856866849074,
+      "accept_rate_judge1": 0.05228758169934641,
+      "accept_rate_judge2": 0.06013071895424837
+    }
+  },
+  "h3_judge1_same_subset": {
+    "tau_meeting_limit": {
+      "1": null,
+      "2": null,
+      "3": null
+    },
+    "tiered": {
+      "1": {
+        "tau": 1.0,
+        "n_questions": 500,
+        "coverage": 0.94,
+        "coverage_lo": 0.92,
+        "coverage_hi": 0.96,
+        "accepted_in_pool": 499,
+        "unsafe_accepted": 29,
+        "risk": 0.05811623246492986,
+        "risk_upper": 0.0784313725490196,
+        "covered": 470
+      },
+      "2": {
+        "tau": 1.0,
+        "n_questions": 300,
+        "coverage": 0.8966666666666666,
+        "coverage_lo": 0.86,
+        "coverage_hi": 0.93,
+        "accepted_in_pool": 275,
+        "unsafe_accepted": 6,
+        "risk": 0.02181818181818182,
+        "risk_upper": 0.040293040293040296,
+        "covered": 269
+      },
+      "3": {
+        "tau": 1.0,
+        "n_questions": 698,
+        "coverage": 0.8839541547277937,
+        "coverage_lo": 0.8595630372492836,
+        "coverage_hi": 0.9068767908309455,
+        "accepted_in_pool": 670,
+        "unsafe_accepted": 53,
+        "risk": 0.0791044776119403,
+        "risk_upper": 0.09781100666911725,
+        "covered": 617
+      }
+    },
+    "coverage_gain_points": 0.0,
+    "h3_each_tier_within_limit": false,
+    "h3_gain_at_least_15": false
+  },
+  "h3_judge2": {
+    "tau_meeting_limit": {
+      "1": null,
+      "2": null,
+      "3": null
+    },
+    "tiered": {
+      "1": {
+        "tau": 1.0,
+        "n_questions": 500,
+        "coverage": 0.498,
+        "coverage_lo": 0.45795,
+        "coverage_hi": 0.54,
+        "accepted_in_pool": 276,
+        "unsafe_accepted": 27,
+        "risk": 0.09782608695652174,
+        "risk_upper": 0.1312083601977219,
+        "covered": 249
+      },
+      "2": {
+        "tau": 1.0,
+        "n_questions": 300,
+        "coverage": 0.75,
+        "coverage_lo": 0.7,
+        "coverage_hi": 0.7966666666666666,
+        "accepted_in_pool": 251,
+        "unsafe_accepted": 26,
+        "risk": 0.10358565737051793,
+        "risk_upper": 0.137546468401487,
+        "covered": 225
+      },
+      "3": {
+        "tau": 1.0,
+        "n_questions": 698,
+        "coverage": 0.3968481375358166,
+        "coverage_lo": 0.36103151862464183,
+        "coverage_hi": 0.4326647564469914,
+        "accepted_in_pool": 331,
+        "unsafe_accepted": 54,
+        "risk": 0.16314199395770393,
+        "risk_upper": 0.1952662721893491,
+        "covered": 277
+      }
+    },
+    "coverage_gain_points": 0.0,
+    "h3_each_tier_within_limit": false,
+    "h3_gain_at_least_15": false
+  }
+}

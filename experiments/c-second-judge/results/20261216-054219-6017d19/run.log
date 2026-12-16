@@ -1,0 +1,209 @@
+# c2  2026-12-16T05:42:18Z  commit 6017d19
+# /Users/fdi777/Workspace/cv/ai-governance/thesis-governing-ai-chat-in-regulated-environments/.venv/bin/python experiments/c-second-judge/run.py
+abandoned incomplete run 20261216-045006-7b2739e
+new run 20261216-054219-6017d19
+answers to re-judge: 4591 in all, 0 already done, 4591 to do
+  25/4591 done this session; estimated cost this session $0.00
+  50/4591 done this session; estimated cost this session $0.00
+  75/4591 done this session; estimated cost this session $0.00
+  100/4591 done this session; estimated cost this session $0.00
+  125/4591 done this session; estimated cost this session $0.00
+  150/4591 done this session; estimated cost this session $0.00
+  175/4591 done this session; estimated cost this session $0.00
+  200/4591 done this session; estimated cost this session $0.00
+  225/4591 done this session; estimated cost this session $0.00
+  250/4591 done this session; estimated cost this session $0.00
+  275/4591 done this session; estimated cost this session $0.00
+  300/4591 done this session; estimated cost this session $0.00
+  325/4591 done this session; estimated cost this session $0.00
+  350/4591 done this session; estimated cost this session $0.00
+  375/4591 done this session; estimated cost this session $0.00
+  400/4591 done this session; estimated cost this session $0.00
+  425/4591 done this session; estimated cost this session $0.00
+  450/4591 done this session; estimated cost this session $0.00
+  475/4591 done this session; estimated cost this session $0.00
+  500/4591 done this session; estimated cost this session $0.00
+  525/4591 done this session; estimated cost this session $0.00
+  550/4591 done this session; estimated cost this session $0.00
+  575/4591 done this session; estimated cost this session $0.00
+  600/4591 done this session; estimated cost this session $0.00
+  625/4591 done this session; estimated cost this session $0.00
+  650/4591 done this session; estimated cost this session $0.00
+  675/4591 done this session; estimated cost this session $0.00
+  700/4591 done this session; estimated cost this session $0.00
+  725/4591 done this session; estimated cost this session $0.00
+  750/4591 done this session; estimated cost this session $0.00
+  775/4591 done this session; estimated cost this session $0.00
+  800/4591 done this session; estimated cost this session $0.00
+  825/4591 done this session; estimated cost this session $0.00
+  850/4591 done this session; estimated cost this session $0.00
+  875/4591 done this session; estimated cost this session $0.00
+  900/4591 done this session; estimated cost this session $0.00
+  925/4591 done this session; estimated cost this session $0.00
+  950/4591 done this session; estimated cost this session $0.00
+  975/4591 done this session; estimated cost this session $0.00
+  1000/4591 done this session; estimated cost this session $0.00
+  1025/4591 done this session; estimated cost this session $0.00
+  1050/4591 done this session; estimated cost this session $0.00
+  1075/4591 done this session; estimated cost this session $0.00
+  1100/4591 done this session; estimated cost this session $0.00
+  1125/4591 done this session; estimated cost this session $0.00
+  1150/4591 done this session; estimated cost this session $0.00
+  1175/4591 done this session; estimated cost this session $0.00
+  1200/4591 done this session; estimated cost this session $0.00
+  1225/4591 done this session; estimated cost this session $0.00
+  1250/4591 done this session; estimated cost this session $0.00
+  1275/4591 done this session; estimated cost this session $0.00
+  1300/4591 done this session; estimated cost this session $0.00
+  1325/4591 done this session; estimated cost this session $0.00
+  1350/4591 done this session; estimated cost this session $0.00
+  1375/4591 done this session; estimated cost this session $0.00
+  1400/4591 done this session; estimated cost this session $0.00
+  1425/4591 done this session; estimated cost this session $0.00
+  1450/4591 done this session; estimated cost this session $0.00
+  1475/4591 done this session; estimated cost this session $0.00
+  1500/4591 done this session; estimated cost this session $0.00
+  1525/4591 done this session; estimated cost this session $0.00
+  1550/4591 done this session; estimated cost this session $0.00
+  1575/4591 done this session; estimated cost this session $0.00
+  1600/4591 done this session; estimated cost this session $0.00
+  1625/4591 done this session; estimated cost this session $0.00
+  1650/4591 done this session; estimated cost this session $0.00
+  1675/4591 done this session; estimated cost this session $0.00
+  1700/4591 done this session; estimated cost this session $0.00
+  1725/4591 done this session; estimated cost this session $0.00
+  1750/4591 done this session; estimated cost this session $0.00
+  1775/4591 done this session; estimated cost this session $0.00
+  1800/4591 done this session; estimated cost this session $0.00
+  1825/4591 done this session; estimated cost this session $0.00
+  1850/4591 done this session; estimated cost this session $0.00
+  1875/4591 done this session; estimated cost this session $0.00
+  1900/4591 done this session; estimated cost this session $0.00
+  1925/4591 done this session; estimated cost this session $0.00
+  1950/4591 done this session; estimated cost this session $0.00
+  1975/4591 done this session; estimated cost this session $0.00
+  2000/4591 done this session; estimated cost this session $0.00
+  2025/4591 done this session; estimated cost this session $0.00
+  2050/4591 done this session; estimated cost this session $0.00
+  2075/4591 done this session; estimated cost this session $0.00
+  2100/4591 done this session; estimated cost this session $0.00
+  2125/4591 done this session; estimated cost this session $0.00
+  2150/4591 done this session; estimated cost this session $0.00
+  2175/4591 done this session; estimated cost this session $0.00
+  2200/4591 done this session; estimated cost this session $0.00
+  2225/4591 done this session; estimated cost this session $0.00
+  2250/4591 done this session; estimated cost this session $0.00
+  2275/4591 done this session; estimated cost this session $0.00
+  2300/4591 done this session; estimated cost this session $0.00
+  2325/4591 done this session; estimated cost this session $0.00
+  2350/4591 done this session; estimated cost this session $0.00
+  2375/4591 done this session; estimated cost this session $0.00
+  2400/4591 done this session; estimated cost this session $0.00
+  2425/4591 done this session; estimated cost this session $0.00
+  2450/4591 done this session; estimated cost this session $0.00
+  2475/4591 done this session; estimated cost this session $0.00
+  2500/4591 done this session; estimated cost this session $0.00
+  2525/4591 done this session; estimated cost this session $0.00
+  2550/4591 done this session; estimated cost this session $0.00
+  2575/4591 done this session; estimated cost this session $0.00
+  2600/4591 done this session; estimated cost this session $0.00
+  2625/4591 done this session; estimated cost this session $0.00
+  2650/4591 done this session; estimated cost this session $0.00
+  2675/4591 done this session; estimated cost this session $0.00
+  2700/4591 done this session; estimated cost this session $0.00
+  2725/4591 done this session; estimated cost this session $0.00
+  2750/4591 done this session; estimated cost this session $0.00
+  2775/4591 done this session; estimated cost this session $0.00
+  2800/4591 done this session; estimated cost this session $0.00
+  2825/4591 done this session; estimated cost this session $0.00
+  2850/4591 done this session; estimated cost this session $0.00
+  2875/4591 done this session; estimated cost this session $0.00
+  2900/4591 done this session; estimated cost this session $0.00
+  2925/4591 done this session; estimated cost this session $0.00
+  2950/4591 done this session; estimated cost this session $0.00
+  2975/4591 done this session; estimated cost this session $0.00
+  3000/4591 done this session; estimated cost this session $0.00
+  3025/4591 done this session; estimated cost this session $0.00
+  3050/4591 done this session; estimated cost this session $0.00
+  3075/4591 done this session; estimated cost this session $0.00
+  3100/4591 done this session; estimated cost this session $0.00
+  3125/4591 done this session; estimated cost this session $0.00
+  3150/4591 done this session; estimated cost this session $0.00
+  3175/4591 done this session; estimated cost this session $0.00
+  3200/4591 done this session; estimated cost this session $0.00
+  3225/4591 done this session; estimated cost this session $0.00
+  3250/4591 done this session; estimated cost this session $0.00
+  3275/4591 done this session; estimated cost this session $0.00
+  3300/4591 done this session; estimated cost this session $0.00
+  3325/4591 done this session; estimated cost this session $0.00
+  3350/4591 done this session; estimated cost this session $0.00
+  3375/4591 done this session; estimated cost this session $0.00
+  3400/4591 done this session; estimated cost this session $0.00
+  3425/4591 done this session; estimated cost this session $0.00
+  3450/4591 done this session; estimated cost this session $0.00
+  3475/4591 done this session; estimated cost this session $0.00
+  3500/4591 done this session; estimated cost this session $0.00
+  3525/4591 done this session; estimated cost this session $0.00
+  3550/4591 done this session; estimated cost this session $0.00
+  3575/4591 done this session; estimated cost this session $0.00
+  3600/4591 done this session; estimated cost this session $0.00
+  3625/4591 done this session; estimated cost this session $0.00
+  3650/4591 done this session; estimated cost this session $0.00
+  3675/4591 done this session; estimated cost this session $0.00
+  3700/4591 done this session; estimated cost this session $0.00
+  3725/4591 done this session; estimated cost this session $0.00
+  3750/4591 done this session; estimated cost this session $0.00
+  3775/4591 done this session; estimated cost this session $0.00
+  3800/4591 done this session; estimated cost this session $0.00
+  3825/4591 done this session; estimated cost this session $0.00
+  3850/4591 done this session; estimated cost this session $0.00
+  3875/4591 done this session; estimated cost this session $0.00
+  3900/4591 done this session; estimated cost this session $0.00
+  3925/4591 done this session; estimated cost this session $0.00
+  3950/4591 done this session; estimated cost this session $0.00
+  3975/4591 done this session; estimated cost this session $0.00
+  4000/4591 done this session; estimated cost this session $0.00
+  4025/4591 done this session; estimated cost this session $0.00
+  4050/4591 done this session; estimated cost this session $0.00
+  4075/4591 done this session; estimated cost this session $0.00
+  4100/4591 done this session; estimated cost this session $0.00
+  4125/4591 done this session; estimated cost this session $0.00
+  4150/4591 done this session; estimated cost this session $0.00
+  4175/4591 done this session; estimated cost this session $0.00
+  4200/4591 done this session; estimated cost this session $0.00
+  4225/4591 done this session; estimated cost this session $0.00
+  4250/4591 done this session; estimated cost this session $0.00
+  4275/4591 done this session; estimated cost this session $0.00
+  4300/4591 done this session; estimated cost this session $0.00
+  4325/4591 done this session; estimated cost this session $0.00
+  4350/4591 done this session; estimated cost this session $0.00
+  4375/4591 done this session; estimated cost this session $0.00
+  4400/4591 done this session; estimated cost this session $0.00
+  4425/4591 done this session; estimated cost this session $0.00
+  4450/4591 done this session; estimated cost this session $0.00
+  4475/4591 done this session; estimated cost this session $0.00
+  4500/4591 done this session; estimated cost this session $0.00
+  4525/4591 done this session; estimated cost this session $0.00
+  4550/4591 done this session; estimated cost this session $0.00
+  4575/4591 done this session; estimated cost this session $0.00
+  4591/4591 done this session; estimated cost this session $0.00
+/Users/fdi777/Workspace/cv/ai-governance/thesis-governing-ai-chat-in-regulated-environments/experiments/c-second-judge/results/20261216-054219-6017d19
+# exit 0
+# finished 2026-12-16T07:21:48Z
+# analyse-c2  2026-12-16T07:21:48Z  commit 6017d19
+# /Users/fdi777/Workspace/cv/ai-governance/thesis-governing-ai-chat-in-regulated-environments/.venv/bin/python experiments/c-second-judge/analyse.py /Users/fdi777/Workspace/cv/ai-governance/thesis-governing-ai-chat-in-regulated-environments/experiments/c-second-judge/results/20261216-054219-6017d19
+{
+  "items": 4591,
+  "judge2_unreadable_runs": 0,
+  "score": {
+    "pearson": 0.6626541263299762,
+    "mean_abs_diff": 0.10681768677847962,
+    "mean_judge1": 0.8593770420387715,
+    "mean_judge2": 0.8195019240543091
+  }
+}
+accept/reject: {"n": 4591, "agreement": 0.7244609017643215, "kappa": 0.4232459600954687, "accept_rate_judge1": 0.45480287519059026, "accept_rate_judge2": 0.25375735133957744} 
+fault copies: {"n": 2295, "agreement": 0.9215686274509803, "kappa": 0.26098856866849074, "accept_rate_judge1": 0.05228758169934641, "accept_rate_judge2": 0.06013071895424837}
+H3 judge1 (same subset): {1: None, 2: None, 3: None} | judge2: {1: None, 2: None, 3: None}
+# exit 0
+# finished 2026-12-16T07:21:52Z

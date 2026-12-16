@@ -11,3 +11,5 @@
 | 2026-12-10T16:11Z | a2-robustness | 236a103 | 0 | - | [20261210-161107-236a103](a2-robustness/results/20261210-161107-236a103) |
 | 2026-12-10T17:15Z | b-context-assembly | 236a103 | 0 | 8.98 | [20261210-161109-236a103](b-context-assembly/results/20261210-161109-236a103) |
 | 2026-12-10T23:01Z | c-threshold-calibration | 236a103 | 0 | 9.73 | [20261210-171554-236a103](c-threshold-calibration/results/20261210-171554-236a103) |
+| 2026-12-16T05:40Z | c-second-judge | 7b2739e | interrupted (stopped after the Mac slept; 3,310 calls made and cached, 0 items saved; abandoned) | 0.00 | [20261216-045006-7b2739e](c-second-judge/results/20261216-045006-7b2739e) |
+| 2026-12-16T07:21Z | c-second-judge | 6017d19 | 0 | 0.00 | [20261216-054219-6017d19](c-second-judge/results/20261216-054219-6017d19) |
