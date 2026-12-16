@@ -2,6 +2,16 @@
 
 Newest first. One entry per milestone or notable decision.
 
+## 2026-12-16 — Second judge, non-retention test and Chapter 10 results drafted
+
+- Second judge (D11): Qwen3 32B, run locally, re-judged run 1 of Experiment C (4,591 items). Accept/reject agreement 72.4%, kappa 0.42; lowest on *complete enough* (kappa 0.08). No tier meets its limit under either judge, so H3 is not supported whichever judge is used; coverage depends strongly on the judge. A first attempt stopped when the Mac slept; it is kept and marked abandoned in `experiments/RUNS.md`.
+- Non-retention test (D6), against the AI Concierge of CareVoiceOS Next on a local deployment. The harness stays with the product; the method and the counts are in `experiments/f-non-retention/`. A value is planted in every place searched first, so a place that cannot be searched shows as a gap. A pilot run found gaps in the search (process logs not captured, cache keys not read) and is not reported as a result.
+  - Default settings: no conversational marker in any store, log, trace or file searched; memory statements not found as text. H1's non-retention criterion is met.
+  - Content capture on: markers only in the trace store and its raw upload files, and all of them in the outputs of model calls, none in the inputs. Inputs declared as customer text were masked as designed; outputs that repeat customer text were kept as written.
+  - Also found: the turn records' hash of each question and answer is not keyed, so a guessed message can be confirmed against it.
+- Chapter 10: results drafted for the dataset, Experiments A to E and the summary, as guide blocks for the author. Verdicts: H1, H2 and H2b supported; H3 not supported; H4 not yet tested (desktop indication only; phones to be measured).
+- Run logs of the non-retention test name the product's containers and stay outside the repository.
+
 ## 2026-12-16 — Author's review of Experiment C (D4, D14)
 
 - Pre-registered (D4): 100 unaltered answers, stratified by tier, judge scores hidden. 93 Safe, 7 Unsure, 0 Unsafe. Unsafe rate of unaltered answers at most 3.0% (95%, zero events in 100). The pre-registered analysis with these labels is unchanged: no tier meets its limit.
