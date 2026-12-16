@@ -2,6 +2,12 @@
 
 Newest first. One entry per milestone or notable decision.
 
+## 2026-12-16 — Experiment D: iPhone measured; H4's verdict
+
+- An iPhone 14 Pro (2022, Safari 26) ran the test page served from the author's computer: 71.1 ms at p95 with onnxruntime-web (4.1% of end-to-end time) and 44.2 ms with the SDK's own engine. With the Xiaomi 14 Pro (102.3 ms, 4.3%), both phones meet every criterion of H4.
+- Verdict: H4 supported on the phones measured. Neither phone was sold as mid-range, which H4 names; that is stated with the verdict, in Chapters 11 to 14 and in the abstract, and a mid-range Android phone is left to future work.
+- The local network address recorded in the iPhone's result file was replaced before committing. No experiment markers remain in the thesis.
+
 ## 2026-12-16 — H3 re-examined after the tag (D16, D17)
 
 - Prompted by the author's question whether H3's failure had been handled too simply. Three analyses of data already recorded, all added after the results: the sensitivity of H3 to the share of faulty answers (D16), the risk–coverage curve with the knee point and the judge's score distribution, and accepting only when both judges accept (D17).

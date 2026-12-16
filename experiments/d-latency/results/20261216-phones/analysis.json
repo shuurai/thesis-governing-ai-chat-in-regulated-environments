@@ -174,9 +174,93 @@
         }
       },
       "full_run": true
+    },
+    {
+      "file": "d-phone-iphone-14-pro-2026-12-161309.json",
+      "device": "iphone 14 pro",
+      "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.6.1 Mobile/15E148 Safari/604.1",
+      "cores": 4,
+      "clock_step_ms": 0.999999999992724,
+      "messages": 500,
+      "repeats": 5,
+      "engines": {
+        "onnxruntime": {
+          "stages_ms": {
+            "rules": {
+              "p50": 0.08928571428571429,
+              "p95": 0.13953488372093023
+            },
+            "ner": {
+              "p50": 49,
+              "p95": 71
+            },
+            "tokenise": {
+              "p50": 0.0013648150929810319,
+              "p95": 0.00225973488072848
+            },
+            "assemble": {
+              "p50": 0.0029463759575721863,
+              "p95": 0.005133694319755187
+            },
+            "restore": {
+              "p50": 0.0007119126820680996,
+              "p95": 0.0008160678329638842
+            },
+            "total": {
+              "p50": 49.10097773168268,
+              "p95": 71.11960565581329
+            }
+          },
+          "model_mb": 7.11,
+          "files_checked_by": "serve.py before serving (SHA-256)",
+          "load_s": 12.47,
+          "first_message_ms": 68.0,
+          "share_of_median_end_to_end": 0.040995709270386,
+          "within_150ms_p95": true,
+          "within_10pct": true,
+          "within_25mb": true
+        },
+        "builtin": {
+          "stages_ms": {
+            "rules": {
+              "p50": 0.05319148936170213,
+              "p95": 0.10869565217391304
+            },
+            "ner": {
+              "p50": 24,
+              "p95": 44.05000000005525
+            },
+            "tokenise": {
+              "p50": 0.0009281604180984492,
+              "p95": 0.0018215932688436902
+            },
+            "assemble": {
+              "p50": 0.0019293845981579161,
+              "p95": 0.004248812671978768
+            },
+            "restore": {
+              "p50": 0.00043847149028607504,
+              "p95": 0.0008169934640522876
+            },
+            "total": {
+              "p50": 24.053695471580305,
+              "p95": 44.17529089810095
+            }
+          },
+          "model_mb": 7.11,
+          "files_checked_by": "serve.py before serving (SHA-256)",
+          "load_s": 3.97,
+          "first_message_ms": 36,
+          "share_of_median_end_to_end": 0.020512029345377755,
+          "within_150ms_p95": true,
+          "within_10pct": true,
+          "within_25mb": true
+        }
+      },
+      "full_run": true
     }
   ],
   "h4_all_criteria_met_on_every_device_full_runs": true,
-  "full_runs": 1,
+  "full_runs": 2,
   "note": "H4 needs a mid-range iOS and a mid-range Android device; the analysis does not check which devices were used."
 }
