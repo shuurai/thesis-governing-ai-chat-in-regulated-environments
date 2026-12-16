@@ -190,7 +190,7 @@ combines deterministic rule checks with semantic evaluation by a different LLM
 from the one that answers; iv. evaluate these through controlled experiments on
 synthetic conversations, measuring redaction effectiveness, context assembly
 strategies, evaluator thresholds across three risk tiers, and end-to-end latency
-on mobile devices v. show the architecture in a real setting, CareVoiceOS Next
+on mobile devices v. show the architecture in a real setting, CareVoiceOS
 and PATH by The CareVoice Limited, and discuss how it maybe able to carry over
 to retail banking and other healthcare settings.
 
@@ -213,10 +213,10 @@ customer, and this thesis treats them differently (Section
   hold about the customer, such as policies, claims and saved preferences, and
   any context built from that data. It is kept on the backend under the
   organisation's existing data governance. It is described as part of the
-  design, because a working assistant needs it, but it is not evaluated here.
+  design, because a working AI assistant may need it, but it is not evaluated here.
 
 **Reference design.** The thesis is written as a reference design, with
-CareVoiceOS Next as its first implementation.
+CareVoiceOS as its first implementation.
 
 **Contributions.** _(Optional subsection.)_ (i) An edge-first reference
 architecture for regulated conversational AI; (ii) a layered PII governance
@@ -236,7 +236,7 @@ Chapter \ref{sec:problem} states the problem and the research questions. Chapter
 \ref{sec:pii}, \ref{sec:memory}, \ref{sec:output-governance} and \ref{sec:audit}
 look in turn at PII governance at the inference boundary, memory and context
 management, output governance and the threshold dilemma, and auditability.
-Chapter \ref{sec:cases} applies the architecture to CareVoiceOS Next and PATH
+Chapter \ref{sec:cases} applies the architecture to CareVoiceOS and PATH
 and sketches banking and hospital settings. Chapter \ref{sec:experiments}
 describes the experiments and their results, and Chapter \ref{sec:threats} the
 threats to their validity. Chapter \ref{sec:discussion} discusses the findings,
