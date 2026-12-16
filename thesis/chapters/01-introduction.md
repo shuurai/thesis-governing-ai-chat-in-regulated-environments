@@ -32,8 +32,7 @@ From practice, this tension often ends one of two ways. The project stalls
 before launch because compliance cannot approve how customer data is kept on the
 device and on the server, what of it is sent to the model, and the redaction,
 evaluation and access controls required around that path. The same pattern is reported by industry surveys. In May and June 2024, 55% of 2,770 leaders told Deloitte that their organization had avoided certain generative AI use cases
-because of data issues, and the concerns they rated highest were putting
-sensitive customer data into a model, privacy and security
+because of data issues, and the concerns they rated highest were putting sensitive data into models, data privacy and data security (58%, 58% and 57% of leaders had at least a high level of concern)
 [@deloitte-genai-q3-2024]. EIOPA reported the same from 347 European insurers later in 2025, where data privacy, security and regulatory compliance (including the GDPR and the AI Act) were the barriers most often said to slow adoption, and
 undertakings described a step-by-step rollout that keeps customer-facing uses
 back at the early stage, or keeps a person checking the output
