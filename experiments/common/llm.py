@@ -255,7 +255,7 @@ class LLM:
 
         pt = getattr(resp.usage, "prompt_tokens", 0) or 0
         ct = getattr(resp.usage, "completion_tokens", 0) or 0
-        pin, pout = PRICE.get(role.model, DEFAULT_PRICE)
+        pin, pout = (0.0, 0.0) if role.provider == "ollama" else PRICE.get(role.model, DEFAULT_PRICE)  # local: free
         u.calls += 1
         u.prompt_tokens += pt
         u.completion_tokens += ct
