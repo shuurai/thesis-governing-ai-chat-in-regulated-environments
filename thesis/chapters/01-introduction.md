@@ -39,7 +39,7 @@ know, like ChatGPT, Muse and Workbuddy. There are also numbers on the customer s
 people who had recently used a sales or support chatbot, 63% agreed that it lacked enough context about their situation or earlier interactions, and 66% that their question was often outside what it could help with [@forrester-cyara2023]. By 2026 customers were comparing against general-purpose tools, and Gartner found customers about three times as likely to
 take a service issue to a third-party generative AI tool as to the company's own
 chatbot, while use of company chatbots had barely changed since 2022
-[@gartner-css2026]. In both cases the return on investment is under achieved, which makes it harder to get funding for the next AI initiative. In a separate 2026 survey, only 24%
+[@gartner-css2026]. In both cases the return on investment falls short, which makes it harder to get funding for the next AI initiative. In a separate 2026 survey, only 24%
 of service and support leaders reported a positive financial return across their
 AI use cases [@gartner-css2026]. Between Deloitte's first and third waves of
 2024, the share of senior executives who still called their interest in
