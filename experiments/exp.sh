@@ -29,6 +29,7 @@
 #   a2-data      free-form identifier messages for check A2 (about 0.10 USD)
 #   a2           check A2: typing errors and free-form identifiers (follow-up to A)
 #   c2           second judge (MODEL_JUDGE2, e.g. local Qwen3) on the latest C run
+#   co           omission check (D15): conditions.yaml on C's answers; no model calls
 #   c2-smoke     second judge on 30 items of the latest smoke C run
 #   analyse <x>  re-run the analysis of experiment x on its latest results
 #   status       latest logs and result folders
@@ -160,7 +161,7 @@ full() {  # full <letter> <command...>: clean check, run (or resume), analyse, r
 folder() {
   case "$1" in
     a) echo a-pii-redaction ;; b) echo b-context-assembly ;; c) echo c-threshold-calibration ;;
-    d) echo d-latency ;; e) echo e-tool-boundary ;; c2) echo c-second-judge ;; a2) echo a2-robustness ;; *) echo "unknown experiment $1" >&2; exit 1 ;;
+    d) echo d-latency ;; e) echo e-tool-boundary ;; c2) echo c-second-judge ;; a2) echo a2-robustness ;; co) echo c-omission-check ;; *) echo "unknown experiment $1" >&2; exit 1 ;;
   esac
 }
 
@@ -243,6 +244,7 @@ for m in ["models/newmean-pii-small", "models/rampart"]:
   d)      need_venv; full d "$PY" experiments/d-latency/run.py --n 500 --repeat 5 $(model_args) ;;
   e)      need_venv; full e "$PY" experiments/e-tool-boundary/run.py --per-template 25 --runs 3 ;;
   c2)     need_venv; full c2 "$PY" experiments/c-second-judge/run.py "$@" ;;
+  co)     need_venv; full co "$PY" experiments/c-omission-check/run.py ;;
   a2-data)
     need_venv; check_clean
     run a2-data "$PY" experiments/a2-robustness/generate_freeform.py --n 240

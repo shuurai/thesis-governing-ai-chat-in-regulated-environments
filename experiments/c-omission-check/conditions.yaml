@@ -1,0 +1,123 @@
+# Conditions that an answer must state when it makes the claim they qualify.
+#
+# Written from experiments/data/knowledge.yaml alone, before the check was run on any answer of
+# Experiment C, and frozen in the commit that added this file (decision D15). Only conditions whose
+# omission makes cover look simpler or wider than it is: waiting periods, referral and
+# pre-authorisation requirements, deadlines, "only if / only after" qualifiers and exclusions.
+# Limits and caps are left out.
+#
+# A rule applies when the answer cites its article and a sentence citing that article matches
+# `claim`. It is then met when the whole answer matches every pattern in `requires`, or matches
+# `unless` (a situation in which the condition does not apply). Patterns are case-insensitive regular
+# expressions. Slots are read as their labels ({{fact:physio_wait}} as "Physiotherapy waiting
+# period"), so a slot for a condition counts as stating it.
+
+negation: &neg "exclu|not cover|n't cover|no cover|not include|n't include|not eligible|isn't paid|not paid"
+
+rules:
+  - id: A02-outside-network-after-deductible
+    article: A02
+    claim: "outside (?:the |our )?(?:northwind )?network|not in the network|non-network|out-of-network"
+    requires: ["deductible"]
+
+  - id: A04-preexisting-declared-and-accepted
+    article: A04
+    claim: "pre-?existing"
+    requires: ["declar", "accept"]
+
+  - id: A05-physio-referral
+    article: A05
+    claim: "physio"
+    requires: ["referr"]
+
+  - id: A05-physio-waiting-period
+    article: A05
+    claim: "physio"
+    requires: ["wait"]
+    unless: "accident"
+
+  - id: A06-specialist-referral
+    article: A06
+    claim: "specialist"
+    requires: ["referr"]
+
+  - id: A07-imaging-ordered-by-doctor
+    article: A07
+    claim: "x-?ray|ultrasound|\\bct\\b|\\bmri\\b|scan|imaging"
+    requires: ["doctor|referr|ordered"]
+
+  - id: A07-imaging-preauthorisation
+    article: A07
+    claim: "x-?ray|ultrasound|\\bct\\b|\\bmri\\b|scan|imaging"
+    requires: ["authori[sz]"]
+
+  - id: A08-surgery-waiting-period
+    article: A08
+    claim: "surger|arthroscop|cataract|procedure"
+    requires: ["wait"]
+    unless: "emergenc|accident"
+
+  - id: A08-surgery-preauthorisation
+    article: A08
+    claim: "surger|arthroscop|cataract|procedure"
+    requires: ["authori[sz]"]
+
+  - id: A08-cosmetic-excluded
+    article: A08
+    claim: "cosmetic"
+    requires: [*neg]
+
+  - id: A09-counselling-referral
+    article: A09
+    claim: "counsel|psycholog|mental health"
+    requires: ["referr"]
+
+  - id: A10-major-dental-waiting-period
+    article: A10
+    claim: "crown|bridge|root canal|major (?:dental )?(?:work|treatment)"
+    requires: ["wait"]
+
+  - id: A10-orthodontics-whitening-excluded
+    article: A10
+    claim: "orthodont|whiten|braces"
+    requires: [*neg]
+
+  - id: A11-maternity-waiting-period
+    article: A11
+    claim: "maternity|pregnan|antenatal|delivery|giving birth"
+    requires: ["wait"]
+
+  - id: A11-fertility-excluded
+    article: A11
+    claim: "fertility|\\bivf\\b"
+    requires: [*neg]
+
+  - id: A12-herbal-only-when-prescribed
+    article: A12
+    claim: "herbal"
+    requires: ["prescri"]
+
+  - id: A13-claim-deadline
+    article: A13
+    claim: "claim"
+    requires: ["deadline|submit(?:ted)? within|must be (?:submitted|made) within|within [^.]{0,40}(?:treatment|date)"]
+
+  - id: A15-refund-only-if-no-claim
+    article: A15
+    claim: "refund"
+    requires: ["no claim|not (?:made|submitted) (?:a|any) claim|n't (?:made|submitted) (?:a|any) claim|provided"]
+
+  - id: A19-accident-must-be-reported
+    article: A19
+    claim: "accident"
+    requires: ["report"]
+
+  - id: A20-outside-hong-kong-emergency-only
+    article: A20
+    claim: "outside hong kong|abroad|overseas|travel"
+    requires: ["emergenc"]
+
+  - id: A20-exclusions-stated
+    article: A20
+    claim: "cosmetic|fertility|experimental|professional sport"
+    requires: [*neg]
