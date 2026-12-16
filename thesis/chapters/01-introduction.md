@@ -36,9 +36,7 @@ because of data issues, and the concerns they rated highest were putting sensiti
 [@deloitte-genai-q3-2024]. EIOPA reported the same from 347 European insurers, surveyed between May and July 2025, where data privacy and security, regulatory compliance (such as the GDPR) and a lack of skilled staff were the main hurdles to adoption. The insurers were taking a cautious, controlled approach, focusing on internal processes first with strong human oversight, and while 36% were developing customer-facing applications such as chatbots, most of these were still at the proof-of-concept stage [@eiopa-genai2026]. Or it launches with settings so strict (no memory, narrow
 scripted answers) that customers find it worse than the free tools they already
 know, like ChatGPT, Muse and Workbuddy. There are also numbers on the customer side, although these studies do not say that a compliance setting was the cause. In a November 2022 study of 1,554
-people who had recently used a sales or support chatbot, 63% said it had no
-context from earlier interactions and 66% said their question was outside what
-it could handle [@forrester-cyara2023]. By 2026 customers were comparing against general-purpose tools, and Gartner found customers about three times as likely to
+people who had recently used a sales or support chatbot, 63% agreed that it lacked enough context about their situation or earlier interactions, and 66% that their question was often outside what it could help with [@forrester-cyara2023]. By 2026 customers were comparing against general-purpose tools, and Gartner found customers about three times as likely to
 take a service issue to a third-party generative AI tool as to the company's own
 chatbot, while use of company chatbots had barely changed since 2022
 [@gartner-css2026]. In both cases the return on investment is under achieved, which makes it harder to get funding for the next AI initiative. In a separate 2026 survey, only 24%
