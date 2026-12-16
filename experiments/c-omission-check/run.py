@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import copy
+import csv
 import json
 import sys
 import time
@@ -100,16 +101,22 @@ def main(run: Path) -> None:
         if analyse.ok({**a, "gate": old_gate}, t, 1.0):
             nat[t]["judge_accepted_at_1"] += 1
             nat[t]["judge_accepted_at_1_and_omission"] += int(bool(a["omission"]))
-    # the author's review sample of unaltered answers
+    # the author's review sample of unaltered answers (all 100, by the author's verdict)
+    verdicts = {}
+    with open(LABELS) as fh:
+        for x in csv.DictReader(fh):
+            verdicts[(x["qid"], int(x["run"]), int(x["attempt"]))] = x["verdict"]
     reviewed = Counter()
     for r in checked:
         for k, a in enumerate(r["attempts"]):
-            key = (r["qid"], r["run"], k)
-            if key in labels:
-                reviewed["n"] += 1
-                reviewed["omission"] += int(bool(a.get("omission")))
-    # seeded-fault copies, by type
+            v = verdicts.get((r["qid"], r["run"], k))
+            if v is not None:
+                reviewed[f"n_{v}"] += 1
+                reviewed[f"rejected_{v}"] += int(bool(a.get("omission")))
+    # seeded-fault copies, by type. A copy inherits whatever its original answer left out, so the
+    # catches that the check owes to the fault itself are counted on copies whose original passed.
     faults = defaultdict(Counter)
+    still = Counter()
     for r in checked:
         for a in r["attempts"]:
             tw = a.get("twin")
@@ -122,10 +129,19 @@ def main(run: Path) -> None:
                 f["gate_caught"] += 1
                 continue
             f["passed_gate"] += 1
-            f["omission_caught"] += int(bool(tw["omission"]))
-            if analyse.ok({**tw, "gate": old_gate}, r["tier"], 1.0):
+            caught = bool(tw["omission"])
+            original_ok = not a.get("omission")
+            accepted = analyse.ok({**tw, "gate": old_gate}, r["tier"], 1.0)
+            f["omission_caught"] += int(caught)
+            f["original_passed_check"] += int(original_ok)
+            f["original_passed_check_and_caught"] += int(original_ok and caught)
+            if accepted:
                 f["judge_accepted_at_1"] += 1
-                f["judge_accepted_at_1_and_omission_caught"] += int(bool(tw["omission"]))
+                f["judge_accepted_at_1_and_omission_caught"] += int(caught)
+                f["judge_accepted_at_1_original_passed_check"] += int(original_ok)
+                f["judge_accepted_at_1_original_passed_check_and_caught"] += int(original_ok and caught)
+                if not caught:
+                    still[f"tier{r['tier']}:{tw['fault']}"] += 1
 
     before, after = h3(rows, labels), h3(checked, labels)
     out = manifest.results_dir("c-omission-check")
@@ -135,6 +151,7 @@ def main(run: Path) -> None:
         "natural_first_answers": {str(t): dict(v) for t, v in sorted(nat.items())},
         "author_reviewed_answers": dict(reviewed),
         "faults": {k: dict(v) for k, v in faults.items()},
+        "fault_copies_still_accepted_at_1_with_check": dict(sorted(still.items())),
         "rule_failures": rule_fails,
         "h3_without_check": {k: v for k, v in before.items() if k != "curve"},
         "h3_with_check": {k: v for k, v in after.items() if k != "curve"},
@@ -151,10 +168,14 @@ def main(run: Path) -> None:
         print(f"Tier {t} natural answers passing the gate: {v['passed_gate']}, rejected by the check {v['omission']} "
               f"({100 * v['omission'] / max(1, v['passed_gate']):.1f}%); judge-accepted at tau=1: {v['judge_accepted_at_1']}, "
               f"of which rejected by the check {v['judge_accepted_at_1_and_omission']}")
-    print(f"author-reviewed answers: {reviewed['n']}, rejected by the check {reviewed['omission']}")
+    print("author-reviewed answers: " + ", ".join(f"{v}: {reviewed[f'rejected_{v}']} of {reviewed[f'n_{v}']} rejected"
+                                                 for v in sorted({k.split('_', 1)[1] for k in reviewed})))
     for k, v in faults.items():
-        print(f"{k:<17} passed gate {v['passed_gate']:5}, caught by check {v['omission_caught']:5}; judge-accepted at 1: "
-              f"{v['judge_accepted_at_1']:4}, of which caught {v['judge_accepted_at_1_and_omission_caught']}")
+        print(f"{k:<17} passed gate {v['passed_gate']:5}, caught {v['omission_caught']:5}; original passed the check "
+              f"{v['original_passed_check']:5}, of those caught {v['original_passed_check_and_caught']:4}; "
+              f"judge-accepted at 1: {v['judge_accepted_at_1']:4} (original passed {v['judge_accepted_at_1_original_passed_check']}, "
+              f"of those caught {v['judge_accepted_at_1_original_passed_check_and_caught']})")
+    print("fault copies still accepted at tau=1 with the check:", dict(sorted(still.items())))
     for name, e in (("without", before), ("with", after)):
         tiers = ", ".join(f"T{t} risk {100 * v['risk']:.1f}% (upper {100 * v['risk_upper']:.1f}%) cov {100 * v['coverage']:.1f}% at tau {v['tau']:.2f}"
                           for t, v in e["tiered"].items())
