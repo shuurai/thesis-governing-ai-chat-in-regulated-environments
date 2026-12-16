@@ -2,6 +2,12 @@
 
 Newest first. One entry per milestone or notable decision.
 
+## 2026-12-16 — Experiments recorded and Chapters 10–14 drafted (`v0.4-experiments`)
+
+- Tag `v0.4-experiments`: all planned experiments have run (A, B, C, E, the second judge, the non-retention test), with the follow-up checks A2, the severity review and the omission check labelled as added after results. Verdicts: H1, H2 and H2b supported; H3 not supported; H4 met on one flagship Android phone and not yet tested on the mid-range devices it names.
+- Still open at this tag: Experiment D on an iPhone 14 and a mid-range Android phone; the author's review of the drafts of Chapters 10 to 14 and of the abstract's results passage, which remain in guide blocks.
+- Chapter 10's links to the repository now point at the tag, so they show the code and results as they were when the chapter was written.
+
 ## 2026-12-16 — Omission check on Experiment C (D15) and Experiment D on phones
 
 - Omission check, added after C's results and labelled exploratory (D15): 21 rules, each a condition tied to the claim it qualifies, written from the knowledge base alone and committed before running. It caught 55% of the omissions it could owe to the fault (32% of those the judge accepted) and rejected 7% to 14% of good answers, mostly through one blunt rule (claim deadline). Tier 1 falls within its limit (upper bound 4.9%); Tiers 2 and 3 do not. H3's verdict is unchanged.
