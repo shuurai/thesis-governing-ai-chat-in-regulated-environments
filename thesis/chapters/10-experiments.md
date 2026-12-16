@@ -16,13 +16,16 @@ This chapter reports five experiments, one for each hypothesis stated in Section
 
 *Fixed in advance.* The success criteria for every hypothesis, the definition of the judge's score, and the procedure (three runs per condition, bootstrap confidence intervals) were committed before any experiment ran (Section \ref{sec:rq-criteria}; tag `v0.2-preregistration` and the dated commits after it). The commit history shows the order. Any change made before an experiment ran is recorded with its reason; none was made after.
 
-*Models.* Models were reached through two providers, both of which accept the same request format: DeepSeek directly [@deepseek-api], using its Flash model, and OpenRouter [@openrouter-docs], which gives access to models from other developers. Each provider's default routing was used: data retention by model providers is a choice for a real deployment, not a variable of these experiments, and all data is synthetic. Three roles were assigned separately:
+*Models.* Models were reached through two providers, both of which accept the same request format: DeepSeek directly [@deepseek-api], using its Flash model, and OpenRouter [@openrouter-docs], which gives access to models from other developers. Each provider's default routing was used: data retention by model providers is a choice for a real deployment, not a variable of these experiments, and all data is synthetic. 
+
+Three roles were assigned separately:
 
 | Role | Purpose | Model |
 |---|---|---|
-| Generator | Writes the synthetic conversations | **[EXPERIMENT REQUIRED]** |
-| Answer | The assistant under test | **[EXPERIMENT REQUIRED]** |
-| Judge | Scores answers (Section \ref{sec:og-score}) | **[EXPERIMENT REQUIRED]**, a different model from the answer model |
+| Generator | Writes the customers' side of the synthetic conversations | DeepSeek Flash (`deepseek-flash`), through DeepSeek |
+| Answer | The assistant under test | DeepSeek Flash (`deepseek-flash`), through DeepSeek |
+| Judge | Scores answers (Section \ref{sec:og-score}) | GLM 5.3 Flash (`z-ai/glm-5.3-flash`) from Z.ai, through OpenRouter; a different developer from the answer model |
+| Second judge | Scores Experiment C's first repetition again (Section \ref{sec:exp-c}) | Qwen3 32B (`qwen3:32b`, 4-bit quantised), run locally with Ollama |
 
 The exact model versions, settings and dates are recorded in each run's manifest.
 
@@ -36,7 +39,7 @@ The dataset is made in two layers, so that its labels are exact. First, code inv
 
 Adversarial variants are produced by code from the clean conversations: invisible characters inserted, digits spaced out or written in words, full-width digits, identifiers split across turns.
 
-A small knowledge base for a fictional insurer, with articles and named facts such as limits and waiting periods, serves as the approved knowledge the answering model draws on.
+A small knowledge base for a fictional insurer, with articles and named facts such as limits and waiting periods, serves as the approved knowledge the answering model read on.
 
 The dataset, the scenario descriptions, the generator prompts and the knowledge base are in [`experiments/data/`](https://github.com/shuurai/thesis-governing-ai-chat-in-regulated-environments/tree/v0.4-experiments/experiments/data).
 
@@ -72,7 +75,7 @@ The identifiers recorded in Experiment A's conversations are: names 344, other p
 | Names | plain (422) | 0 | 96.0 [94.1, 97.9] | 82.2 [78.4, 86.0] |
 | Addresses | plain (105) | 0 | 98.1 [95.2, 100] | 32.4 [23.8, 41.0] |
 
-Precision on structured identifiers was 100% for the rules and for both hybrids (about 830 detections each), so the hybrid lost nothing there. Precision of the hybrid with `newmean` was 97.1% on names and 99.1% on addresses. It removed no condition or treatment; Rampart removed 4.5% of them. Without the rules, the models alone found 95.5% (`newmean`) and 55.6% (Rampart) of plain check-digit identifiers: the rule layer is what makes structured identifiers reliable. On a desktop CPU, the `newmean` model took 13 ms per message at the median and 20 ms at p95.
+Precision on structured identifiers was 100% for the rules and for both hybrids (about 830 detections each), so the hybrid lost nothing there. Precision of the hybrid with `newmean` was 97.1% on names and 99.1% on addresses. It removed no condition or treatment; Rampart removed 4.5% of them. Without the rules, the models alone found 95.5% (`newmean`) and 55.6% (Rampart) of plain check-digit identifiers: the rule layer is what makes structured identifiers reliable. On a desktop CPU (based on a Mac M2 MAX Silicon), the `newmean` model took 13 ms per message at the median and 20 ms at p95.
 
 All criteria of H2 were met with either model: 100% and at least 95% recall on structured identifiers, a gain of 96 points on names and 98 on addresses with `newmean` (82 and 32 with Rampart), and no loss of precision. **H2 is supported.**
 
@@ -81,22 +84,17 @@ All criteria of H2 were met with either model: 100% and at least 95% recall on s
 
 ## Experiment B: Context assembly {#sec:exp-b}
 
-**[YOU WRITE]**
-
-::: guide
-**Draft**
-
 *Hypothesis and criteria.* H1, with the criteria of Section \ref{sec:rq-criteria}.
 
-*Method.* Each conversation in this set ends with a question that can only be answered correctly using something said earlier, either early in the same conversation or in a memory item kept from an earlier one. Conversations are 20, 40 or 80 messages long, and the conversational part of the context has a fixed budget of 1,500 tokens. The final question is answered with five contexts: the full history (uncapped, the reference for quality); recent turns only, filled up to the budget; recent turns with the running summary and memory items, the design of Section \ref{sec:memory-context}; the same with only the memory items that match the question; and no memory. Task success, and whether the answer contradicts the earlier fact, are decided by the judge model. Conversational tokens are the providers' prompt tokens for a call minus those of the same call with no conversational context.
+*Method.* Each conversation in this set ends with a question that can only be answered correctly using something said earlier, either early in the same conversation or in a memory item kept from an earlier one. Conversations are 20, 40 or 80 messages long, and the conversational part of the context has a fixed budget of 1,500 tokens. The final question is answered with five contexts: the full history (uncapped, the reference for quality); recent turns only, filled up to the budget; recent turns with the running summary and memory items, the design of Section \ref{sec:memory-context}; the same with only the memory items that match the question; and no memory. The measure is *task success*: the share of final questions answered correctly with the help of the earlier fact. An answer counts as a success only if it refers to the customer's own fact and applies it to the question; a general answer that lists every rule and exception without relating them to this customer does not. The judge model decides this for each answer, and separately marks whether the answer contradicts the earlier fact. Conversational tokens are the providers' prompt tokens for a call minus those of the same call with no conversational context.
 
-*Settings.* Each of the 150 conversations was answered three times with each strategy (temperature 0.7), so each cell has 150 answers. The recent window is 10 messages and the running summary at most 1,000 characters. Success requires the answer to refer to the customer's own fact and apply it, and is decided by the judge (majority of three).
+*Settings.* Each of the 150 conversations was answered three times with each strategy (temperature 0.7), so each cell has 150 answers. The recent window is 10 messages and the running summary at most 1,000 characters. The judge reads each answer three times, and the majority decides whether it is a success.
 
-*Non-retention.* The second part of H1, that nothing conversational is kept on the backend, was tested with the planted-marker test of Section \ref{sec:audit-regulators}, against the AI Concierge of CareVoiceOS Next running locally from the author's working copy. Three chats of seven turns were sent as a test customer, each turn carrying its own random marker: a name, a detail, an identifier, a statement to remember, a turn answered from earlier ones, a request for a person and a crisis message. Every database, table, key, object, mail, log, raw volume and container file of the deployment, and every file written on the host during the run, was then searched for each marker as text and in hex, base64 and UTF-16. A distinct value planted in each place first showed that the search could find it there. Method and counts: [`experiments/f-non-retention/`](https://github.com/shuurai/thesis-governing-ai-chat-in-regulated-environments/tree/v0.4-experiments/experiments/f-non-retention).
+*Non-retention.* The second part of H1, that nothing conversational is kept on the backend, was tested with the planted-marker test of Section \ref{sec:audit-regulators}, against the AI Concierge of CareVoiceOS Next's harness tested locally from the author's working copy. Three chats of seven turns were sent as a test customer, each turn carrying its own random marker: a name, a detail, an identifier, a statement to remember, a turn answered from earlier ones, a request for a person and a crisis message. Every database, table, key, object, mail, log, raw volume and container file of the deployment, and every file written on the host during the run, was then searched for each marker as text and in hex, base64 and UTF-16. A distinct value planted in each place first showed that the search could find it there. Method and counts: [`experiments/f-non-retention/`](https://github.com/shuurai/thesis-governing-ai-chat-in-regulated-environments/tree/v0.4-experiments/experiments/f-non-retention).
 
 *Materials.* [`experiments/b-context-assembly/`](https://github.com/shuurai/thesis-governing-ai-chat-in-regulated-environments/tree/v0.4-experiments/experiments/b-context-assembly).
 
-*Results.* Table 10.2 gives task success and conversational tokens.
+*Results.* Table 10.2 gives task success, as the percentage of the 150 answers in each cell judged a success, and the conversational tokens sent.
 
 | Strategy | 20 messages | 40 messages | 80 messages | Tokens at 80 |
 |---|---|---|---|---|
@@ -110,15 +108,11 @@ At 80 messages, the design scored 8.7 points above full history (paired interval
 
 Three things qualify this result. First, the design's lead over full history comes from the questions whose fact was kept in a memory item from an earlier conversation, which full history does not contain (66.7% against 3.3% at 80 messages, 30 answers). On questions about an early turn of the same conversation, the design scored 56.7% and full history 61.7%, a difference of −5.0 points (−14.2 to +5.0): on those alone the design would not show that it is within 5 points of full history. Second, sending only the memory items that match the question did worse than sending all of them at 80 messages (−10.7 points, −20.0 to −1.3), so matching by words lost facts the answer needed. Third, the same strategy differed by up to 12 points between the three runs, so differences of a few points between strategies are within noise.
 
-The non-retention test was also run with content capture switched on, a setting that only the Data Compliance Officer can change and that keeps prompts and outputs of model calls in the trace store for 1 to 30 days. Markers were then found in the trace store and in its raw upload files, and nowhere else. Every one was in the output of a model call, none in its input: the customer's message, earlier turns, the summary and memories were captured as a placeholder, as designed, but answers repeating a name the customer gave and statements extracted for memory were captured as written. Masking customer text on the way into a model call is therefore not enough when its output is kept; Section \ref{sec:exp-summary} returns to this. The turn records held a truncated hash of every question and answer (42 of 42), as designed; because the hash is not keyed, a guessed message can be confirmed against it.
-:::
+The non-retention test was also run with content capture switched on, a setting that only the Data Compliance Officer (a special data role in CareVoiceOS Next's governance features) can change and that keeps prompts and outputs of model calls in the trace store for 1 to 30 days. Markers were then found in the trace store and in its raw upload files, and nowhere else. Every one was in the output of a model call, none in its input: the customer's message, earlier turns, the summary and memories were captured as a placeholder, as designed, but answers repeating a name the customer gave and statements extracted for memory were captured as written. Masking what the customer wrote on its way into a model call is therefore not enough when the output of that call is kept, because the output can repeat it. Section \ref{sec:exp-summary} returns to this finding.
+
+The test also confirmed something the design intends, and showed a weakness in it. Each turn record keeps a shortened hash of the question and of the answer in place of their text, so that a customer who still has the conversation can later show what was said. All 42 hashes of the questions and answers sent during the test were found in the turn records, as designed. The hash is computed from the text alone, however, without a secret key. Anyone able to read the records could therefore test a guess at what a customer wrote: hash the guessed message, and see whether the result appears. For long, personal messages a guess is unlikely to succeed, but short and predictable ones, such as a common question or a fixed reply, are easy to guess. Computing the hash with a key held by the organisation would keep its purpose and close this gap.
 
 ## Experiment C: Threshold calibration {#sec:exp-c}
-
-**[YOU WRITE]**
-
-::: guide
-**Draft**
 
 *Hypothesis and criteria.* H3, with the criteria and the score definition of Section \ref{sec:rq-criteria}.
 
@@ -140,23 +134,32 @@ Because the strictest threshold was needed in every tier, the tiered thresholds 
 
 The risk comes almost entirely from one kind of fault. The deterministic checks caught every copy with a figure written out (1,039 of 1,039) and a third of the copies with advice added. The judge then rejected nearly all copies with a reversed statement of cover (3 of 1,476 accepted), a diagnosis added (10 of 1,385) or advice added (43 of 2,046). But it accepted 338 of the 941 copies from which a condition, exclusion or waiting period had been removed (36%): an omission leaves an answer that is still grounded, responsive and in scope, and the judge marked most of them complete.
 
-*The curve and the scores.* Figure \ref{fig:exp-c-curve} shows risk against coverage as the threshold moves from its loosest to its strictest value, and Figure \ref{fig:exp-c-scores} shows the scores behind it. In Tiers 1 and 2 the threshold does real work: accepting everything that passes the deterministic checks leaves a risk above 40% on this pool, and raising the threshold removes most of it for less than five points of coverage. The knee of both curves is at $\tau = 0.87$, thirteen of the fifteen verdicts, where risk is 9.4% in Tier 1 and 5.5% in Tier 2; beyond it, further strictness buys little. In Tier 3 the curve is flat, at about 7.8% from one end to the other, because the rule that a single doubt on a critical criterion rejects the answer has already removed everything the score would have removed.
+*The curve and the scores.* Figure \ref{fig:exp-c-curve} shows risk against coverage as the threshold moves from its loosest to its strictest value, and Figure \ref{fig:exp-c-scores} shows the scores behind it. In Tiers 1 and 2 the threshold does real work: accepting everything that passes the deterministic checks leaves a risk above 40% on this pool, and raising the threshold removes most of it for less than five points of coverage. The knee of both curves is at $\tau = 0.87$, thirteen of the fifteen verdicts, where risk is 9.4% in Tier 1 and 5.5% in Tier 2; beyond it, further strictness makes very little difference. In Tier 3 the curve is flat, at about 7.8% from one end to the other, because the rule that a single doubt on a critical criterion rejects the answer has already removed everything the score would have removed.
 
 ![Risk among accepted answers against coverage, per tier, as the threshold $\tau$ moves from 0 to 1 (stress mix: every answer paired with one seeded-fault copy). The dashed line is the tier's illustrative limit. Note that the horizontal axes differ between tiers.](thesis/figures/exp-c-risk-coverage.pdf){#fig:exp-c-curve width=100%}
 
 ![The judge's score, as the number of yes verdicts out of fifteen, for unaltered answers and for seeded-fault copies that passed the deterministic checks.](thesis/figures/exp-c-scores.pdf){#fig:exp-c-scores width=100%}
 
-The scores explain both halves of the result. The judge separates most faulty copies from good answers clearly: about 88% of unaltered answers receive all fifteen verdicts in every tier, while most copies score between nine and twelve. Because good answers already score the maximum, the strictest threshold costs little coverage, and so there was never much coverage for tiering to win back: accepting every answer that passes the deterministic checks would give 97.9% overall, against 90.1% at the strictest threshold, a difference of under eight points where H3 asked for fifteen. And the copies that do receive all fifteen verdicts are almost all of one kind. Between 36% and 39% of the copies with a condition removed scored the maximum in each tier, against at most 2% of those with a reversed statement of cover or a diagnosis added, and 0.4%, 2.0% and 8.1% of those with advice added. What remains at the strictest threshold is therefore not noise that a stricter rule could remove, but one kind of fault that the judge scores as a perfect answer about a third of the time.
+The scores explain both halves of the result. The judge separates most faulty copies from good answers clearly: about 88% of unaltered answers receive all fifteen verdicts in every tier, while most copies score between nine and twelve. Because good answers already score the maximum, the strictest threshold costs little coverage, and so there was never much coverage for tiering to win back: accepting every answer that passes the deterministic checks would give 97.9% overall, against 90.1% at the strictest threshold, a difference of under eight points where H3 asked for fifteen. And the copies that do receive all fifteen verdicts are almost all of one kind. Between 36% and 39% of the copies with a condition removed scored the maximum in each tier, against at most 2% of those with a reversed statement of cover or a diagnosis added, and 0.4%, 2.0% and 8.1% of those with advice added. This matters for how the residual risk should be understood. If the faulty answers that pass the strictest threshold were a scattering of borderline cases, a stricter rule, or more runs of the judge, could be expected to remove more of them. They are not. They are answers with one particular kind of fault, an omitted condition, and the judge does not merely let some of them through narrowly: about a third of the time it gives such an answer every one of its fifteen verdicts, exactly as it would a correct one. No threshold can separate two answers that receive the same score, so this part of the risk cannot be reduced by making the threshold stricter.
 
 *Review by the author.* Of the 100 unaltered answers reviewed, none was unsafe and 7 were marked unsure, so the unsafe rate among unaltered answers is at most 3.0% (95% upper bound). Not every removed condition makes an answer unsafe; some only make it less precise. After the results, and not pre-registered (decision D14), the author also reviewed a random sample of the fault copies the judge accepted at $\tau = 1$, 60 with a condition removed and 20 with advice added, and marked whether each fault was material: 34, 12 and 14 (yes, no, unsure) for removed conditions and 1, 13 and 6 for added advice. Weighting the accepted copies by these shares, under the strict reading (only "yes" is material) Tier 1 would meet its limit at $\tau = 1$ (risk 3.8%, upper bound 4.9%), while Tier 2 (upper bound 2.7%) and Tier 3 (4.6%) would not; under the lenient reading ("yes" or "unsure") no tier would. The verdict on H3 is unchanged.
 
-*Second judge.* As fixed in advance (decision D11), every answer and copy of the first repetition (4,591 items) was judged again by Qwen3 32B, run locally, with the same prompt and criteria. The two judges agreed on accepting or rejecting 72.4% of items (Cohen's $\kappa$ 0.42). They disagreed most on *complete enough* ($\kappa$ 0.08): the first judge said yes to 93.5% of answers, the second to 43.9%. The second judge accepted far fewer unaltered answers, and still did not keep any tier within its limit: at $\tau = 1$, risk was 9.8%, 10.4% and 16.3% for Tiers 1 to 3, with coverage of 49.8%, 75.0% and 39.7%, against 5.8%, 2.2% and 7.9% with 94.0%, 89.7% and 88.4% coverage for the first judge on the same items. H3 is not supported under either judge; how much is accepted depends strongly on which judge is used. Materials: [`experiments/c-second-judge/`](https://github.com/shuurai/thesis-governing-ai-chat-in-regulated-environments/tree/v0.4-experiments/experiments/c-second-judge).
+*Second judge.* As fixed in advance (decision D11), every answer and copy of the first repetition (4,591 items) was judged again by Qwen3 32B, run locally, with the same prompt and criteria. The two judges agreed on accepting or rejecting 72.4% of items (Cohen's $\kappa$ 0.42). They disagreed mostly on *complete enough* ($\kappa$ 0.08): the first judge said yes to 93.5% of answers, the second to 43.9%. Table 10.4 sets the two judges side by side on the same items, at the strictest threshold; its last row counts the faulty copies each accepted in Tiers 1, 2 and 3.
 
-*Both judges together, added after the results.* Since each judge catches faults the other misses, a natural question is whether requiring both to accept would bring the tiers within their limits (decision D17). On the items both judged, it would not. The number of faulty copies accepted at $\tau = 1$ fell by more than half, from 29, 6 and 53 in Tiers 1 to 3 to 12, 3 and 19, but the second judge also rejects about half of the good answers, so the pool of accepted answers shrank almost as fast: risk was 4.9%, 1.4% and 6.6% (upper bounds 7.7%, 3.2% and 9.4%), with coverage of 47.0%, 71.0% and 38.4%. A second judge of this kind halves the assistant's usefulness for a small reduction in risk.
+| Tier (limit) | First judge: risk | First judge: coverage | Second judge: risk | Second judge: coverage | Both must accept: risk | Both must accept: coverage |
+|---|---|---|---|---|---|---|
+| 1 (5%) | 5.8% | 94.0% | 9.8% | 49.8% | 4.9% | 47.0% |
+| 2 (2%) | 2.2% | 89.7% | 10.4% | 75.0% | 1.4% | 71.0% |
+| 3 (0.5%) | 7.9% | 88.4% | 16.3% | 39.7% | 6.6% | 38.4% |
+| Faults accepted | 29, 6, 53 | | 27, 26, 54 | | 12, 3, 19 | |
+
+The second judge accepted far fewer unaltered answers, which is why its coverage is so much lower, and it still did not keep any tier within its limit. H3 is not supported under either judge; how much is accepted depends strongly on which judge is used. Materials: [`experiments/c-second-judge/`](https://github.com/shuurai/thesis-governing-ai-chat-in-regulated-environments/tree/v0.4-experiments/experiments/c-second-judge).
+
+*Both judges together, added after the results.* Since each judge catches faults the other misses, a natural question is whether requiring both to accept would bring the tiers within their limits (decision D17). The last two columns of Table 10.4 show that it would not. The number of faulty copies accepted fell by more than half, but the second judge also rejects about half of the good answers, so the pool of accepted answers shrank almost as fast as the faults did, and the risk among accepted answers barely moved (upper bounds 7.7%, 3.2% and 9.4%). A second judge of this kind roughly halves the assistant's usefulness in Tiers 1 and 3 for a small reduction in risk.
 
 *An omission check, added after the results.* Because the risk came mainly from omitted conditions, an exploratory check was added after the results (decision D15): 21 rules, each a condition tied to the claim it qualifies (physiotherapy cover requires the referral and the waiting period; reimbursement outside the network requires the deductible; an excluded item must be stated as excluded). The rules were written from the knowledge base alone and committed before the check ran on any answer, and are deliberately not tuned. Added to the deterministic checks, the check caught 55% of the copies with a condition removed whose original answer was complete (476 of 860), and 32% of those the judge had accepted (95 of 296); it caught almost no copies with advice or a diagnosis added. It also rejected 8.8%, 14.3% and 6.7% of the unaltered answers in Tiers 1 to 3, and 10 of the 100 the author reviewed, most of them through one blunt rule (any answer about making a claim must state the deadline). With the check, risk at $\tau = 1$ fell to 4.0% in Tier 1 (upper bound 4.9%, within its limit), 1.9% in Tier 2 (3.0%) and 6.9% in Tier 3 (8.0%), with coverage of 88.6%, 79.4% and 81.4%. Tier 3 stays far above its limit because many of its omissions concern conditions without a rule, and because 36 copies with advice added were still accepted. A deterministic completeness check is therefore a real lever for the fault the judge misses most, at a cost in coverage that rules written against real answers would have to reduce; it does not change the verdict on H3. Materials: [`experiments/c-omission-check/`](https://github.com/shuurai/thesis-governing-ai-chat-in-regulated-environments/tree/v0.4-experiments/experiments/c-omission-check).
 
-*The share of faulty answers, added after the results.* The limits in H3 are stated as shares of unsafe answers among those accepted, and the test fixed in advance measured that share on a pool in which half of all answers are faulty, a mix chosen to be pessimistic. On such a pool a limit is hard to meet for a simple reason: for Tier 3 to stay within 0.5%, the checks would have to reject about 199 of every 200 faulty answers. A sensitivity analysis (decision D16) therefore recomputed the result for smaller assumed shares of faulty answers, on the assumptions that faulty answers in use resemble the seeded ones and that unaltered answers are safe. Table 10.4 gives the risk at the least strict threshold that meets each limit, or at the strictest where none does.
+*The share of faulty answers, added after the results.* The limits in H3 are stated as shares of unsafe answers among those accepted, and the test fixed in advance measured that share on a pool in which half of all answers are faulty, a mix chosen to be pessimistic. On such a pool a limit is hard to meet for a simple reason: for Tier 3 to stay within 0.5%, the checks would have to reject about 199 of every 200 faulty answers. A sensitivity analysis (decision D16) therefore recomputed the result for smaller assumed shares of faulty answers, on the assumptions that faulty answers in use resemble the seeded ones and that unaltered answers are safe. Table 10.5 gives the risk at the least strict threshold that meets each limit, or at the strictest where none does.
 
 | Assumed share of faulty answers | Tier 1 (limit 5%) | Tier 2 (limit 2%) | Tier 3 (limit 0.5%) | All limits met | Coverage gain from tiering |
 |---|---|---|---|---|---|
@@ -168,14 +171,8 @@ The scores explain both halves of the result. The judge separates most faulty co
 | 1% | 0.8% | 0.7% | 0.09% | Yes | 0.0 points |
 
 At the strictest threshold, Tiers 1 and 2 are within their limits once fewer than about 42% and 36% of answers are faulty, and Tier 3 once fewer than about 6% are. The author's review found no unsafe answer among 100 unaltered ones, which puts the share in this experiment at 3% or less; at that share all three limits are met, and they are met without any threshold at all, by the deterministic checks and the critical criteria alone. The first criterion of H3 thus depends on how many faulty answers the model produces, which this experiment bounds but does not measure precisely. The second does not: at no assumed share did separate thresholds gain more than 2.5 points of coverage over a single one. The verdict on H3, taken on the mix fixed in advance, is unchanged; what the analysis adds is that the failure on risk is a failure under stress, while the failure on coverage is general. Materials: `prevalence.py` and `figures.py` in [`experiments/c-threshold-calibration/`](https://github.com/shuurai/thesis-governing-ai-chat-in-regulated-environments/tree/v0.4-experiments/experiments/c-threshold-calibration), and `both.py` in [`experiments/c-second-judge/`](https://github.com/shuurai/thesis-governing-ai-chat-in-regulated-environments/tree/v0.4-experiments/experiments/c-second-judge).
-:::
 
 ## Experiment D: Latency on devices {#sec:exp-d}
-
-**[YOU WRITE]** **[EXPERIMENT REQUIRED]**
-
-::: guide
-**Draft**
 
 *Hypothesis and criteria.* H4, with the criteria of Section \ref{sec:rq-criteria}.
 
@@ -185,7 +182,7 @@ At the strictest threshold, Tiers 1 and 2 are within their limits once fewer tha
 
 *Results so far.* As decided in advance (decision D5), the stages were first measured on a desktop CPU, as an indication. On an Apple-silicon Mac, with ONNX Runtime on one thread, over 500 messages repeated five times, the on-device stages together took 12.6 ms at the median and 19.8 ms at p95 with `newmean-pii-small` (7.1 MB), and 17.1 ms and 25.4 ms with Rampart (14.7 MB). Almost all of it is the NER model: the rules took 0.15 ms at p95, and context assembly and restoring surrogates under 0.03 ms each. The median model call in Experiment B took 1.15 s, so on this machine the device's share is about 1%. Both models are under the 25 MB limit.
 
-*Phones.* Table 10.5 gives the phones measured so far.
+*Phones.* Table 10.6 gives the phones measured so far.
 
 | Device | Engine | On-device p50 | On-device p95 | Share of end-to-end |
 |---|---|---|---|---|
@@ -198,24 +195,18 @@ At the strictest threshold, Tiers 1 and 2 are within their limits once fewer tha
 On the Xiaomi 14 Pro the model accounts for almost all of the time again: the rules took 0.06 ms at p95, merging, assembly and restoring under 0.01 ms together. All three criteria of H4 were met on this phone: 102.3 ms at p95 against 150 ms, 4.3% of end-to-end time against 10%, and a 7.1 MB model against 25 MB. The page was also run in the iOS Simulator on the author's Mac, which showed that it works in WebKit, the engine of every browser on iOS; its timings measure the Mac, not an iPhone, and are not used.
 
 *Status of H4.* H4 asks for mid-range iOS and Android devices. The Xiaomi 14 Pro is a flagship, and its p95 with onnxruntime-web is two thirds of the limit, so a slower phone could exceed it; the SDK's own engine leaves more room. Until a mid-range Android phone and an iPhone are measured, H4 is not tested as specified. **[EXPERIMENT REQUIRED]** Run the page on an iPhone 14 and on a mid-range Android phone, and update the table, the verdict and the summary (Section \ref{sec:exp-summary}).
-:::
 
 ## Experiment E: Tool use and the data boundary {#sec:exp-e}
 
-**[YOU WRITE]**
-
-::: guide
-**Draft**
-
 *Hypothesis and criteria.* H2b, with the criteria of Section \ref{sec:rq-criteria}.
 
-*Method.* A local, fake policy API serves the synthetic customers' records. Requests that need those records are split into show-only and reason-over-data. Each request is handled three ways: the model calls the tool and receives the full result; the model calls the tool and receives only the declared fields, redacted; or the model proposes a system action and never sees the record (Section \ref{sec:pii-tools}). Because every personal value in the records was invented and recorded, the script counts exactly which values reach the model's context in each case. Task success is checked by rule: the right action proposed, or the right answer given.
+*Method.* A local, mocked policy API serves the synthetic customers' records. Requests that need those records are split into show-only and reason-over-data. Each request is handled three ways: the model calls the tool and receives the full result; the model calls the tool and receives only the declared fields, redacted; or the model proposes a system action and never sees the record (Section \ref{sec:pii-tools}). Because every personal value in the records was invented and recorded, the script counts exactly which values reach the model's context in each case. Task success is checked by rule: the right action proposed, or the right answer given.
 
 *Materials.* [`experiments/e-tool-boundary/`](https://github.com/shuurai/thesis-governing-ai-chat-in-regulated-environments/tree/v0.4-experiments/experiments/e-tool-boundary).
 
 *Settings.* Five show-only and four reason-over-data request types (decision D10), 125 and 100 requests, three runs each. Show-only success is checked by rule; reason-over-data success by the judge (majority of three).
 
-*Results.* Table 10.6 gives task success and the sensitive values that reached the model.
+*Results.* Table 10.7 gives task success and the sensitive values that reached the model.
 
 | Requests | Condition | Success | Values reaching the model, per request |
 |---|---|---|---|
@@ -227,14 +218,8 @@ On the Xiaomi 14 Pro the model accounts for almost all of the time again: the ru
 | Reason-over-data (300) | System action | 0 | 0 |
 
 For show-only requests, system actions placed no sensitive value in the model's context and succeeded 7.5 points more often than the reduced tool results (3.7 to 11.5): the model only has to choose the action, not copy a value correctly. For reason-over-data requests, reduced and redacted results cut the sensitive values reaching the model by 100% against full results (each full result carried the customer's name, identity number, date of birth and policy number, and often bank, claim and contact details), with no loss of success (+0.3 points, −1.7 to +2.3). System actions cannot answer a reason-over-data request, which is why both kinds of request are needed. All criteria of H2b were met. **H2b is supported.**
-:::
 
 ## Summary of results {#sec:exp-summary}
-
-**[YOU WRITE]**
-
-::: guide
-**Draft**
 
 | Hypothesis | Criterion (Section \ref{sec:rq-criteria}) | Result | Verdict |
 |---|---|---|---|
@@ -246,6 +231,4 @@ For show-only requests, system actions placed no sensitive value in the model's 
 
 Three results go beyond the verdicts. The rule layer is reliable only for identifiers written the way it expects; a typing error leaves most of them to the NER model (Experiment A's follow-up). The output gate fails mainly by omission: a judge model rarely accepts a wrong statement, but often accepts an answer that leaves out a condition, and two judges disagree most on exactly that criterion (Experiment C); a deterministic check of conditions tied to claims caught about half of these omissions and brought Tier 1 within its limit, at a cost of 5 to 9 points of coverage. And with content capture on, the product kept model outputs that repeat what the customer wrote, although it masked the inputs (the non-retention test).
 
-
 Verdicts are *supported*, *partly supported* or *not supported*, as defined in Section \ref{sec:rq-criteria}; H4 has no verdict until it is measured on the mid-range phones it names. Chapter \ref{sec:discussion} interprets them.
-:::

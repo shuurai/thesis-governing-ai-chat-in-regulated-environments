@@ -1,10 +1,5 @@
 # Future Work {#sec:future}
 
-**[YOU WRITE]**
-
-::: guide
-**Draft**
-
 The work in this thesis leaves open questions of three kinds. Some are parts of the evaluation that could not be completed in the time and with the means available, and whose absence limits how far the conclusions reach. Some are weaknesses the experiments found in the components of the design, each of which suggests a specific improvement. And some lie outside the scope that was set at the start, but follow naturally from the design once it is in place. This chapter takes them in that order. Each item is tied to the limitation or result that gives rise to it, so that what follows reads as a consequence of the thesis rather than as a list of things that would be interesting to do.
 
 ## Completing the evaluation
@@ -48,4 +43,3 @@ The work in this thesis leaves open questions of three kinds. Some are parts of 
 *The Insurance Authority's framework.* The Insurance Authority is reported to be preparing a framework for the governance of AI in insurance [@ia-ai-news2026]. When it is published, mapping its expectations to the requirements and controls of this design, and finding where they differ, would show how directly the design can be used by insurers in Hong Kong, and where it would need to change.
 
 The common thread of these directions is the one that runs through the thesis. What can be made exact by construction should be made exact by construction, what remains to judgement should be measured and owned, and every claim that something is not kept should be backed by a test that anyone can repeat.
-:::

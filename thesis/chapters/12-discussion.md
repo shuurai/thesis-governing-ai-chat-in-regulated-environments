@@ -1,21 +1,10 @@
 # Discussion {#sec:discussion}
 
-**[YOU WRITE]**
-
-::: guide
-**Draft**
-
 Chapter \ref{sec:problem} set out a problem in the form of five tensions: between remembering and retaining, between protecting data and understanding it, between strict checks and useful answers, between accountability and keeping nothing, and between the tools an assistant needs and the boundary those tools can breach. Chapter \ref{sec:experiments} tested the parts of the proposed design that can be tested without real customers. This chapter asks what those results mean for the problem as it was posed. It first answers the four research questions, saying in each case how strong the evidence is and where it stops. It then returns to the ten requirements, draws out what an organisation building such an assistant could take from the work, sets out the limits of the design itself as distinct from the limits of the experiments, and considers how far the design carries beyond insurance.
 
 The overall picture is mixed in a way that is itself informative. The parts of the design that decide *where data lives and what reaches the model* held up well: memory kept on the device served the assistant better than the full history at a fraction of its cost, nothing conversational was found on the backend, the redactor met its criteria, and tools could be used without moving customer data into the model's context. The part that decides *whether a generated answer may be shown* did not reach its targets on the test fixed in advance. The reasons for that failure turned out to be specific, measurable and partly fixable, and they are perhaps the most useful result of the thesis for anyone who has to put such an assistant in front of customers.
-:::
 
 ## Answers to the research questions {#sec:disc-rq}
-
-**[YOU WRITE]**
-
-::: guide
-**Draft**
 
 ### RQ1: where memory and context should reside
 
@@ -54,14 +43,8 @@ The answer to RQ3 that the evidence supports is therefore more qualified than th
 ### RQ4: feasibility on mobile hardware
 
 The fourth question can only be partly answered. On a desktop processor the on-device stages took about 20 ms at p95, almost all of it the NER model, and the rule layer, context assembly and the restoring of surrogates took well under a millisecond together. On a phone, running in the browser as an app's web view would, the stages took 102 ms at p95 on a Xiaomi 14 Pro with ONNX Runtime and 68 ms with the model publisher's own engine, about 3% to 4% of the time a typical reply takes. The model, at 7.1 MB, is well within the size allowed. These figures meet every criterion of H4 on the one phone measured. But H4 names mid-range devices, and the phone measured is a flagship whose p95 already stands at two thirds of the limit; a phone half as fast could exceed it. Until an iPhone and a mid-range Android phone are measured, the honest answer is that the design is feasible on current flagship hardware with a comfortable margin, and probably, but not demonstrably, on mid-range hardware. **[EXPERIMENT REQUIRED]** Update this paragraph when the iPhone 14 and a mid-range Android phone have been measured.
-:::
 
 ## Revisiting the requirements {#sec:disc-requirements}
-
-**[YOU WRITE]**
-
-::: guide
-**Draft**
 
 Chapter \ref{sec:problem} derived ten requirements, and Chapter \ref{sec:cases} set the case product against them as it stands. Table 12.1 returns to them with the evidence of the experiments. A requirement is marked *met* where the experiments or the case provide direct evidence, *partly met* where the evidence covers only part of it or holds with an important qualification, and *not evaluated* where the thesis gives the design but no test.
 
@@ -79,14 +62,8 @@ Chapter \ref{sec:problem} derived ten requirements, and Chapter \ref{sec:cases} 
 | R10 Services context under governance | Not evaluated | Designed (Chapter \ref{sec:memory}) and built in the product; outside the experiments by scope |
 
 The pattern is the same as in the case chapter, seen from the other side. The requirements about where data lives and what reaches the model are met, and the experiments give direct evidence for them. The requirement about the quality of what comes back, R5, is the one only partly met, and the one where the work points most clearly to what has to change. Two of the qualifications in the table, the content kept when capture is switched on and the unkeyed hash, were found by the non-retention test rather than predicted by the design. They are small and fixable, but they show why a requirement such as R1 needs a test that searches every place, and not only an inventory of what the system is supposed to write.
-:::
 
 ## Practical implications {#sec:disc-implications}
-
-**[YOU WRITE]**
-
-::: guide
-**Draft**
 
 *When to choose an edge-first design.* The design suits an assistant that serves a customer through their own app, on their own device, where what the customer said in earlier conversations matters to later ones and where the organisation has strong reasons not to hold the conversation. That describes most customer-facing assistants in insurance, banking and healthcare. It suits less well the situations in which the device is not the customer's own or not the only place the conversation happens. On a shared device, memory on the device is memory shared with whoever else uses it. Where a customer expects the assistant to know on their laptop what they said on their phone, edge-held memory needs either synchronisation, which reintroduces a copy somewhere, or the server-side memory with the customer's key that the case product chose for long-term memory items (Section \ref{sec:memory-cross-device}). And where a human agent takes over the conversation, the agent's channel needs a transcript the design deliberately does not keep, so the hand-over has to carry what the agent needs, with the customer's knowledge. None of these is a reason against the design; each is a decision an organisation has to make knowingly.
 
@@ -98,15 +75,9 @@ The pattern is the same as in the case chapter, seen from the other side. The re
 
 *Settings that undo the design.* The non-retention test found that one setting, content capture for debugging, kept model outputs that repeated what customers wrote, even though inputs were masked as designed. This is a general lesson about governed systems: the guarantee is only as strong as the most permissive configuration in use. Settings that relax a guarantee should be visible, owned, time-limited and tested in the same way as the default, and masking customer text has to apply to what comes out of a model call as well as to what goes in.
 
-*What regulators could take from this.* The design offers a regulator a different kind of evidence from a transcript: a record of each turn without its text, a planted-marker test that anyone can repeat, thresholds with measured residual risk, and decisions to accept that risk with an owner and a date. The Insurance Authority is reported to be preparing a framework for the governance of AI in insurance [@ia-ai-news2026]. If it follows the direction of other regulators in the region, it is likely to ask how an insurer knows what its assistant told customers and how it controls the risk of wrong answers. The thesis suggests that both questions can be answered without keeping conversations, but that the second requires the organisation to state its risk limits explicitly, which few organisations currently do for generated text.
-:::
+*What regulators could take from this.* The design offers a regulator a different kind of evidence from a transcript: a record of each turn without its text, a planted-marker test that anyone can repeat, thresholds with measured residual risk, and decisions to accept that risk with an owner and a date. The Insurance Authority is reported to be preparing a framework for the governance of AI in insurance [@ia-ai-news2026]. If it follows the direction of other regulators in the region, it is likely to ask how an insurer knows what its assistant told customers and how it controls the risk of wrong answers. The thesis suggests that both questions can be answered without keeping conversations, but that the second requires the organisation to state its risk limits explicitly, which few organisations currently do for content produced by generative ai today.
 
 ## Limitations {#sec:disc-limitations}
-
-**[YOU WRITE]**
-
-::: guide
-**Draft**
 
 The thesis proposes a governed design for regulated chat and tests it on one case. It does not claim a product ready for every sector or market, and the points below are limits of the proposition itself, as distinct from the limits of the experiments discussed in Chapter \ref{sec:threats}.
 
@@ -121,14 +92,8 @@ The thesis proposes a governed design for regulated chat and tests it on one cas
 *Quality cannot be monitored by reading answers.* Because conversations are not kept, an organisation cannot sample last week's answers and read them. Monitoring rests on counts, reason codes, scripted test conversations and what customers report (Section \ref{sec:og-operation}). This is a genuine loss of oversight, accepted in exchange for not holding conversations, and Chapter \ref{sec:audit} discusses how much of it can be recovered.
 
 *The design is only as strong as its configuration.* As the non-retention test showed, a single setting can keep what the design is meant not to keep. The design gives the controls; it cannot prevent an organisation from switching them off.
-:::
 
 ## Reuse beyond insurance {#sec:disc-reuse}
-
-**[YOU WRITE]**
-
-::: guide
-**Draft**
 
 Chapter \ref{sec:cases} concluded that the parts of the design concerned with where data lives and what is recorded carry over to banking and healthcare unchanged, and that what differs between sectors is the mix of risk tiers and how much the separation of identifiers from content achieves (Section \ref{sec:case-carryover}). The experiments sharpen this in three ways.
 
@@ -137,4 +102,5 @@ In retail banking, structured identifiers are the core of the sensitive data: ca
 In healthcare the separation of identifiers from content achieves least, because the content is the sensitive data. A message about symptoms is health data whether or not the patient's name is removed, and Experiment A deliberately left conditions and treatments in place because the answer needs them. What carries over strongly is the edge-held memory, which is more valuable in healthcare than in insurance because patients return to the same topics over long periods, and the audit without transcripts. Anything clinical would be Tier 3, and clinicians, not engineers, would own the approved content and the conditions attached to it; the omission check suggests a concrete form that ownership could take.
 
 Across all three sectors, the parts of the design that held up in the experiments are those that do not depend on the sector: memory on the device, a backend that keeps no conversation, and tools that respect the data boundary. The part that did not reach its targets, the acceptance of generated answers, is the part whose difficulty grows with the share of high-risk requests. That is a reason for care in banking and healthcare, not a reason to exclude them.
-:::
+
+Regardless of limitations discussed today, the design proposed by the thesis is still a good minimal baseline upon which to build specialized system actions, controlled scaling of users, and a progressive priviledge of content for higher tier classes in workflows and concierge based conversations.
