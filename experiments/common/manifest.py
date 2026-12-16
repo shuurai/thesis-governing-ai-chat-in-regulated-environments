@@ -191,7 +191,17 @@ async def run_items(run: "Run", items: list, key, work, llm, label: str = "items
     errors: list[str] = []
     finished = 0
 
+    # a bounded number of items at a time, so each finishes (and is saved) soon
+    # after it starts; with every item queued at once, all first calls ran
+    # before any second call and nothing was saved for most of the run
+    import os
+    gate = asyncio.Semaphore(int(os.environ.get("EXP_ITEMS_AT_ONCE", 16)))
+
     async def one(i, it):
+        async with gate:
+            await _one(i, it)
+
+    async def _one(i, it):
         nonlocal finished
         try:
             rows = await work(it)
@@ -203,7 +213,7 @@ async def run_items(run: "Run", items: list, key, work, llm, label: str = "items
             return
         run.save(key(it), i, rows if isinstance(rows, list) else [rows])
         finished += 1
-        if finished % 50 == 0 or finished == len(todo):
+        if finished % 25 == 0 or finished == len(todo):
             print(f"  {finished}/{len(todo)} done this session; estimated cost this session ${llm.total_cost():.2f}",
                   flush=True)
 
