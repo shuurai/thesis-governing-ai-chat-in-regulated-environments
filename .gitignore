@@ -47,4 +47,4 @@ experiments/d-latency/web/test/rules-expected.json
 experiments/d-latency/web/.local/
 
 # Private working notes on the author's writing style
-author-style-notes.md
+author-style-*.md
