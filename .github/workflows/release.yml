@@ -9,7 +9,8 @@ name: Release thesis PDF
 #   SHA256SUMS.txt              fingerprints of both PDFs
 # While open markers remain, `make final` refuses to build; the final-layout
 # PDF is then built with --allow-markers and the release is marked
-# pre-release. Once no markers remain, the release is a full release.
+# pre-release. Once no markers remain, the release is a full release, except for a tag
+# with a hyphen (v1.0-preview, v1.0-rc1), which is always a pre-release.
 
 on:
   push:
@@ -134,7 +135,7 @@ jobs:
         if: startsWith(steps.name.outputs.tag, 'v')
         run: |
           FLAGS=()
-          [[ "${{ steps.final.outputs.complete }}" == "true" ]] || FLAGS+=(--prerelease)
+          [[ "${{ steps.final.outputs.complete }}" == "true" && "$GITHUB_REF_NAME" != *-* ]] || FLAGS+=(--prerelease)
           gh release create "$GITHUB_REF_NAME" release/* \
             --verify-tag \
             --title "${{ steps.name.outputs.title }}" \
