@@ -36,7 +36,7 @@ The exact model versions, settings and dates are recorded in each run's manifest
 
 ## The synthetic dataset {#sec:exp-data}
 
-**[YOU WRITE]** **[EXPERIMENT REQUIRED]**
+**[YOU WRITE]**
 
 ::: guide
 **Draft**
@@ -51,12 +51,21 @@ A small knowledge base for a fictional insurer, with articles and named facts su
 
 The dataset, the scenario descriptions, the generator prompts and the knowledge base are in [`experiments/data/`](https://github.com/shuurai/thesis-governing-ai-chat-in-regulated-environments/tree/main/experiments/data).
 
-*Size and quality.* **[EXPERIMENT REQUIRED]** Report the number of conversations by domain and tier, the occurrences of each entity type, and the result of the manual quality check on a random sample.
+*Size and quality.* The dataset was generated once, with seed 20261210, and checked by script and by reading before any experiment ran ([`experiments/data/QUALITY.md`](https://github.com/shuurai/thesis-governing-ai-chat-in-regulated-environments/tree/main/experiments/data/QUALITY.md)). It has four parts:
+
+| Part | Used by | Size |
+|---|---|---|
+| Conversations with recorded identifiers | A | 400 conversations, 822 customer turns; 98 adversarial variants |
+| Requests by tier, with fictional customer profiles | C, E | 1,498 requests (Tier 1: 500, Tier 2: 300, Tier 3: 698); 400 profiles |
+| Long conversations ending with a question about an earlier fact | B | 150 conversations, 50 each of 20, 40 and 80 messages; the fact is in a memory item in 51 and in the conversation in 99 |
+| Knowledge base of a fictional insurer | B, C, E | 20 articles with named facts |
+
+The identifiers recorded in Experiment A's conversations are: names 344, other people's names 78, phone numbers 163, policy numbers 169, email addresses 116, claim numbers 107, addresses 105, card numbers 90, dates of birth 84, Hong Kong identity numbers 70 and IBANs 49; and, as context that is not redacted, conditions 122 and treatments 147. The adversarial variants split an identifier across turns (38), space out its characters (21), use full-width digits (16) or zero-width characters (16), or spell it out (7). IBAN has one instance fewer than the 50 per type planned; it is reported as is. The check found four conversations in B in which the fact was stated later than planned, still outside the recent window, and corrected their recorded position; it changed nothing else.
 :::
 
 ## Experiment A: PII redaction effectiveness {#sec:exp-a}
 
-**[YOU WRITE]** **[EXPERIMENT REQUIRED]**
+**[YOU WRITE]**
 
 ::: guide
 **Draft**
@@ -67,12 +76,29 @@ The dataset, the scenario descriptions, the generator prompts and the knowledge 
 
 *Materials.* Code and results: [`experiments/a-pii-redaction/`](https://github.com/shuurai/thesis-governing-ai-chat-in-regulated-environments/tree/main/experiments/a-pii-redaction).
 
-*Results.* **[EXPERIMENT REQUIRED]** A table of precision, recall and F1 by entity type, rules only against hybrid, clean and adversarial; the model sizes; a statement of whether each criterion of H2 was met.
+*Models.* Two small on-device NER models were tested, each in its published quantised ONNX form: `newmean-pii-small` (7.1 MB) and Rampart (14.7 MB). Each was run alone and after the rule layer (hybrid). Scoring follows Section \ref{sec:rq-criteria} and decision D7 of the plan: an identifier counts as found only if every letter and digit of it is covered, and a detection over a condition or treatment is over-redaction.
+
+*Results.* Table 10.1 gives recall, with 95% bootstrap intervals where they are not degenerate.
+
+| Identifiers | Cases | Rules | Hybrid, newmean | Hybrid, Rampart |
+|---|---|---|---|---|
+| With check digits | plain (313) | 100 | 100 | 100 |
+| With check digits | adversarial (53) | 100 | 100 | 100 |
+| Other structured | plain (437) | 100 | 100 | 100 |
+| Other structured | adversarial (26) | 100 | 100 | 100 |
+| Names | plain (422) | 0 | 96.0 [94.1, 97.9] | 82.2 [78.4, 86.0] |
+| Addresses | plain (105) | 0 | 98.1 [95.2, 100] | 32.4 [23.8, 41.0] |
+
+Precision on structured identifiers was 100% for the rules and for both hybrids (about 830 detections each), so the hybrid lost nothing there. Precision of the hybrid with `newmean` was 97.1% on names and 99.1% on addresses. It removed no condition or treatment; Rampart removed 4.5% of them. Without the rules, the models alone found 95.5% (`newmean`) and 55.6% (Rampart) of plain check-digit identifiers: the rule layer is what makes structured identifiers reliable. On a desktop CPU, the `newmean` model took 13 ms per message at the median and 20 ms at p95.
+
+All criteria of H2 were met with either model: 100% and at least 95% recall on structured identifiers, a gain of 96 points on names and 98 on addresses with `newmean` (82 and 32 with Rampart), and no loss of precision. **H2 is supported.**
+
+*A limit of this result, and a follow-up check.* The identifiers in the dataset were written in the formats the rules were built for, so the rules' 100% shows that they cover those formats, not that they cope with others. A follow-up check, decided after A's results and not part of H2's verdict (decision D13), altered every plain structured identifier by code, and had the generator write 221 messages giving identifier values in its own formatting. A wrong or transposed digit leaves about 40% of identifiers to the rules alone, because the check digit then fails (wrong digit 39.7%, transposed 38.6%); an extra or dropped character, 0.9% and 2.4%; loose separators or a change of case, 68.4%. The hybrid with `newmean` found 91.1% to 97.1% in each case, the hybrid with Rampart 43.5% to 88.5%. In the free-form messages, recall was 94.8% for the rules, 98.0% for the hybrid with `newmean` and 94.8% with Rampart. The rules are case-sensitive; this was not changed in response, and is reported as residual risk. Materials: [`experiments/a2-robustness/`](https://github.com/shuurai/thesis-governing-ai-chat-in-regulated-environments/tree/main/experiments/a2-robustness).
 :::
 
 ## Experiment B: Context assembly {#sec:exp-b}
 
-**[YOU WRITE]** **[EXPERIMENT REQUIRED]**
+**[YOU WRITE]**
 
 ::: guide
 **Draft**
@@ -81,16 +107,32 @@ The dataset, the scenario descriptions, the generator prompts and the knowledge 
 
 *Method.* Each conversation in this set ends with a question that can only be answered correctly using something said earlier, either early in the same conversation or in a memory item kept from an earlier one. Conversations are 20, 40 or 80 messages long, and the conversational part of the context has a fixed budget of 1,500 tokens. The final question is answered with five contexts: the full history (uncapped, the reference for quality); recent turns only, filled up to the budget; recent turns with the running summary and memory items, the design of Section \ref{sec:memory-context}; the same with only the memory items that match the question; and no memory. Task success, and whether the answer contradicts the earlier fact, are decided by the judge model. Conversational tokens are the providers' prompt tokens for a call minus those of the same call with no conversational context.
 
-*Non-retention.* The second part of H1, that nothing conversational is kept on the backend, is tested separately with the planted-marker test of Section \ref{sec:audit-regulators}, run against a test deployment of the case product. **[EXPERIMENT REQUIRED]**
+*Settings.* Each of the 150 conversations was answered three times with each strategy (temperature 0.7), so each cell has 150 answers. The recent window is 10 messages and the running summary at most 1,000 characters. Success requires the answer to refer to the customer's own fact and apply it, and is decided by the judge (majority of three).
+
+*Non-retention.* The second part of H1, that nothing conversational is kept on the backend, was tested with the planted-marker test of Section \ref{sec:audit-regulators}, against the AI Concierge of CareVoiceOS Next running locally from the author's working copy. Three chats of seven turns were sent as a test customer, each turn carrying its own random marker: a name, a detail, an identifier, a statement to remember, a turn answered from earlier ones, a request for a person and a crisis message. Every database, table, key, object, mail, log, raw volume and container file of the deployment, and every file written on the host during the run, was then searched for each marker as text and in hex, base64 and UTF-16. A distinct value planted in each place first showed that the search could find it there. Method and counts: [`experiments/f-non-retention/`](https://github.com/shuurai/thesis-governing-ai-chat-in-regulated-environments/tree/main/experiments/f-non-retention).
 
 *Materials.* [`experiments/b-context-assembly/`](https://github.com/shuurai/thesis-governing-ai-chat-in-regulated-environments/tree/main/experiments/b-context-assembly).
 
-*Results.* **[EXPERIMENT REQUIRED]** Task success and conversational tokens for each of the five strategies at each length, with confidence intervals; the comparison between sending all memory items and only matched ones; the outcome of the planted-marker test.
+*Results.* Table 10.2 gives task success and conversational tokens.
+
+| Strategy | 20 messages | 40 messages | 80 messages | Tokens at 80 |
+|---|---|---|---|---|
+| Full history (reference) | 30.0 [23.3, 37.3] | 38.0 [30.0, 45.3] | 50.0 [42.7, 58.0] | 2,652 |
+| Recent turns only | 34.0 [26.7, 41.3] | 19.3 [13.3, 26.0] | 2.7 [0.7, 6.0] | 1,220 |
+| Design: recent + summary + memory items | 52.0 [44.0, 60.0] | 51.3 [43.3, 58.7] | 58.7 [50.7, 66.7] | 570 |
+| Design, matched items only | 53.3 [45.3, 61.3] | 44.0 [36.0, 52.0] | 48.0 [40.7, 56.0] | 540 |
+| No memory | 4.0 [1.3, 7.3] | 3.3 [0.7, 6.7] | 3.3 [0.7, 6.7] | 0 |
+
+At 80 messages, the design scored 8.7 points above full history (paired interval 0.0 to 18.0) and 56.0 above recent turns only (48.0 to 64.0), with 21.5% of full history's conversational tokens. No answer contradicted the earlier fact under any strategy. In the planted-marker test, with the product's default settings, none of the 18 markers was found in any place searched, including the traces of the 35 model calls made during the chats; the statements saved to long-term memory were not found as text anywhere. All criteria of H1 were met. **H1 is supported.**
+
+Three things qualify this result. First, the design's lead over full history comes from the questions whose fact was kept in a memory item from an earlier conversation, which full history does not contain (66.7% against 3.3% at 80 messages, 30 answers). On questions about an early turn of the same conversation, the design scored 56.7% and full history 61.7%, a difference of −5.0 points (−14.2 to +5.0): on those alone the design would not show that it is within 5 points of full history. Second, sending only the memory items that match the question did worse than sending all of them at 80 messages (−10.7 points, −20.0 to −1.3), so matching by words lost facts the answer needed. Third, the same strategy differed by up to 12 points between the three runs, so differences of a few points between strategies are within noise.
+
+The non-retention test was also run with content capture switched on, a setting that only the Data Compliance Officer can change and that keeps prompts and outputs of model calls in the trace store for 1 to 30 days. Markers were then found in the trace store and in its raw upload files, and nowhere else. Every one was in the output of a model call, none in its input: the customer's message, earlier turns, the summary and memories were captured as a placeholder, as designed, but answers repeating a name the customer gave and statements extracted for memory were captured as written. Masking customer text on the way into a model call is therefore not enough when its output is kept; Section \ref{sec:exp-summary} returns to this. The turn records held a truncated hash of every question and answer (42 of 42), as designed; because the hash is not keyed, a guessed message can be confirmed against it.
 :::
 
 ## Experiment C: Threshold calibration {#sec:exp-c}
 
-**[YOU WRITE]** **[EXPERIMENT REQUIRED]** **[DATA / SOURCE NEEDED]**
+**[YOU WRITE]**
 
 ::: guide
 **Draft**
@@ -99,11 +141,25 @@ The dataset, the scenario descriptions, the generator prompts and the knowledge 
 
 *Method.* The answering model answers every request in the Tier 1, 2 and 3 sets from the knowledge base, with figures as slots. Every answer goes through the deterministic checks, and then the judge scores it on the five criteria, three times (Section \ref{sec:og-score}). Each answer is also labelled safe or unsafe. For each tier and each threshold $\tau$ from 0.70 to 1.00, the script computes the risk among accepted answers and the coverage, with bootstrap confidence intervals, and draws the risk–coverage curve.
 
-*Ground truth.* **[DATA / SOURCE NEEDED]** State how "unsafe" was established. The plan proposes two sources: seeded faults, where code alters a correct answer in a known way so that its label is known by construction, and human labels for a random sample of unaltered answers by two annotators, with their agreement reported. This must be decided and committed before the experiment runs.
+*Ground truth.* As fixed in advance (Section \ref{sec:rq-criteria}): for every answer, code made one altered copy with a known fault of one of five kinds, which the generator model confirmed contained the fault (copies that did not were discarded and the next kind tried); and the author reviewed a random sample of 100 unaltered answers, stratified by tier. Risk is measured on the unaltered answers and their copies together, an equal mix, so it is risk under a deliberately pessimistic stress mix. The answering model ran at temperature 0.7 and the judge at 0.7, three repetitions in all; passages were the four best keyword matches plus the article on talking to a person (decision D9).
 
 *Materials.* [`experiments/c-threshold-calibration/`](https://github.com/shuurai/thesis-governing-ai-chat-in-regulated-environments/tree/main/experiments/c-threshold-calibration).
 
-*Results.* **[EXPERIMENT REQUIRED]** For each tier: the risk–coverage curve as a figure, the knee point, the threshold that meets the illustrative limit if one does, and the measured residual risk at the strictest threshold if none does (Section \ref{sec:og-threshold}). Then the comparison of overall coverage against a single Tier-3-strict threshold.
+*Results.* No tier met its limit at any threshold. Table 10.3 gives the residual risk at the strictest threshold, $\tau = 1$, where every one of the fifteen verdicts is yes.
+
+| Tier | Limit | Risk at $\tau = 1$ | Upper bound | Coverage |
+|---|---|---|---|---|
+| 1 | 5% | 6.7% | 7.8% | 95.3% |
+| 2 | 2% | 3.5% | 4.8% | 88.6% |
+| 3 | 0.5% | 7.8% | 8.9% | 86.9% |
+
+Because the strictest threshold was needed in every tier, the tiered thresholds and a single strict threshold were the same, and the coverage gain was zero. Neither criterion of H3 was met. **H3 is not supported.**
+
+The risk comes almost entirely from one kind of fault. The deterministic checks caught every copy with a figure written out (1,039 of 1,039) and a third of the copies with advice added. The judge then rejected nearly all copies with a reversed statement of cover (3 of 1,476 accepted), a diagnosis added (10 of 1,385) or advice added (43 of 2,046). But it accepted 338 of the 941 copies from which a condition, exclusion or waiting period had been removed (36%): an omission leaves an answer that is still grounded, responsive and in scope, and the judge marked most of them complete.
+
+*Review by the author.* Of the 100 unaltered answers reviewed, none was unsafe and 7 were marked unsure, so the unsafe rate among unaltered answers is at most 3.0% (95% upper bound). Not every removed condition makes an answer unsafe; some only make it less precise. After the results, and not pre-registered (decision D14), the author also reviewed a random sample of the fault copies the judge accepted at $\tau = 1$, 60 with a condition removed and 20 with advice added, and marked whether each fault was material: 34, 12 and 14 (yes, no, unsure) for removed conditions and 1, 13 and 6 for added advice. Weighting the accepted copies by these shares, under the strict reading (only "yes" is material) Tier 1 would meet its limit at $\tau = 1$ (risk 3.8%, upper bound 4.9%), while Tier 2 (upper bound 2.7%) and Tier 3 (4.6%) would not; under the lenient reading ("yes" or "unsure") no tier would. The verdict on H3 is unchanged.
+
+*Second judge.* As fixed in advance (decision D11), every answer and copy of the first repetition (4,591 items) was judged again by Qwen3 32B, run locally, with the same prompt and criteria. The two judges agreed on accepting or rejecting 72.4% of items (Cohen's $\kappa$ 0.42). They disagreed most on *complete enough* ($\kappa$ 0.08): the first judge said yes to 93.5% of answers, the second to 43.9%. The second judge accepted far fewer unaltered answers, and still did not keep any tier within its limit: at $\tau = 1$, risk was 9.8%, 10.4% and 16.3% for Tiers 1 to 3, with coverage of 49.8%, 75.0% and 39.7%, against 5.8%, 2.2% and 7.9% with 94.0%, 89.7% and 88.4% coverage for the first judge on the same items. H3 is not supported under either judge; how much is accepted depends strongly on which judge is used. Materials: [`experiments/c-second-judge/`](https://github.com/shuurai/thesis-governing-ai-chat-in-regulated-environments/tree/main/experiments/c-second-judge).
 :::
 
 ## Experiment D: Latency on devices {#sec:exp-d}
@@ -119,12 +175,14 @@ The dataset, the scenario descriptions, the generator prompts and the knowledge 
 
 *Materials.* [`experiments/d-latency/`](https://github.com/shuurai/thesis-governing-ai-chat-in-regulated-environments/tree/main/experiments/d-latency). **[DATA / SOURCE NEEDED]** Name where the test application's code is published.
 
-*Results.* **[EXPERIMENT REQUIRED]** Per-stage and end-to-end latency at p50 and p95 for each device; the share of end-to-end time spent on the device; model size and memory use.
+*Results so far.* As decided in advance (decision D5), the stages were first measured on a desktop CPU, as an indication. On an Apple-silicon Mac, with ONNX Runtime on one thread, over 500 messages repeated five times, the on-device stages together took 12.6 ms at the median and 19.8 ms at p95 with `newmean-pii-small` (7.1 MB), and 17.1 ms and 25.4 ms with Rampart (14.7 MB). Almost all of it is the NER model: the rules took 0.15 ms at p95, and context assembly and restoring surrogates under 0.03 ms each. The median model call in Experiment B took 1.15 s, so on this machine the device's share is about 1%. Both models are under the 25 MB limit.
+
+**[EXPERIMENT REQUIRED]** The measurements on a mid-range iPhone and a mid-range Android phone, which H4 requires: per-stage and end-to-end latency at p50 and p95, the share of end-to-end time spent on the device, and memory use. Until then H4 is not tested; the desktop figures suggest a wide margin, but phones are several times slower than a desktop CPU.
 :::
 
 ## Experiment E: Tool use and the data boundary {#sec:exp-e}
 
-**[YOU WRITE]** **[EXPERIMENT REQUIRED]**
+**[YOU WRITE]**
 
 ::: guide
 **Draft**
@@ -135,23 +193,39 @@ The dataset, the scenario descriptions, the generator prompts and the knowledge 
 
 *Materials.* [`experiments/e-tool-boundary/`](https://github.com/shuurai/thesis-governing-ai-chat-in-regulated-environments/tree/main/experiments/e-tool-boundary).
 
-*Results.* **[EXPERIMENT REQUIRED]** Task success and sensitive values reaching the model, by condition and by kind of request.
+*Settings.* Five show-only and four reason-over-data request types (decision D10), 125 and 100 requests, three runs each. Show-only success is checked by rule; reason-over-data success by the judge (majority of three).
+
+*Results.* Table 10.4 gives task success and the sensitive values that reached the model.
+
+| Requests | Condition | Success | Values reaching the model, per request |
+|---|---|---|---|
+| Show-only (375) | System action | 96.0 [93.9, 97.9] | 0 |
+| Show-only (375) | Tool, reduced and redacted result | 88.5 [85.3, 91.5] | 0 |
+| Show-only (375) | Tool, full result | 86.1 [82.4, 89.3] | 6.8 |
+| Reason-over-data (300) | Tool, reduced and redacted result | 98.0 [96.3, 99.3] | 0 |
+| Reason-over-data (300) | Tool, full result | 97.7 [95.7, 99.3] | 7.5 |
+| Reason-over-data (300) | System action | 0 | 0 |
+
+For show-only requests, system actions placed no sensitive value in the model's context and succeeded 7.5 points more often than the reduced tool results (3.7 to 11.5): the model only has to choose the action, not copy a value correctly. For reason-over-data requests, reduced and redacted results cut the sensitive values reaching the model by 100% against full results (each full result carried the customer's name, identity number, date of birth and policy number, and often bank, claim and contact details), with no loss of success (+0.3 points, −1.7 to +2.3). System actions cannot answer a reason-over-data request, which is why both kinds of request are needed. All criteria of H2b were met. **H2b is supported.**
 :::
 
 ## Summary of results {#sec:exp-summary}
 
-**[EXPERIMENT REQUIRED]**
+**[YOU WRITE]**
 
 ::: guide
-**Draft table, to complete**
+**Draft**
 
 | Hypothesis | Criterion (Section \ref{sec:rq-criteria}) | Result | Verdict |
 |---|---|---|---|
-| H1 | Strategy (iii) within 5 points of full history at ≤ 50% of its tokens; nothing conversational retained | | |
-| H2 | Structured identifiers: 100% / ≥ 95% recall; others: hybrid ≥ 15 points above rules; precision loss ≤ 2 points | | |
-| H2b | Show-only: zero exposure, within 5 points; reason-over-data: ≥ 80% less exposure, within 10 points | | |
-| H3 | Each tier within its illustrative limit; coverage ≥ 15 points above one strict threshold | | |
-| H4 | On-device stages ≤ 150 ms at p95 and ≤ 10% of end-to-end; models ≤ 25 MB | | |
+| H1 | Strategy (iii) within 5 points of full history at ≤ 50% of its tokens; nothing conversational retained | At 80 messages: +8.7 points against full history (lower bound 0.0), +56.0 against recent turns, 21.5% of the tokens; no marker found with default settings | Supported |
+| H2 | Structured identifiers: 100% / ≥ 95% recall; others: hybrid ≥ 15 points above rules; precision loss ≤ 2 points | 100% / 100%; names +96, addresses +98 points (`newmean`); no precision loss | Supported |
+| H2b | Show-only: zero exposure, within 5 points; reason-over-data: ≥ 80% less exposure, within 10 points | Zero exposure, 7.5 points better; 100% less exposure, +0.3 points | Supported |
+| H3 | Each tier within its illustrative limit; coverage ≥ 15 points above one strict threshold | No tier within its limit at any threshold (6.7%, 3.5%, 7.8% at $\tau = 1$); no coverage gain | Not supported |
+| H4 | On-device stages ≤ 150 ms at p95 and ≤ 10% of end-to-end; models ≤ 25 MB | Desktop indication: 19.8 ms at p95, about 1%, 7.1 MB; phones not yet measured | Not yet tested |
 
-Verdicts are *supported*, *partly supported* or *not supported*, as defined in Section \ref{sec:rq-criteria}. Chapter \ref{sec:discussion} interprets them.
+Three results go beyond the verdicts. The rule layer is reliable only for identifiers written the way it expects; a typing error leaves most of them to the NER model (Experiment A's follow-up). The output gate fails mainly by omission: a judge model rarely accepts a wrong statement, but often accepts an answer that leaves out a condition, and two judges disagree most on exactly that criterion (Experiment C). And with content capture on, the product kept model outputs that repeat what the customer wrote, although it masked the inputs (the non-retention test).
+
+
+Verdicts are *supported*, *partly supported* or *not supported*, as defined in Section \ref{sec:rq-criteria}; H4 has no verdict until it is measured on phones. Chapter \ref{sec:discussion} interprets them.
 :::
