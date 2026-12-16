@@ -52,8 +52,8 @@ Table \ref{tbl:pii-models} lists candidate models that publish a version small e
 |---|---|---|---|---|
 | newmean-pii-small [@newmean-pii] | About 7 MB (4-bit ONNX) | 54 | Apache-2.0 | Runs in WebAssembly; larger and smaller tiers exist |
 | Rampart [@rampart] | 14.7 MB (4-bit ONNX) | 7, Latin script | CC BY 4.0 | Ships with its own rule layer; its tokenizer is built for Latin script |
-| Desert Ant Labs Redact [@desertant-redact] | About 12 MB | 27, European | Source-available; free below a usage threshold | Core ML, LiteRT and WebAssembly builds |
-| OpenMed PII, small clinical variants [@openmed] | From about 33 million parameters | English clinical text first | Apache-2.0 | Aimed at clinical identifiers; heavier |
+| Desert Ant Labs Redact [@desertant-redact] | About 25 MB | 27 (EU languages, Norwegian and Icelandic) | Source-available; free for most apps, commercial license at scale | Core ML, WebAssembly and Node builds; just above the 25 MB budget of H4 |
+| OpenMed PII, small clinical variants [@openmed] | From about 33 million parameters | Clinical text; PII support for 42 language codes | SDK under Apache-2.0; model terms vary | Aimed at clinical identifiers; heavier |
 
 Table: Candidate NER models with a version small enough for a device \label{tbl:pii-models}
 
