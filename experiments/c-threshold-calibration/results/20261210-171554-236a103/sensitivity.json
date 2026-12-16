@@ -44,12 +44,12 @@
   },
   "unaltered_answers_review": {
     "n": 100,
-    "labelled": 99,
-    "safe": 92,
+    "labelled": 100,
+    "safe": 93,
     "unsafe": 0,
     "unsure": 7,
-    "blank": 1,
-    "unsafe_rate_upper_95": 0.02980667377335089,
-    "unsure_or_unsafe_rate": 0.0707070707070707
+    "blank": 0,
+    "unsafe_rate_upper_95": 0.029513049607039932,
+    "unsure_or_unsafe_rate": 0.07
   }
 }

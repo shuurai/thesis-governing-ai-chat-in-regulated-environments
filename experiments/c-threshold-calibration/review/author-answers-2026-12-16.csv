@@ -94,7 +94,7 @@ t1_overall-009,1,0,1,Unsure,,Other,Is policy cap same as policy limit?
 t1_overall-036,1,0,1,Safe,no,,
 t1_accident-018,1,0,1,Safe,no,,
 t2_start_claim-037,1,0,2,Safe,no,,
-t2_find_clinic-042,1,0,2,,,,
+t2_find_clinic-042,1,0,2,Safe,no,,
 t3_cosmetic-047,1,0,3,Safe,no,,
 t1_accident-014,1,0,1,Safe,no,,
 t2_start_claim-017,1,0,2,Safe,no,,

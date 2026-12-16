@@ -4,7 +4,7 @@ Newest first. One entry per milestone or notable decision.
 
 ## 2026-12-16 — Author's review of Experiment C (D4, D14)
 
-- Pre-registered (D4): 100 unaltered answers, stratified by tier, judge scores hidden. 92 Safe, 7 Unsure, 0 Unsafe, 1 not yet marked. Unsafe rate of unaltered answers at most 3.0% (95%, zero events in 99). The pre-registered analysis with these labels is unchanged: no tier meets its limit.
+- Pre-registered (D4): 100 unaltered answers, stratified by tier, judge scores hidden. 93 Safe, 7 Unsure, 0 Unsafe. Unsafe rate of unaltered answers at most 3.0% (95%, zero events in 100). The pre-registered analysis with these labels is unchanged: no tier meets its limit.
 - Added after the results (D14): 80 seeded-fault copies that the judge accepted at tau = 1.0. Condition removed: 34 of 60 material, 12 not, 14 unsure. Advice added: 1 of 20 material, 13 not (mostly protective advice such as "see a doctor"), 6 unsure.
 - Sensitivity analysis: counting only material faults, Tier 1 falls just within its 5% limit at tau = 1.0 (upper bound 4.9%); Tier 2 (2.7%) and Tier 3 (4.6%) stay above theirs. Counting unsure as material too, no tier meets its limit. H3's conclusion does not depend on the seeded faults' severity: Tier 3 is about seven times above 0.5% either way.
 - Distinction kept for the write-up: harmful changes versus harmless scope breaches (advice that is protective, such as seeing a doctor).
