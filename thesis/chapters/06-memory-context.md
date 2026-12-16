@@ -4,7 +4,7 @@ This chapter sets out where an assistant's memory lives and how the context for 
 
 ## Kinds of state {#sec:memory-kinds}
 
-Section \ref{sec:problem-setting} already divided the data around a conversation into the customer edge context, the customer services context and audit evidence, and Chapter \ref{sec:architecture} placed them in the three zones. Table 6.1 goes one level further, and lists every piece of state the design holds, with who can read it and how long it lives.
+Section \ref{sec:problem-setting} already divided the data around a conversation into the customer edge context, the customer services context and audit evidence, and Chapter \ref{sec:architecture} placed them in the three zones. Table \ref{tbl:mem-state} goes one level further, and lists every piece of state the design holds, with who can read it and how long it lives.
 
 | State | Context | Held | Readable by | Lifetime |
 |---|---|---|---|---|
@@ -15,6 +15,8 @@ Section \ref{sec:problem-setting} already divided the data around a conversation
 | Service records | Services | Backend business systems | The owning service | Each service's retention rules |
 | Services context note | Services | Backend, sealed | The backend, during a turn | While approvals and consent hold |
 | Turn records | Audit | Backend audit log | Auditors | The audit period |
+
+Table: Every piece of state the design holds \label{tbl:mem-state}
 
 The rest of the chapter is organized around two distinctions in this table. One is between **session** and **long-term** state, where the chat, the vault and the sealed session context belong to one conversation and end with it, while the memory items are the only edge state that outlives a conversation. The other is between what the customer **can read** and what they cannot. The chat and the memory items are the customer's to access, however the sealed session context is carried by the device but cannot be read or changed there, for the reason given in Section \ref{sec:memory-session}.
 
@@ -66,7 +68,7 @@ If nothing is kept between conversations, every chat starts from nothing and the
 
 ## Context assembly {#sec:memory-context}
 
-For each turn, the model receives a context assembled from both sides of the egress boundary. Table 6.2 lists the parts in the order they are put together.
+For each turn, the model receives a context assembled from both sides of the egress boundary. Table \ref{tbl:mem-context} lists the parts in the order they are put together.
 
 | Part | Comes from | Bound | Trust |
 |---|---|---|---|
@@ -76,6 +78,8 @@ For each turn, the model receives a context assembled from both sides of the egr
 | Customer services context | Backend | A short note | Built from approved service data |
 | Approved knowledge passages | Backend | The best matches for the question | Approved by the organization |
 | Tool results, where a tool is called | Tool gateway | Declared fields only | Business records |
+
+Table: The parts of a turn's context, in the order they are assembled \label{tbl:mem-context}
 
 *What is left out.* The chat store, which is the customer's own copy, and the vault are never sent. Turns older than the recent window reach the model only through the summary.
 
@@ -95,7 +99,7 @@ H1 holds if the third comes close to the first in task success at a fraction of 
 
 ## Lifecycle and customer control {#sec:memory-lifecycle}
 
-Table 6.3 shows what happens to each piece of edge state at each event.
+Table \ref{tbl:mem-events} shows what happens to each piece of edge state at each event.
 
 | Event | Chat, vault, sealed session context | Memory items |
 |---|---|---|
@@ -107,6 +111,8 @@ Table 6.3 shows what happens to each piece of edge state at each event.
 | Consent to the assistant withdrawn | Cleared | Cleared |
 | Erasure request | Cleared; the customer's key is destroyed | Cleared |
 | App removed, or device lost | Gone with the device | Gone with the device |
+
+Table: What happens to each piece of edge state at each event \label{tbl:mem-events}
 
 *Erasure.* An erasure request has a precise meaning in this design [@pdpo; @gdpr2016, Art. 17]. Different solutions may use other terms such as "clear data", "reset", "flush", etc. The device clears the chat store, the vault, the sealed context and the memory items. The backend destroys the customer's key, so that any sealed context that survives anywhere, in a backup of the device for example, can never be opened. The backend holds no conversational content to delete. What remains is the audit record, which contains hashes and identifiers but no conversation; Chapter \ref{sec:audit} deals with it.
 

@@ -4,7 +4,7 @@ This chapter sets out how the architecture can show what it did without keeping 
 
 ## The questions that must be answerable {#sec:audit-questions}
 
-The usual way to make an assistant auditable is to keep its conversations, so that someone can read the transcript when something goes wrong. This design does not take that path (R1), so it has to be clear about what an audit is for. Table 8.1 lists the questions a complaint handler, an internal auditor or a regulator is likely to ask, and whether each can be answered without the transcript.
+The usual way to make an assistant auditable is to keep its conversations, so that someone can read the transcript when something goes wrong. This design does not take that path (R1), so it has to be clear about what an audit is for. Table \ref{tbl:audit-questions} lists the questions a complaint handler, an internal auditor or a regulator is likely to ask, and whether each can be answered without the transcript.
 
 | Question | Answerable without the conversation? | From |
 |---|---|---|
@@ -18,11 +18,13 @@ The usual way to make an assistant auditable is to keep its conversations, so th
 | Who approved the content and the thresholds in force at the time? | Yes | Governance log |
 | What exactly did the customer write, and what exactly did the assistant reply? | No, unless the customer provides their copy | The customer's device |
 
+Table: Audit questions, and whether each can be answered without the conversation \label{tbl:audit-questions}
+
 So everything about *how the system behaved* can be answered from records that hold no conversation, and only the words themselves cannot, as they are held by the customer they belong to. The rest of the chapter builds on this division.
 
 ## Two kinds of record, kept apart {#sec:audit-separation}
 
-Engineers and auditors both want records of what a system did, and serving both from one store may seem convenient. However, the design keeps two stores (Table 8.2), as their purposes pull the architecture and the data in opposite directions.
+Engineers and auditors both want records of what a system did, and serving both from one store may seem convenient. However, the design keeps two stores (Table \ref{tbl:audit-stores}), as their purposes pull the architecture and the data in opposite directions.
 
 | | Observability traces | Audit records |
 |---|---|---|
@@ -32,13 +34,15 @@ Engineers and auditors both want records of what a system did, and serving both 
 | Retention | Short: days or weeks | The audit period: commonly years |
 | Can it be changed? | Yes; it is working data | No; append-only |
 
+Table: Observability traces and audit records compared \label{tbl:audit-stores}
+
 With a single store, one of the two purposes is always missed. If engineering traces are kept for years, they become a long-lived copy of whatever payloads they hold, which R1 forbids. If they are kept for days, or open to routine editing, they cannot serve as evidence.
 
 Traces need the most care, as they are the most likely place for conversation to be retained by accident. A tracing tool such as Langfuse [@langfuse] is built to capture the inputs and outputs of model calls. In this design the payloads it receives are already tokenized, it is configured not to capture message text, its retention is short, and it is included in the checks of Section \ref{sec:audit-regulators}. However, the non-retention test showed that this is not enough when content capture is switched on for debugging, as model outputs that repeated what the customer wrote were then kept as written (Section \ref{sec:exp-b}). Therefore the masking has to cover what the model writes back, as well as what it is sent.
 
 ## The turn record {#sec:audit-schema}
 
-For every turn, whatever its outcome, the backend writes one record, with the fields listed in Table 8.3.
+For every turn, whatever its outcome, the backend writes one record, with the fields listed in Table \ref{tbl:audit-turn-record}.
 
 | Field | Holds | Why |
 |---|---|---|
@@ -56,6 +60,8 @@ For every turn, whatever its outcome, the backend writes one record, with the fi
 | Versions | The answering model, the judge, the prompts, and the policy version | Which rules and models decided |
 | Hashes | A keyed hash of the tokenized question and of the answer as sent | Lets a copy be verified later (Section \ref{sec:audit-hashes}) |
 | Outcome and feedback | Final outcome; the customer's rating and reason code, if given | Result |
+
+Table: Fields of the turn record \label{tbl:audit-turn-record}
 
 *What is deliberately absent.* The record holds no message text, no answer text, no summary, no memory item, no tool result, no value of any slot, and no surrogate mapping. Every field is an identifier, a version, a count, a code or a hash. So a person reading the whole audit store can learn how the assistant behaved, but nothing about what a customer said or saved.
 
@@ -91,7 +97,7 @@ In the case product the hash is shortened and computed without a key. The non-re
 
 *What is hashed.* The question is hashed in its tokenized form, so the fingerprint is of text that already carries no identifiers. The answer is hashed as sent to the device, with figures filled in and surrogates not yet restored.
 
-*The limit.* Verification depends on the customer still having the chat. Once they start a new chat or lose the device, their copy is gone, and the hash can no longer be matched to anything, although the turn record still shows everything in Table 8.1 except the text itself.
+*The limit.* Verification depends on the customer still having the chat. Once they start a new chat or lose the device, their copy is gone, and the hash can no longer be matched to anything, although the turn record still shows everything in Table \ref{tbl:audit-questions} except the text itself.
 
 ## Integrity of the records {#sec:audit-integrity}
 
@@ -111,7 +117,7 @@ These measures protect against quiet alteration, however they do not protect aga
 
 The design makes two claims to a regulator, and each needs a different kind of evidence.
 
-**Claim 1: every decision is traceable.** This is shown directly by the records themselves, as for any turn the organization can produce what Table 8.1 lists. This is the kind of record-keeping regulators ask of AI systems used in consequential settings: automatic recording of events over the system's life [@euaiact2024, Art. 12], and the continuous monitoring and accountability the HKMA expects of generative AI in customer-facing use [@hkma-genai2024].
+**Claim 1: every decision is traceable.** This is shown directly by the records themselves, as for any turn the organization can produce what Table \ref{tbl:audit-questions} lists. This is the kind of record-keeping regulators ask of AI systems used in consequential settings: automatic recording of events over the system's life [@euaiact2024, Art. 12], and the continuous monitoring and accountability the HKMA expects of generative AI in customer-facing use [@hkma-genai2024].
 
 **Claim 2: conversation is not retained.** This is a claim that something is absent, which cannot be shown by producing a record. Instead it is shown by the following together.
 
@@ -120,7 +126,7 @@ The design makes two claims to a regulator, and each needs a different kind of e
 3. *A planted-marker test.* Test conversations containing unique marker strings are sent through the live system. Every backend store, log and trace, and every backup where the deployment has them, is then searched for the markers. If none is found, this is direct evidence that nothing conversational persists, and if one is found, it shows where the fault is. The test is repeatable, can be run by an independent party, and is the test behind the criterion for H1 that no conversational content is found in any backend store or log (Section \ref{sec:rq-criteria}). In this thesis it was run by the author on a local deployment, which has no backups or managed logs (Chapter \ref{sec:threats}).
 4. *The leak count.* The second redaction pass counts identifiers that reached the server (Section \ref{sec:pii-second-pass}), so a regulator can see how often the first layer failed.
 
-Table 8.4 maps the expectations reviewed in Section \ref{sec:bg-regulation} to the evidence.
+Table \ref{tbl:audit-evidence} maps the expectations reviewed in Section \ref{sec:bg-regulation} to the evidence.
 
 | Expectation | Evidence |
 |---|---|
@@ -130,6 +136,8 @@ Table 8.4 maps the expectations reviewed in Section \ref{sec:bg-regulation} to t
 | Monitor output | Evaluator outcomes per turn; acceptance and fallback rates per tier |
 | Keep a person in control | Content approvals; hand-overs recorded as outcomes; owners of thresholds and limits |
 | Be able to explain a decision | Reason codes; versions; source references |
+
+Table: Regulatory expectations and the evidence the design provides \label{tbl:audit-evidence}
 
 ## Erasure and the audit record {#sec:audit-deletion}
 

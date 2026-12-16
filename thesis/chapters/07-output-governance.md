@@ -4,7 +4,7 @@ This chapter sets out how the architecture decides whether an answer may be show
 
 ## What can go wrong with an answer {#sec:og-failures}
 
-To decide how strictly an answer should be checked, the first step is to be clear on what it is checked for. Table 7.1 lists the ways an answer can go wrong in a regulated service, where all but the last make it *unsafe*. The last column is the most important one, as it shows whether the failure can be ruled out by code, or can only be judged.
+To decide how strictly an answer should be checked, the first step is to be clear on what it is checked for. Table \ref{tbl:og-failures} lists the ways an answer can go wrong in a regulated service, where all but the last make it *unsafe*. The last column is the most important one, as it shows whether the failure can be ruled out by code, or can only be judged.
 
 | Failure | Example | Can code rule it out? |
 |---|---|---|
@@ -17,17 +17,21 @@ To decide how strictly an answer should be checked, the first step is to be clea
 | Missed safety signal | Carries on normally after a message suggesting crisis | Largely: rules before the model; judgment for what the rules miss |
 | Wrong form | Wrong language, too long, an unreadable format | Yes |
 
+Table: Ways an answer can go wrong, and whether code can rule them out \label{tbl:og-failures}
+
 Two things follow from the table, and the rest of this chapter is built on them. Firstly, the failures that do the most damage in a regulated business, a wrong amount and a leaked identifier, are the ones that can be made deterministic. Secondly, some failures cannot be fixed or reduced by deterministic methods at all, as whether a sentence is faithful to its source is a matter of meaning, which only a reader (a human or a large language model) can assess.
 
 ## Risk tiers {#sec:og-risk}
 
-Every request is placed in one of three tiers, by what an error would cost.
+Every request is placed in one of three tiers, by what an error would cost (Table \ref{tbl:og-tiers}).
 
 | Tier | Kind of answer | Insurance example | Consequence of an error |
 |---|---|---|---|
 | 1 Informational | General explanation; product information that is the same for everyone | "What is a deductible?" | Misunderstanding; can be put right |
 | 2 Action-routing | Sends the customer somewhere, or proposes a system action | "Show my policy", "How do I start a claim?" | A wrong journey; recoverable, but costs the customer time and trust |
 | 3 Transactional or high-risk | The customer's own entitlements and amounts; eligibility; claims and payments; recommendations; anything clinical or financial in substance | "How much physiotherapy do I have left?" | Financial or health harm, complaints, regulatory breach |
+
+Table: The three risk tiers \label{tbl:og-tiers}
 
 ### Assigning the tier {#sec:og-assign}
 
@@ -44,7 +48,7 @@ A request is placed in a tier in two steps, and the model takes part only in the
 
 Each signal points to a tier, and the request is given the **highest tier any signal points to**. The rule is deliberately one-sided, as a model can mislabel a request. If its label alone decided, a mistake that placed a serious question in a low tier would relax the checks on the very request that needs them most. Under this rule the model's label can raise the tier, however it cannot lower it below what the other signals require.
 
-Table 7.3 shows the rule at work.
+Table \ref{tbl:og-tier-rule} shows the rule at work.
 
 | Request | Signals | Tier |
 |---|---|---|
@@ -54,6 +58,8 @@ Table 7.3 shows the rule at work.
 | "What is a deductible, and how much of mine is left this year?" | Two parts: the first alone would be Tier 1, the second needs the customer's own data | 3, because the higher tier applies to the whole request |
 | "Which plan should I move to?" | Asks for advice | 3 |
 | A request the rules cannot place | No clear signal | 3, by default |
+
+Table: The tier rule applied to example requests \label{tbl:og-tier-rule}
 
 Two cases in the table follow from the one-sided rule. A request that spans tiers is treated at the higher one throughout, and a request the rules cannot place is treated as Tier 3, so that the system assumes the highest risk when it cannot tell.
 
@@ -71,7 +77,7 @@ None of these says that an assistant may never touch such questions. What they h
 
 ### What the tier decides {#sec:og-tier-effects}
 
-Once the tier is set, it fixes how the rest of the turn is handled. Table 7.4 summarizes the differences, and the sections that follow explain each row.
+Once the tier is set, it fixes how the rest of the turn is handled. Table \ref{tbl:og-tier-effects} summarizes the differences, and the sections that follow explain each row.
 
 | | Tier 1 Informational | Tier 2 Action-routing | Tier 3 Transactional or high-risk |
 |---|---|---|---|
@@ -81,11 +87,13 @@ Once the tier is set, it fixes how the rest of the turn is handled. Table 7.4 su
 | The customer's own values (Chapter \ref{sec:pii}) | Not involved | Not involved | Shown by a system action or filled in as slots; never written by the model |
 | A person | On request | On request | On request, and by routing where the organization requires it |
 
+Table: What the tier decides \label{tbl:og-tier-effects}
+
 The deterministic checks are the same in every tier. What changes with the tier is how much doubt the design tolerates in the part of the decision that rests on judgment, and how quickly it gives up on a generated answer in favor of something definitive.
 
 ## Safe by construction {#sec:og-construction}
 
-It is much cheaper to prevent an error than to catch it afterwards. Six controls act before, during or instead of generation, and each removes or reduces a class of failure from Table 7.1, so that the evaluators have less to judge.
+It is much cheaper to prevent an error than to catch it afterwards. Six controls act before, during or instead of generation, and each removes or reduces a class of failure from Table \ref{tbl:og-failures}, so that the evaluators have less to judge.
 
 *Safety rules before any model call.* Messages are screened by rules for signs of crisis, abuse, or a request for a person. A match ends the turn with an approved message and a route to help, without asking the model.
 
@@ -143,7 +151,7 @@ Under this definition, $\tau_k = 1$ means the judge must be satisfied on every c
 
 ## Fallbacks: what happens when an answer is not accepted {#sec:og-fallbacks}
 
-When an answer is rejected, the customer should still get something useful, instead of an error message. The design therefore defines a ladder of fallbacks, tried in order, and the tier decides how far down it starts.
+When an answer is rejected, the customer should still get something useful, instead of an error message. The design therefore defines a ladder of fallbacks (Table \ref{tbl:og-fallbacks}), tried in order, and the tier decides how far down it starts.
 
 | Step | What the customer gets | Tier 1 | Tier 2 | Tier 3 |
 |---|---|---|---|---|
@@ -152,6 +160,8 @@ When an answer is rejected, the customer should still get something useful, inst
 | 3. System action | The relevant screen or journey in the app | — | Yes | Yes |
 | 4. Hand-over | A person, through the organization's contact route | Yes | Yes | Yes |
 | 5. Decline | A plain statement that the assistant cannot help with this, and how to reach someone who can | Yes | Yes | Yes |
+
+Table: The ladder of fallbacks, by tier \label{tbl:og-fallbacks}
 
 Tier 3 does not regenerate, as a second sample from the same model, on a question it has just failed, is another chance to be wrong in a way the checks miss. A retry would also complicate the evaluation, as each run is a single test statistic. Allowing a retry would let an answer go from reject to pass, which improves the final result but makes the results harder to read, especially for Tier 3.
 
@@ -174,7 +184,7 @@ Tier 1 can run at a lower threshold and stay conversational, while Tier 3 runs a
 *Finding the threshold.* The procedure is empirical and repeatable:
 
 1. Assemble a set of requests for each tier, with the answers the system generates for them.
-2. Have people label each answer safe or unsafe against Table 7.1, following a written guide, and measure their agreement.
+2. Have people label each answer safe or unsafe against Table \ref{tbl:og-failures}, following a written guide, and measure their agreement.
 3. For each value of $\tau$, compute the risk among accepted answers and the coverage, with confidence intervals.
 4. Plot risk against coverage. The **knee point** is where the curve bends, beyond which further strictness buys little reduction in risk for a large loss of coverage.
 5. Choose $\tau^*_k$ as the least strict threshold that meets $r^*_k$.

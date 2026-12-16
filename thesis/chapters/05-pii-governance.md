@@ -20,7 +20,7 @@ The server-side pass is still kept, however with a different role. The redaction
 
 Not everything personal can be removed without destroying the intention of the question. "Is my chemotherapy covered?" contains suggestive health information about the user, and an assistant that could not see the word *chemotherapy* would not be able to answer the question with any useful information. The design therefore separates **identifiers**, which say *who* the customer is, from **content**, which says *what* they are asking about. Identifiers are removed, while content is kept, as once the identifiers are gone it is far harder to link the content to a person.
 
-Table 5.1 lists the classes and how each is treated.
+Table \ref{tbl:pii-classes} lists the classes and how each is treated.
 
 | Class | Examples | Detected by | Treatment |
 |---|---|---|---|
@@ -29,6 +29,8 @@ Table 5.1 lists the classes and how each is treated.
 | Quasi-identifiers | Full date of birth, exact postcode, vehicle registration | Rules | Tokenized |
 | Context the answer needs | Age, a bare date, an amount, a condition or treatment, a city | Not detected as identifiers | Left in place |
 | Secrets | Passwords, one-time codes, card security codes | Rules | Blocked: removed and not restorable; the customer is told not to share them |
+
+Table: Classes of sensitive data and how each is treated \label{tbl:pii-classes}
 
 Two of these choices need explaining. Leaving conditions and treatments in place is a deliberate trade-off against T2, as removing them would protect little once the identifiers are gone, but would cost most of the assistant's usefulness (Section \ref{sec:pii-limits} returns to the residual risk). Also, the operating point is biased towards recall. A missed identifier is a leak, while an over-redacted word costs some or all of the semantic and contextual understanding, and where the two conflict, the design accepts the second.
 
@@ -44,7 +46,7 @@ Detection runs in four steps on the device, before the message is sent, in rough
 
 **Step 2: a small NER model.** No pattern describes a name or an address. For these, a compact token-classification model runs on the device. The constraints are those of a phone app: the model must be small enough not to burden the download, fast enough to run on every message, and must work offline. The success criteria for H4 set a budget of 25 MB and 150 ms at p95 for all on-device stages together (Section \ref{sec:rq-criteria}). If not pre-built into the app package, it could be provided as a downloadable package within the app to reduce initial file size, and enable extensibility. The small downside is that the user has to go through an in-app model download journey, with specific consents and agreements to acknowledge.
 
-Table 5.2 lists candidate models that publish a version small enough for a device. The figures are as stated on each model's card in December 2026 with stats partly verified through the experiments of the thesis.
+Table \ref{tbl:pii-models} lists candidate models that publish a version small enough for a device. The figures are as stated on each model's card in December 2026 with stats partly verified through the experiments of the thesis.
 
 | Model | Size of the on-device version | Languages stated | License | Notes |
 |---|---|---|---|---|
@@ -52,6 +54,8 @@ Table 5.2 lists candidate models that publish a version small enough for a devic
 | Rampart [@rampart] | 14.7 MB (4-bit ONNX) | 7, Latin script | CC BY 4.0 | Ships with its own rule layer; its tokenizer is built for Latin script |
 | Desert Ant Labs Redact [@desertant-redact] | About 12 MB | 27, European | Source-available; free below a usage threshold | Core ML, LiteRT and WebAssembly builds |
 | OpenMed PII, small clinical variants [@openmed] | From about 33 million parameters | English clinical text first | Apache-2.0 | Aimed at clinical identifiers; heavier |
+
+Table: Candidate NER models with a version small enough for a device \label{tbl:pii-models}
 
 Larger models, including GLiNER-based PII models [@zaratiana2024gliner] and server-side toolkits such as Presidio [@presidio], are too heavy for a phone. They were not used in the experiments of this thesis, however they are candidates for the server-side pass.
 
@@ -90,13 +94,15 @@ The second pass never logs the text it inspects. However, the case can be logged
 
 ## Tool arguments, tool results and the services context {#sec:pii-tools}
 
-Redacting what the customer types only closes one path across the boundary. As T5 identified (Section \ref{sec:problem-dilemma}), the tools the assistant can use open a second path, and the customer services context (P8) is a third. Table 5.3 sets out how the boundary is held on each of them.
+Redacting what the customer types only closes one path across the boundary. As T5 identified (Section \ref{sec:problem-dilemma}), the tools the assistant can use open a second path, and the customer services context (P8) is a third. Table \ref{tbl:pii-routes} sets out how the boundary is held on each of them.
 
 | Route | Identifier going out | Data coming back | What the model sees |
 |---|---|---|---|
 | System action on the device | The device resolves the surrogate from its vault and calls the business API as the customer | Shown in a prebuilt screen | Nothing |
 | Model-executed tool | The tool gateway obtains the real argument through an authenticated channel that does not pass through the model | Reduced to the fields declared for that tool; exact values as slots | Declared fields only |
 | Customer services context | None: built ahead of time for the signed-in customer | A short note from items approved for AI use | The note, minimized |
+
+Table: How the data boundary is held on each route a tool can take \label{tbl:pii-routes}
 
 *Arguments.* The model only ever holds `[POLICY_1]`. For a system action that is enough, as the model proposes the action with the surrogate, and the device, which holds the vault, completes it. For a model-executed tool however, the backend needs the real value, and it should not get it by having the device reveal the vault. Instead, the argument is taken from what the backend is already entitled to know, i.e. the signed-in customer's own records, so "my policy" resolves to the customer's policies through their authenticated session instead of the number they typed. If the customer has more than one, the assistant asks which one, using a label that is not an identifier. A typed identifier that does not belong to the signed-in customer is never resolved.
 
@@ -108,7 +114,7 @@ Redacting what the customer types only closes one path across the boundary. As T
 
 ## Limitations and defense in depth {#sec:pii-limits}
 
-None of the layers is assumed to be complete on its own, so they are stacked, and Table 5.4 lists them in the order the data meets them.
+None of the layers is assumed to be complete on its own, so they are stacked, and Table \ref{tbl:pii-layers} lists them in the order the data meets them.
 
 | Layer | Where | Catches |
 |---|---|---|
@@ -117,6 +123,8 @@ None of the layers is assumed to be complete on its own, so they are stacked, an
 | 3. Declared fields and slots | Tool gateway | Business data the model does not need |
 | 4. Output check | Evaluators | Identifiers or unissued surrogates in the reply |
 | 5. Masked, short-lived traces; audit by hash | Observability and audit | Retention of whatever still got through |
+
+Table: Layers of protection, in the order the data meets them \label{tbl:pii-layers}
 
 Even with these layers, the design has the following limits.
 

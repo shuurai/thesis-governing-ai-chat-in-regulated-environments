@@ -48,7 +48,7 @@ H4 names mid-range devices. One of the two phones is a recent flagship, while th
 
 ## Revisiting the requirements {#sec:disc-requirements}
 
-Chapter \ref{sec:problem} derived ten requirements, and Chapter \ref{sec:cases} set the case product against them as it stands. Table 12.1 returns to them with the evidence of the experiments. A requirement is marked *met* where the experiments or the case provide direct evidence, *met, with a qualification* where that evidence holds only under a stated condition, *met by design* where the design and the product meet it but no experiment measured it, *partly met* where the evidence covers only part of it, and *not evaluated* where the thesis gives the design but no test.
+Chapter \ref{sec:problem} derived ten requirements, and Chapter \ref{sec:cases} set the case product against them as it stands. Table \ref{tbl:disc-requirements} returns to them with the evidence of the experiments. A requirement is marked *met* where the experiments or the case provide direct evidence, *met, with a qualification* where that evidence holds only under a stated condition, *met by design* where the design and the product meet it but no experiment measured it, *partly met* where the evidence covers only part of it, and *not evaluated* where the thesis gives the design but no test.
 
 | Req. | Status | Evidence and qualification |
 |---|---|---|
@@ -62,6 +62,8 @@ Chapter \ref{sec:problem} derived ten requirements, and Chapter \ref{sec:cases} 
 | R8 No runtime per customer | Met by design | One shared, stateless backend per organization (Chapter \ref{sec:cases}); cost was not measured |
 | R9 Tool use within the boundary | Met | System actions and reduced results kept personal values out of the model's context without loss of success (Experiment E) |
 | R10 Services context under governance | Not evaluated | Designed (Chapter \ref{sec:memory}) and built in the product; outside the experiments by scope |
+
+Table: The requirements revisited with the evidence of the experiments \label{tbl:disc-requirements}
 
 This shows the same pattern as the case chapter, from the side of the evidence. The requirements about where data lives and what reaches the model are met, and the experiments give direct evidence for them. The requirement about the quality of what comes back, R5, is the one only partly met, and where the work points most clearly to what has to change. Two of the qualifications in the table, the content kept when capture is switched on and the unkeyed hash, were found by the non-retention test rather than predicted by the design. Both are small and can be fixed, however they show that a requirement such as R1 needs a test that searches every place, in addition to an inventory of what the system is supposed to write.
 

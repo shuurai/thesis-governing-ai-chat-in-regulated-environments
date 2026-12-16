@@ -14,7 +14,7 @@ The concierge is the part this thesis is concerned with. It answers customers' q
 
 ## The product against the requirements {#sec:case-requirements}
 
-Table 9.1 sets the product, as of December 2026, against the requirements of Section \ref{sec:problem-requirements}.
+Table \ref{tbl:case-requirements} sets the product, as of December 2026, against the requirements of Section \ref{sec:problem-requirements}.
 
 | Req. | In the product today | Still to come |
 |---|---|---|
@@ -29,11 +29,13 @@ Table 9.1 sets the product, as of December 2026, against the requirements of Sec
 | R9 Tool use within the boundary | Cards that open prebuilt journeys; brokered calls that show the model only declared fields; figures as slots | The action handler on the device |
 | R10 Services context under governance | Built from approved service data only; rebuilt on change; forgotten on erasure | — |
 
+Table: CareVoiceOS against the requirements, December 2026 \label{tbl:case-requirements}
+
 The table shows a clear pattern, where what concerns the backend, and what it must not keep, is largely built, while what moves work onto the device, and what grades answers by risk, is on the roadmap. This is also the order of dependency, as device redaction and risk tiers are the subjects of the experiments in Chapter \ref{sec:experiments}. The experiments have since measured both. The device redactor met its latency budget on two phones, while risk tiers did not bring any tier within its illustrative limit on the stress mix, and gained little coverage over a single threshold.
 
 ## Typical requests {#sec:case-workflows}
 
-Table 9.2 shows how five typical requests are handled under the design.
+Table \ref{tbl:case-requests} shows how five typical requests are handled under the design.
 
 | Request | Tier | How it is handled | What the model sees |
 |---|---|---|---|
@@ -42,6 +44,8 @@ Table 9.2 shows how five typical requests are handled under the design.
 | "How do I start a claim?" | 2 | A short explanation and a card into the claims journey | Approved passages |
 | "How much physiotherapy do I have left?" | 3 | The limit is filled in as a slot; the balance is shown by a system action | A label for the limit; nothing about the balance |
 | "I've had an accident and need to claim" | 3 (an incident, so the safety rules apply) | Safety rules run first; then the claims journey, and a person where the insurer requires it | The request, tokenized |
+
+Table: Five typical requests under the design \label{tbl:case-requests}
 
 The design is best seen in three of them.
 
@@ -87,6 +91,8 @@ A hospital or clinic assistant books appointments, answers questions about servi
 
 ## What carries over {#sec:case-carryover}
 
+Table \ref{tbl:case-carryover} compares each element of the design across the three sectors.
+
 | Element of the design | Insurance | Retail banking | Healthcare |
 |---|---|---|---|
 | Edge context on the device | As designed | As designed | As designed; more valuable here |
@@ -97,6 +103,8 @@ A hospital or clinic assistant books appointments, answers questions about servi
 | Risk tiers | A mix of all three | Mostly Tier 3 | Tier 3 for anything clinical |
 | Approved content | Plan and benefit articles | Product terms | Clinical content, approved by clinicians |
 | Audit without transcripts | As designed | As designed | As designed |
+
+Table: Elements of the design across insurance, retail banking and healthcare \label{tbl:case-carryover}
 
 The parts of the design that concern where data lives and what is recorded carry over without change. What differs between sectors is the mix of tiers and how much the identifier and content split achieves, which affects how much of the assistant's work can be generative, but does not change the architecture.
 

@@ -41,7 +41,7 @@ confabulation (plausible but false output). The OWASP Top 10 for LLM
 Applications [@owasp-llm2025] ranks sensitive information disclosure second
 among the security risks of LLM applications.
 
-_What this means for design._ The same five constraints come up across these regimes, and they are what shapes the architecture in Chapter \ref{sec:architecture}:
+_What this means for design._ The same five constraints come up across these regimes, and they are what shapes the architecture in Chapter \ref{sec:architecture} (Table \ref{tbl:bg-constraints}).
 
 | Constraint                                                     | Typical source                          | Design consequence                                                   |
 | -------------------------------------------------------------- | --------------------------------------- | -------------------------------------------------------------------- |
@@ -50,6 +50,8 @@ _What this means for design._ The same five constraints come up across these reg
 | Minimize personal data sent to AI models                       | PCPD framework; HIPAA minimum necessary | Redact or tokenize before any request leaves the customer's control  |
 | Monitor output and keep humans in the loop for high-risk cases | HKMA 2024; EU AI Act                    | Tiered output checks; human review and opt-out for high-risk answers |
 | Show what happened                                             | All of the above                        | Audit trail of decisions without retaining the conversation          |
+
+Table: Design constraints that recur across the regimes reviewed \label{tbl:bg-constraints}
 
 ## Existing conversational AI architectures {#sec:bg-architectures}
 

@@ -15,3 +15,5 @@ Working checklist — remove this appendix (or turn it into a real artefact inde
 | CareVoice case write-up | Text | Map architecture to the product | Chapter \ref{sec:cases} | Not started |
 | Threshold calibration results | Data | Knee-point analysis | Exp. C | Not started |
 | Architecture diagram | Diagram | Edge ↔ Backend ↔ LLM data flow | Figures | Not started |
+
+Table: Research deliverables \label{tbl:app-deliverables}

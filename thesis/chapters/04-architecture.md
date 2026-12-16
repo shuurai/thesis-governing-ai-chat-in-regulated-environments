@@ -8,7 +8,7 @@ Chapter \ref{sec:problem} stated the problem as five tensions (T1–T5) and ten 
 
 The architecture divides the system into three zones of decreasing trust, which are the customer's device, the organization's backend, and the LLM inference (Figure \ref{fig:architecture}). After a turn has ended, the device is the only place where conversational content exists in readable form, as the backend processes each turn and then keeps nothing conversational. The model only sees what the backend sends it for a single inference, whether the organization hosts the model itself or uses an external service.
 
-Table 4.1 places the kinds of data from Section \ref{sec:problem-setting} in these zones.
+Table \ref{tbl:arch-zones} places the kinds of data from Section \ref{sec:problem-setting} in these zones.
 
 | Context | Kind of data | Lives | Reaches the backend or the model as | Kept by the backend |
 |---|---|---|---|---|
@@ -17,6 +17,8 @@ Table 4.1 places the kinds of data from Section \ref{sec:problem-setting} in the
 | Customer services context | Service records | Backend business systems | To the device directly, for display; to the model only as reduced fields or value slots | Yes, under existing rules |
 | Customer services context | Services-derived context | Backend, sealed | To the model as a short, minimized note built from approved items | Yes, while approvals and consent hold |
 | — | Audit evidence | Backend audit log | Written by the backend as hashes, identifiers and codes | Yes, without conversational content |
+
+Table: Where each kind of data lives in the design \label{tbl:arch-zones}
 
 The design is therefore a hybrid in the sense of Section \ref{sec:bg-architectures}. The model, the approved knowledge and the business tools stay on the server, where the organization can govern them, while the customer's words and what is remembered about them stay on the customer's own device.
 
@@ -92,7 +94,7 @@ Consider a customer who asks: *"Is physiotherapy covered under policy NW-4829137
 9. **Pipeline: fill, seal, record.** Slots are filled with approved values. The session context is updated and sealed again. A turn record is written to the audit log.
 10. **Device: restore and store.** The device restores surrogates in the reply, shows the answer and any action, and saves the turn in the chat store with the new sealed context.
 
-Table 4.2 summarizes how tier and kind of request select the executor.
+Table \ref{tbl:arch-executor} summarizes how tier and kind of request select the executor.
 
 | Tier | Kind of request | Executor | What the model sees |
 |---|---|---|---|
@@ -101,7 +103,11 @@ Table 4.2 summarizes how tier and kind of request select the executor.
 | 3 Transactional | Customer-specific value to display | System action on the device | Nothing about the value |
 | 3 Transactional | Answer that depends on reasoning over customer data | Model-executed tool through the gateway, stricter checks, human review where required | Declared fields only; exact values as slots |
 
+Table: How the tier and the kind of request select the executor of a tool \label{tbl:arch-executor}
+
 ## How the design meets the requirements {#sec:arch-requirements}
+
+Table \ref{tbl:arch-requirements} sets out how the design meets each requirement, its limits, and where each is examined and tested.
 
 | Req. | Met by | Limits | Examined in | Tested by |
 |---|---|---|---|---|
@@ -116,11 +122,13 @@ Table 4.2 summarizes how tier and kind of request select the executor.
 | R9 | System actions; tool gateway with declared fields; value slots | Model cannot reason over what it never sees | Ch. \ref{sec:pii} | Exp. E |
 | R10 | Services context built from approved service data only; explicit bridge between the two contexts (P8) | Relies on the organization's data governance | Ch. \ref{sec:memory} | Outside the experiments |
 
+Table: How the design meets each requirement \label{tbl:arch-requirements}
+
 R2, R6 and R8 are argued by design rather than measured. R10 concerns the customer services context, which is part of the design but outside the experimental scope of this thesis (Section \ref{sec:problem-scope}).
 
 ## Implementation status in CareVoiceOS {#sec:arch-case}
 
-The architecture grew out of work on the conversational concierge of CareVoiceOS (v4.0), by The CareVoice Limited, and parts of it run there today. Other parts are proposed in this thesis and are not yet built. This thesis is written as the reference design for that product. Where the two differ, the thesis describes the target design, and Table 4.3 lists the status as of December 2026. Chapter \ref{sec:cases} describes the product and the case in full.
+The architecture grew out of work on the conversational concierge of CareVoiceOS (v4.0), by The CareVoice Limited, and parts of it run there today. Other parts are proposed in this thesis and are not yet built. This thesis is written as the reference design for that product. Where the two differ, the thesis describes the target design, and Table \ref{tbl:arch-status} lists the status as of December 2026. Chapter \ref{sec:cases} describes the product and the case in full.
 
 | Element | Status |
 |---|---|
@@ -141,6 +149,8 @@ The architecture grew out of work on the conversational concierge of CareVoiceOS
 | Action handler that resolves surrogates and calls a business API on the device | **Roadmap** |
 | Risk tiers with per-tier thresholds and fallbacks | **Roadmap** |
 | Long-term memory with a memory view | Built on the server, sealed with a key held for the customer; on the device is the target (see below) |
+
+Table: Implementation status in CareVoiceOS, December 2026 \label{tbl:arch-status}
 
 As the product is the first implementation of this reference design, three of its differences from the design need explaining.
 

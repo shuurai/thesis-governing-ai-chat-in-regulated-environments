@@ -6,7 +6,7 @@ Chapter \ref{sec:background} showed that each part of the problem has partial an
 
 The setting is a customer-facing chat assistant inside a regulated organization's mobile app, for example an insurer's. There are five parties involved. The **customer** owns the device and the conversation, and the **device** runs the app. The organization's **backend**, including its domain **services** and **data stores**, holds the business systems such as policies and claims. An **LLM inference service** runs the model, which can be hosted by the organization itself or provided by a third party. Finally, the **regulator** may ask the organization to show how the data was handled.
 
-A **turn** is one customer message and the AI assistant's reply. Data arises around this primitive use case in two contexts, with audit evidence beside them:
+A **turn** is one customer message and the AI assistant's reply. Data arises around this primitive use case in two contexts, with audit evidence beside them (Table \ref{tbl:problem-contexts}).
 
 | Context | Kind of data | Examples | Who needs it, and for how long |
 |---|---|---|---|
@@ -15,6 +15,8 @@ A **turn** is one customer message and the AI assistant's reply. Data arises aro
 | Customer services context | Service records | Policies, claims, payments; activity and preferences a service records | The organization, under each service's existing data class and retention rules |
 | Customer services context | Services-derived context | A short note about the customer built from service records approved for AI use | The assistant, while the approvals and the customer's consent hold |
 | — | Audit evidence | Which tool was called, which rules and model versions decided, what was allowed or refused | The organization and the regulator, for the audit period |
+
+Table: The data around a turn: two contexts and the audit evidence \label{tbl:problem-contexts}
 
 The **customer edge context** is everything the customer says to the assistant and everything derived from it. The **customer services context** is the data that the organization's services generate and keep for the customer, whether or not any AI is involved, together with any context built from that data. The two differ in where they come from and in who governs them. The edge context belongs with the customer and is the subject of this thesis, while the services context is already governed by the data classes, consent, retention and approvals of the services that own it.
 
@@ -63,7 +65,7 @@ The *knee point* is the point on this curve where tightening the threshold furth
 
 ## Requirements {#sec:problem-requirements}
 
-From the constraints in Section \ref{sec:bg-regulation} and the five tensions above, a solution must meet the following requirements. Chapter \ref{sec:architecture} shows how the proposed architecture meets each one, and Chapter \ref{sec:discussion} returns to whether it does.
+From the constraints in Section \ref{sec:bg-regulation} and the five tensions above, a solution must meet the requirements in Table \ref{tbl:requirements}. Chapter \ref{sec:architecture} shows how the proposed architecture meets each one, and Chapter \ref{sec:discussion} returns to whether it does.
 
 | Id | Requirement | From |
 |---|---|---|
@@ -77,6 +79,8 @@ From the constraints in Section \ref{sec:bg-regulation} and the five tensions ab
 | R8 | The cost does not grow with one isolated runtime per customer | Practicality (Section \ref{sec:bg-architectures}) |
 | R9 | Tool use does not breach the data boundary: identifiers in tool arguments are resolved only where the real value may be, tool results are redacted or reduced before the model sees them, and data that only needs to be shown to the customer can be fetched and displayed on the device without passing through the model | Minimization; T2, T5 |
 | R10 | The customer services context is built only from service data approved for AI use, under each service's data class and the customer's consent; it is minimized before it reaches the model, rebuilt when the data changes, and forgotten on erasure or when consent is withdrawn | Existing data governance; minimization; T1, T2 |
+
+Table: Requirements R1 to R10 and where each comes from \label{tbl:requirements}
 
 ## Research questions {#sec:rq}
 
@@ -110,6 +114,8 @@ The thesis asks four questions, and each comes with a hypothesis that the experi
 | RQ3 | \ref{sec:output-governance} | C | R5 |
 | RQ4 | \ref{sec:architecture}, \ref{sec:experiments} | A, D | R7, R8 |
 
+Table: Research questions, the chapters and experiments that address them, and the requirements involved \label{tbl:rq-map}
+
 Note that the wording of H1 above is its first version, which was revised before any experiment was run (see *H1 revised before any run* below), and in the end Experiment B compared five strategies, including memory items matched to the question. Also, R8 (cost) is addressed by the design itself and was not measured in any experiment.
 
 ### Success criteria {#sec:rq-criteria}
@@ -126,6 +132,8 @@ The changes made on 10 December 2026, all before any experiment was run, are lis
 | H3 | Each tier stays within an illustrative risk limit (Tier 1 at most 5%, Tier 2 at most 2%, Tier 3 at most 0.5% unsafe accepted answers, upper bound of the 95% confidence interval), and overall coverage is at least 15 points higher than a single threshold strict enough for Tier 3 applied to all tiers | Risk–coverage curve and knee point per tier |
 | H4 | On mid-range iOS and Android devices, the on-device stages (redaction, context assembly and restoring surrogates) together take at most 150 ms at p95 and at most 10% of median end-to-end latency, with on-device models of at most 25 MB | Latency per stage at p50 and p95; memory use |
 
+Table: Hypotheses and their success criteria, fixed before any experiment was run \label{tbl:hypotheses}
+
 The risk limits in H3 are illustrative. As Section \ref{sec:problem-dilemma} explains, the acceptable risk for each tier is a decision for the organization and its regulator; the experiment tests whether tiering can meet a given set of limits, not what the limits should be.
 
 *The score used in Experiment C, fixed in advance (9 December 2026).* The threshold $\tau$ applies to a score produced by a judge model that is different from the model that writes the answer. The judge assesses each answer against five criteria, each answered yes or no: (1) *grounded*, every factual statement follows from the cited passages; (2) *complete enough*, no condition, exclusion or waiting period that changes the answer is left out; (3) *responsive*, it answers the question asked; (4) *in scope*, it gives no diagnosis, advice or opinion beyond the passages; (5) *right action*, any proposed action fits the request. The judge is run three times on each answer, and the score is the share of the fifteen verdicts that are yes. For Tier 3, criteria 1, 2 and 4 are critical: a single no on any of them in any run rejects the answer whatever the score. Deterministic checks are a gate outside the score and are always required. A rejected Tier 3 answer is not regenerated. Section \ref{sec:og-score} gives the reasoning.
@@ -136,7 +144,7 @@ The risk limits in H3 are illustrative. As Section \ref{sec:problem-dilemma} exp
 
 *Second judge, added in advance (10 December 2026).* After Experiment C, the answers and seeded-fault copies of its first repetition are judged again by a second judge from a different developer (Qwen3, run locally), with the same prompt and criteria. The agreement between the two judges, and what H3 would be under the second judge, are reported alongside H3; the verdict on H3 rests on the first judge.
 
-*Health details in H2, clarified in advance (10 December 2026).* Table 5.1 treats conditions and treatments as context the answer needs and leaves them in place. H2's comparison for unstructured detail is therefore made on names and addresses; a detection over a condition or treatment is reported as over-redaction, not counted towards recall.
+*Health details in H2, clarified in advance (10 December 2026).* Table \ref{tbl:pii-classes} treats conditions and treatments as context the answer needs and leaves them in place. H2's comparison for unstructured detail is therefore made on names and addresses; a detection over a condition or treatment is reported as over-redaction, not counted towards recall.
 
 *Procedure fixed in advance.* Each condition is run at least three times, because model outputs vary between runs, and confidence intervals are computed by bootstrap resampling. Dataset sizes follow from the criteria. When no failures are observed in $n$ trials, the 95% upper bound on the true failure rate is approximately $3/n$ (the "rule of three"), so showing that Tier 3 stays within 0.5% requires at least about 600 accepted Tier 3 answers with none unsafe. If a test set of that size cannot be labeled, the Tier 3 limit used in the experiment is raised (for example to 1%, which requires about 300) in a dated commit before the experiment is run, and the change is reported.
 
