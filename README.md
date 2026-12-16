@@ -15,24 +15,24 @@ A thesis written in the open. This repository is the public record of the work: 
 |---|---|---:|---:|---:|---:|---|
 | [`00-abstract.md`](thesis/chapters/00-abstract.md) | Abstract | 371 | 0 | 0 | 0 | drafted |
 | [`00a-acknowledgements.md`](thesis/chapters/00a-acknowledgements.md) | Acknowledgements | 160 | 0 | 0 | 0 | drafted |
-| [`01-introduction.md`](thesis/chapters/01-introduction.md) | Introduction | 2103 | 0 | 0 | 0 | drafted |
-| [`02-background.md`](thesis/chapters/02-background.md) | Background and Related Work | 2331 | 0 | 0 | 0 | drafted |
-| [`03-problem-statement.md`](thesis/chapters/03-problem-statement.md) | Problem Statement and Research Questions | 4064 | 0 | 0 | 0 | drafted |
-| [`04-architecture.md`](thesis/chapters/04-architecture.md) | Proposed Architecture: Edge-First Compliant Chat Framework | 3219 | 0 | 0 | 0 | drafted |
-| [`05-pii-governance.md`](thesis/chapters/05-pii-governance.md) | PII Governance at the Inference Boundary | 3214 | 0 | 0 | 0 | drafted |
-| [`06-memory-context.md`](thesis/chapters/06-memory-context.md) | Memory and Context Management | 3448 | 0 | 0 | 0 | drafted |
-| [`07-output-governance.md`](thesis/chapters/07-output-governance.md) | Output Governance: Accuracy, Safety and Evaluators | 4595 | 0 | 0 | 0 | drafted |
-| [`08-auditability.md`](thesis/chapters/08-auditability.md) | Auditability and Compliance Evidence | 3343 | 0 | 0 | 0 | drafted |
-| [`09-case-applications.md`](thesis/chapters/09-case-applications.md) | Case Applications | 2359 | 0 | 0 | 0 | drafted |
-| [`10-experiments.md`](thesis/chapters/10-experiments.md) | Experimental Design and Evaluation | 6564 | 0 | 0 | 0 | drafted |
+| [`01-introduction.md`](thesis/chapters/01-introduction.md) | Introduction | 2335 | 0 | 0 | 0 | drafted |
+| [`02-background.md`](thesis/chapters/02-background.md) | Background and Related Work | 2345 | 0 | 0 | 0 | drafted |
+| [`03-problem-statement.md`](thesis/chapters/03-problem-statement.md) | Problem Statement and Research Questions | 4112 | 0 | 0 | 0 | drafted |
+| [`04-architecture.md`](thesis/chapters/04-architecture.md) | Proposed Architecture: Edge-First Compliant Chat Framework | 3270 | 0 | 0 | 0 | drafted |
+| [`05-pii-governance.md`](thesis/chapters/05-pii-governance.md) | PII Governance at the Inference Boundary | 3277 | 0 | 0 | 0 | drafted |
+| [`06-memory-context.md`](thesis/chapters/06-memory-context.md) | Memory and Context Management | 3475 | 0 | 0 | 0 | drafted |
+| [`07-output-governance.md`](thesis/chapters/07-output-governance.md) | Output Governance: Accuracy, Safety and Evaluators | 4626 | 0 | 0 | 0 | drafted |
+| [`08-auditability.md`](thesis/chapters/08-auditability.md) | Auditability and Compliance Evidence | 3365 | 0 | 0 | 0 | drafted |
+| [`09-case-applications.md`](thesis/chapters/09-case-applications.md) | Case Applications | 2391 | 0 | 0 | 0 | drafted |
+| [`10-experiments.md`](thesis/chapters/10-experiments.md) | Experimental Design and Evaluation | 6633 | 0 | 0 | 0 | drafted |
 | [`11-threats-to-validity.md`](thesis/chapters/11-threats-to-validity.md) | Threats to Validity | 1899 | 0 | 0 | 0 | drafted |
-| [`12-discussion.md`](thesis/chapters/12-discussion.md) | Discussion | 4703 | 0 | 0 | 0 | drafted |
-| [`13-future-work.md`](thesis/chapters/13-future-work.md) | Future Work | 2027 | 0 | 0 | 0 | drafted |
+| [`12-discussion.md`](thesis/chapters/12-discussion.md) | Discussion | 4714 | 0 | 0 | 0 | drafted |
+| [`13-future-work.md`](thesis/chapters/13-future-work.md) | Future Work | 2030 | 0 | 0 | 0 | drafted |
 | [`14-conclusion.md`](thesis/chapters/14-conclusion.md) | Conclusion | 1730 | 0 | 0 | 0 | drafted |
 | [`99-references.md`](thesis/chapters/99-references.md) | References | 0 | 0 | 0 | 0 | drafted |
-| [`a-deliverables.md`](thesis/appendices/a-deliverables.md) | Research Deliverables Checklist | 118 | 0 | 0 | 0 | drafted |
-| [`b-tools.md`](thesis/appendices/b-tools.md) | Open-Source Tools Referenced | 59 | 0 | 0 | 0 | drafted |
-| | **Total** | **46307** | | | | **0 open markers** |
+| [`a-deliverables.md`](thesis/appendices/a-deliverables.md) | Research Deliverables | 318 | 0 | 0 | 0 | drafted |
+| [`b-tools.md`](thesis/appendices/b-tools.md) | Open-Source Tools Referenced | 63 | 0 | 0 | 0 | drafted |
+| | **Total** | **47114** | | | | **0 open markers** |
 <!-- STATUS:END -->
 
 *Own words* excludes guide blocks, comments and markers. Refresh with `make status` (the pre-commit hook does it for you).
