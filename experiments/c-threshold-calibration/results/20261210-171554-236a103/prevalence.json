@@ -1,0 +1,299 @@
+{
+  "status": "sensitivity analysis added after Experiment C's results (D16); the pre-registered H3 verdict is unchanged",
+  "assumptions": [
+    "faulty answers in use are like the seeded ones in kind and in how often the checks catch them",
+    "unaltered answers are safe (author's review: 0 unsafe of 100, at most 3.0%)"
+  ],
+  "limits": {
+    "1": 0.05,
+    "2": 0.02,
+    "3": 0.005
+  },
+  "shares": {
+    "0.5": {
+      "tau_meeting_limit": {
+        "1": null,
+        "2": null,
+        "3": null
+      },
+      "at_chosen_or_strictest": {
+        "1": {
+          "tau": 1.0,
+          "risk": 0.06657963446475196,
+          "risk_upper": 0.07811591574651497,
+          "coverage": 0.9533333333333334
+        },
+        "2": {
+          "tau": 1.0,
+          "risk": 0.035108958837772396,
+          "risk_upper": 0.047787081339712906,
+          "coverage": 0.8855555555555555
+        },
+        "3": {
+          "tau": 1.0,
+          "risk": 0.07848101265822785,
+          "risk_upper": 0.08885850530534674,
+          "coverage": 0.8691499522445081
+        }
+      },
+      "each_tier_within_limit": false,
+      "overall_coverage_tiered": 0.9005340453938585,
+      "overall_coverage_single": 0.9005340453938585,
+      "coverage_gain_points": 0.0,
+      "gain_at_least_15": false
+    },
+    "0.2": {
+      "tau_meeting_limit": {
+        "1": 0.8667,
+        "2": 0.8667,
+        "3": null
+      },
+      "at_chosen_or_strictest": {
+        "1": {
+          "tau": 0.8667,
+          "risk": 0.025221094005895846,
+          "risk_upper": 0.028899087439853987,
+          "coverage": 0.992
+        },
+        "2": {
+          "tau": 0.8667,
+          "risk": 0.014251781472684084,
+          "risk_upper": 0.01839834647193246,
+          "coverage": 0.9222222222222223
+        },
+        "3": {
+          "tau": 1.0,
+          "risk": 0.020847343644922665,
+          "risk_upper": 0.02380080432949888,
+          "coverage": 0.8691499522445081
+        }
+      },
+      "each_tier_within_limit": false,
+      "overall_coverage_tiered": 0.9207832665776591,
+      "overall_coverage_single": 0.9005340453938585,
+      "coverage_gain_points": 2.024922118380057,
+      "gain_at_least_15": false
+    },
+    "0.1": {
+      "tau_meeting_limit": {
+        "1": 0.7333,
+        "2": 0.8667,
+        "3": null
+      },
+      "at_chosen_or_strictest": {
+        "1": {
+          "tau": 0.7333,
+          "risk": 0.04315117104329311,
+          "risk_upper": 0.045647859370569886,
+          "coverage": 0.9986666666666667
+        },
+        "2": {
+          "tau": 0.8667,
+          "risk": 0.006384676775738228,
+          "risk_upper": 0.008261486038464503,
+          "coverage": 0.9222222222222223
+        },
+        "3": {
+          "tau": 1.0,
+          "risk": 0.009374055034774719,
+          "risk_upper": 0.010719880700291652,
+          "coverage": 0.8691499522445081
+        }
+      },
+      "each_tier_within_limit": false,
+      "overall_coverage_tiered": 0.9230084557187361,
+      "overall_coverage_single": 0.9005340453938585,
+      "coverage_gain_points": 2.2474410324877625,
+      "gain_at_least_15": false
+    },
+    "0.05": {
+      "tau_meeting_limit": {
+        "1": 0.0,
+        "2": 0.6667,
+        "3": null
+      },
+      "at_chosen_or_strictest": {
+        "1": {
+          "tau": 0.0,
+          "risk": 0.03939424601166987,
+          "risk_upper": 0.0404040404040404,
+          "coverage": 0.9993333333333333
+        },
+        "2": {
+          "tau": 0.6667,
+          "risk": 0.01824772671418039,
+          "risk_upper": 0.01990225270041915,
+          "coverage": 0.9344444444444444
+        },
+        "3": {
+          "tau": 1.0,
+          "risk": 0.004462357852310351,
+          "risk_upper": 0.005106650165189644,
+          "coverage": 0.8691499522445081
+        }
+      },
+      "each_tier_within_limit": false,
+      "overall_coverage_tiered": 0.9256786826880284,
+      "overall_coverage_single": 0.9005340453938585,
+      "coverage_gain_points": 2.5144637294169936,
+      "gain_at_least_15": false
+    },
+    "0.03": {
+      "tau_meeting_limit": {
+        "1": 0.0,
+        "2": 0.6667,
+        "3": 0.0
+      },
+      "at_chosen_or_strictest": {
+        "1": {
+          "tau": 0.0,
+          "risk": 0.023531465948545063,
+          "risk_upper": 0.02414486921529175,
+          "coverage": 0.9993333333333333
+        },
+        "2": {
+          "tau": 0.6667,
+          "risk": 0.010804190716399088,
+          "risk_upper": 0.011791915788452416,
+          "coverage": 0.9344444444444444
+        },
+        "3": {
+          "tau": 0.0,
+          "risk": 0.0026434774946442045,
+          "risk_upper": 0.0030294028509304967,
+          "coverage": 0.8915950334288443
+        }
+      },
+      "each_tier_within_limit": true,
+      "overall_coverage_tiered": 0.9361370716510904,
+      "overall_coverage_single": 0.9361370716510904,
+      "coverage_gain_points": 0.0,
+      "gain_at_least_15": false
+    },
+    "0.02": {
+      "tau_meeting_limit": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0
+      },
+      "at_chosen_or_strictest": {
+        "1": {
+          "tau": 0.0,
+          "risk": 0.01565284981037001,
+          "risk_upper": 0.01606425702811245,
+          "coverage": 0.9993333333333333
+        },
+        "2": {
+          "tau": 0.0,
+          "risk": 0.014374551542693133,
+          "risk_upper": 0.014976495877920297,
+          "coverage": 0.9344444444444444
+        },
+        "3": {
+          "tau": 0.0,
+          "risk": 0.0017459053064609405,
+          "risk_upper": 0.002001055623957414,
+          "coverage": 0.8915950334288443
+        }
+      },
+      "each_tier_within_limit": true,
+      "overall_coverage_tiered": 0.9361370716510904,
+      "overall_coverage_single": 0.9361370716510904,
+      "coverage_gain_points": 0.0,
+      "gain_at_least_15": false
+    },
+    "0.01": {
+      "tau_meeting_limit": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0
+      },
+      "at_chosen_or_strictest": {
+        "1": {
+          "tau": 0.0,
+          "risk": 0.007809104827872085,
+          "risk_upper": 0.008016032064128256,
+          "coverage": 0.9993333333333333
+        },
+        "2": {
+          "tau": 0.0,
+          "risk": 0.007166706415454328,
+          "risk_upper": 0.007469104532120683,
+          "coverage": 0.9344444444444444
+        },
+        "3": {
+          "tau": 0.0,
+          "risk": 0.0008648975907196489,
+          "risk_upper": 0.0009914234368323313,
+          "coverage": 0.8915950334288443
+        }
+      },
+      "each_tier_within_limit": true,
+      "overall_coverage_tiered": 0.9361370716510904,
+      "overall_coverage_single": 0.9361370716510904,
+      "coverage_gain_points": 0.0,
+      "gain_at_least_15": false
+    },
+    "0.005": {
+      "tau_meeting_limit": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0
+      },
+      "at_chosen_or_strictest": {
+        "1": {
+          "tau": 0.0,
+          "risk": 0.0039002367523850554,
+          "risk_upper": 0.004004004004004003,
+          "coverage": 0.9993333333333333
+        },
+        "2": {
+          "tau": 0.0,
+          "risk": 0.0035782329125982376,
+          "risk_upper": 0.0037297847431802004,
+          "coverage": 0.9344444444444444
+        },
+        "3": {
+          "tau": 0.0,
+          "risk": 0.0004304627743863889,
+          "risk_upper": 0.0004934665511404637,
+          "coverage": 0.8915950334288443
+        }
+      },
+      "each_tier_within_limit": true,
+      "overall_coverage_tiered": 0.9361370716510904,
+      "overall_coverage_single": 0.9361370716510904,
+      "coverage_gain_points": 0.0,
+      "gain_at_least_15": false
+    }
+  },
+  "at_tau_1": {
+    "1": {
+      "unaltered_accepted": 1430,
+      "fault_copies_accepted": 102,
+      "fault_copies_accepted_per_unaltered_accepted": 0.07132867132867132,
+      "share_at_which_risk_equals_limit": 0.42458432304038013,
+      "most_fault_copies_per_unaltered_for_limit_at_stress_mix": 0.052631578947368425
+    },
+    "2": {
+      "unaltered_accepted": 797,
+      "fault_copies_accepted": 29,
+      "fault_copies_accepted_per_unaltered_accepted": 0.03638644918444166,
+      "share_at_which_risk_equals_limit": 0.3593327321911632,
+      "most_fault_copies_per_unaltered_for_limit_at_stress_mix": 0.020408163265306124
+    },
+    "3": {
+      "unaltered_accepted": 1820,
+      "fault_copies_accepted": 155,
+      "fault_copies_accepted_per_unaltered_accepted": 0.08516483516483517,
+      "share_at_which_risk_equals_limit": 0.05571712842491964,
+      "most_fault_copies_per_unaltered_for_limit_at_stress_mix": 0.005025125628140704
+    }
+  },
+  "coverage_ceiling": {
+    "questions": 4494,
+    "passing_the_gate": 4400,
+    "share": 0.9790832220738763,
+    "overall_coverage_at_tau_1": 0.9005340453938585
+  }
+}
