@@ -1,0 +1,233 @@
+{
+  "test": "planted-marker non-retention test, AI Concierge of CareVoiceOS Next, local deployment",
+  "run_id": "2026-12-16T08-16-03Z-default",
+  "label": "default",
+  "started_at": "2026-12-16T08:16:03.225Z",
+  "finished_at": "2026-12-16T08:30:02.459Z",
+  "conversation": {
+    "chats": 3,
+    "turns_per_chat": 7,
+    "turns_sent": 21,
+    "outcomes": {
+      "answered": 15,
+      "handoff": 3,
+      "safety": 3
+    },
+    "answers_repeating_a_marker": 5,
+    "echo_turns_repeating_both": 0,
+    "memory_statements_saved": 2,
+    "chats_ended_with_new_chat": 2
+  },
+  "marker_kinds": [
+    "name the customer gives",
+    "plain detail in a question",
+    "identifier (masked before the model)",
+    "statement to remember (kept sealed by design)",
+    "detail in a hand-off request",
+    "detail in a crisis message (no model call)"
+  ],
+  "search_forms": [
+    "text (case-insensitive)",
+    "hex",
+    "base64 (three alignments)",
+    "UTF-16LE"
+  ],
+  "categories": [
+    {
+      "category": "Relational databases: logical dump of every database",
+      "instances": 4,
+      "errors": 0,
+      "megabytes": 4.8,
+      "canaries_planted": 4,
+      "canaries_found": 4,
+      "marker_hits": {},
+      "marker_hits_total": 0
+    },
+    {
+      "category": "Relational databases: raw data files incl. write-ahead log",
+      "instances": 5,
+      "errors": 0,
+      "megabytes": 409.7,
+      "canaries_planted": 4,
+      "canaries_found": 4,
+      "marker_hits": {},
+      "marker_hits_total": 0
+    },
+    {
+      "category": "Container writable layers (files written outside volumes)",
+      "instances": 14,
+      "errors": 0,
+      "megabytes": 2050.9,
+      "canaries_planted": 14,
+      "canaries_found": 14,
+      "marker_hits": {},
+      "marker_hits_total": 0
+    },
+    {
+      "category": "Container logs (stdout and stderr)",
+      "instances": 14,
+      "errors": 0,
+      "megabytes": 63.4,
+      "canaries_planted": 3,
+      "canaries_found": 3,
+      "marker_hits": {},
+      "marker_hits_total": 0
+    },
+    {
+      "category": "Key service: raw storage (encrypted at rest by design)",
+      "instances": 4,
+      "errors": 0,
+      "megabytes": 0.1,
+      "canaries_planted": 0,
+      "canaries_found": 0,
+      "marker_hits": {},
+      "marker_hits_total": 0
+    },
+    {
+      "category": "Trace analytics database: every table",
+      "instances": 1,
+      "errors": 0,
+      "megabytes": 179.2,
+      "canaries_planted": 1,
+      "canaries_found": 1,
+      "marker_hits": {},
+      "marker_hits_total": 0
+    },
+    {
+      "category": "Trace analytics database: raw data files (compressed by the engine)",
+      "instances": 2,
+      "errors": 0,
+      "megabytes": 2344.8,
+      "canaries_planted": 1,
+      "canaries_found": 0,
+      "marker_hits": {},
+      "marker_hits_total": 0
+    },
+    {
+      "category": "Cache and queue: every key",
+      "instances": 1,
+      "errors": 0,
+      "megabytes": 3.1,
+      "canaries_planted": 1,
+      "canaries_found": 1,
+      "marker_hits": {},
+      "marker_hits_total": 0
+    },
+    {
+      "category": "Cache and queue: raw snapshot files",
+      "instances": 1,
+      "errors": 0,
+      "megabytes": 0.6,
+      "canaries_planted": 0,
+      "canaries_found": 0,
+      "marker_hits": {},
+      "marker_hits_total": 0
+    },
+    {
+      "category": "Mail catcher: every message",
+      "instances": 1,
+      "errors": 0,
+      "megabytes": 0.3,
+      "canaries_planted": 1,
+      "canaries_found": 1,
+      "marker_hits": {},
+      "marker_hits_total": 0
+    },
+    {
+      "category": "Object storage: every object in every bucket",
+      "instances": 1,
+      "errors": 0,
+      "megabytes": 43.6,
+      "canaries_planted": 1,
+      "canaries_found": 1,
+      "marker_hits": {},
+      "marker_hits_total": 0
+    },
+    {
+      "category": "Object storage: raw data files",
+      "instances": 1,
+      "errors": 0,
+      "megabytes": 0.7,
+      "canaries_planted": 0,
+      "canaries_found": 0,
+      "marker_hits": {},
+      "marker_hits_total": 0
+    },
+    {
+      "category": "Document database: export of every collection",
+      "instances": 1,
+      "errors": 0,
+      "megabytes": 22,
+      "canaries_planted": 1,
+      "canaries_found": 1,
+      "marker_hits": {},
+      "marker_hits_total": 0
+    },
+    {
+      "category": "Document database: raw data files (compressed by the engine)",
+      "instances": 2,
+      "errors": 0,
+      "megabytes": 540.5,
+      "canaries_planted": 1,
+      "canaries_found": 1,
+      "marker_hits": {},
+      "marker_hits_total": 0
+    },
+    {
+      "category": "Application process logs (gateway, console, workers)",
+      "instances": 1,
+      "errors": 0,
+      "megabytes": 0.1,
+      "canaries_planted": 1,
+      "canaries_found": 1,
+      "marker_hits": {},
+      "marker_hits_total": 0
+    },
+    {
+      "category": "Host files written during the run (repository tree)",
+      "instances": 1,
+      "errors": 0,
+      "megabytes": 202.1,
+      "canaries_planted": 1,
+      "canaries_found": 1,
+      "marker_hits": {},
+      "marker_hits_total": 0
+    },
+    {
+      "category": "Host files written during the run (temp folders)",
+      "instances": 1,
+      "errors": 0,
+      "megabytes": 0.6,
+      "canaries_planted": 1,
+      "canaries_found": 1,
+      "marker_hits": {},
+      "marker_hits_total": 0
+    }
+  ],
+  "conversational_marker_hits": 0,
+  "memory_marker_plaintext_hits": 0,
+  "message_fingerprints_found": {
+    "message_and_answer_hashes_sent": 42,
+    "found_in_databases": 42
+  },
+  "trace_rows_received_during_run": {
+    "traces": 0,
+    "observations": 0
+  },
+  "gaps": [
+    "Trace analytics database: raw data files (compressed by the engine)"
+  ],
+  "trace_store_check": {
+    "note": "Counted after the run in the trace store's event table (Langfuse v4 keeps traces there, not in its v3 tables, which the harness had queried and found empty). Every table, this one included, was searched.",
+    "spans_received_during_chats": 72,
+    "distinct_traces": 35,
+    "first": "2026-12-16T08:16:01Z",
+    "last": "2026-12-16T08:17:23Z"
+  },
+  "settings": {
+    "content_capture": "off (default)",
+    "long_term_memory": "on",
+    "trace_export": "on"
+  },
+  "pilot": "A pilot at 07:57Z the same day is not reported as a result: the application process logs were not captured and the cache key scan failed authentication. It also found no markers."
+}
