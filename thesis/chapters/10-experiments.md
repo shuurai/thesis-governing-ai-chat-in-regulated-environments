@@ -158,20 +158,32 @@ The risk comes almost entirely from one kind of fault. The deterministic checks 
 
 ## Experiment D: Latency on devices {#sec:exp-d}
 
-**[YOU WRITE]** **[EXPERIMENT REQUIRED]** **[DATA / SOURCE NEEDED]**
+**[YOU WRITE]** **[EXPERIMENT REQUIRED]**
 
 ::: guide
 **Draft**
 
 *Hypothesis and criteria.* H4, with the criteria of Section \ref{sec:rq-criteria}.
 
-*Method.* A small test application runs the rule layer and the chosen NER model on a mid-range iPhone and a mid-range Android phone, over a fixed sample of messages from the dataset, and logs the time taken by each on-device stage. Network and model times are taken from the runs of Experiments B and C. The devices, operating systems and runtimes are named in the results.
+*Method.* A test page, published in the repository, runs the on-device stages in the phone's browser over 500 messages of the dataset, five times; the first repetition is a warm-up and is left out. The stages are those of the design: the rule layer (normalisation, patterns, check digits), the NER model, merging the detections into typed surrogates, assembling the context as it is sent, and restoring slots and surrogates in a reply. The rule layer is the thesis's own, ported to JavaScript and checked to give exactly the same detections and redactions as the Python version on 1,054 texts. The model is the same file as in Experiment A (`newmean-pii-small`, 7.1 MB), run through its publisher's SDK with onnxruntime-web, the browser build of ONNX Runtime; the SDK's own WebAssembly engine is reported beside it. Before running, the page or the computer serving it checks the model file against its published SHA-256. Stages that take well under a millisecond are repeated and averaged, because phone browsers round their clock. End-to-end latency is the on-device time plus the median model call of Experiment B (1.15 s); network time is not included, which makes the device's share larger, not smaller. A browser measures the path an app's web view would take (WebAssembly), as decision D5 anticipated; a native runtime may be faster.
 
-*Materials.* [`experiments/d-latency/`](https://github.com/shuurai/thesis-governing-ai-chat-in-regulated-environments/tree/main/experiments/d-latency). **[DATA / SOURCE NEEDED]** Name where the test application's code is published.
+*Materials.* [`experiments/d-latency/`](https://github.com/shuurai/thesis-governing-ai-chat-in-regulated-environments/tree/main/experiments/d-latency); the page is [`experiments/d-latency/web/`](https://github.com/shuurai/thesis-governing-ai-chat-in-regulated-environments/tree/main/experiments/d-latency/web), served by GitHub Pages or from the author's computer (`serve.py`).
 
 *Results so far.* As decided in advance (decision D5), the stages were first measured on a desktop CPU, as an indication. On an Apple-silicon Mac, with ONNX Runtime on one thread, over 500 messages repeated five times, the on-device stages together took 12.6 ms at the median and 19.8 ms at p95 with `newmean-pii-small` (7.1 MB), and 17.1 ms and 25.4 ms with Rampart (14.7 MB). Almost all of it is the NER model: the rules took 0.15 ms at p95, and context assembly and restoring surrogates under 0.03 ms each. The median model call in Experiment B took 1.15 s, so on this machine the device's share is about 1%. Both models are under the 25 MB limit.
 
-**[EXPERIMENT REQUIRED]** The measurements on a mid-range iPhone and a mid-range Android phone, which H4 requires: per-stage and end-to-end latency at p50 and p95, the share of end-to-end time spent on the device, and memory use. Until then H4 is not tested; the desktop figures suggest a wide margin, but phones are several times slower than a desktop CPU.
+*Phones.* Table 10.4 gives the phones measured so far.
+
+| Device | Engine | On-device p50 | On-device p95 | Share of end-to-end |
+|---|---|---|---|---|
+| Xiaomi 14 Pro (Android 16, Microsoft Edge 159) | onnxruntime-web | 51.2 ms | 102.3 ms | 4.3% |
+| Xiaomi 14 Pro (Android 16, Microsoft Edge 159) | SDK's own engine | 39.5 ms | 67.9 ms | 3.3% |
+| **[EXPERIMENT REQUIRED]** iPhone 14 (Safari) | onnxruntime-web | | | |
+| **[EXPERIMENT REQUIRED]** iPhone 14 (Safari) | SDK's own engine | | | |
+| **[EXPERIMENT REQUIRED]** A mid-range Android phone | onnxruntime-web | | | |
+
+On the Xiaomi 14 Pro the model accounts for almost all of the time again: the rules took 0.06 ms at p95, merging, assembly and restoring under 0.01 ms together. All three criteria of H4 were met on this phone: 102.3 ms at p95 against 150 ms, 4.3% of end-to-end time against 10%, and a 7.1 MB model against 25 MB. The page was also run in the iOS Simulator on the author's Mac, which showed that it works in WebKit, the engine of every browser on iOS; its timings measure the Mac, not an iPhone, and are not used.
+
+*Status of H4.* H4 asks for mid-range iOS and Android devices. The Xiaomi 14 Pro is a flagship, and its p95 with onnxruntime-web is two thirds of the limit, so a slower phone could exceed it; the SDK's own engine leaves more room. Until a mid-range Android phone and an iPhone are measured, H4 is not tested as specified. **[EXPERIMENT REQUIRED]** Run the page on an iPhone 14 and on a mid-range Android phone, and update the table, the verdict and the summary (Section \ref{sec:exp-summary}).
 :::
 
 ## Experiment E: Tool use and the data boundary {#sec:exp-e}
@@ -189,7 +201,7 @@ The risk comes almost entirely from one kind of fault. The deterministic checks 
 
 *Settings.* Five show-only and four reason-over-data request types (decision D10), 125 and 100 requests, three runs each. Show-only success is checked by rule; reason-over-data success by the judge (majority of three).
 
-*Results.* Table 10.4 gives task success and the sensitive values that reached the model.
+*Results.* Table 10.5 gives task success and the sensitive values that reached the model.
 
 | Requests | Condition | Success | Values reaching the model, per request |
 |---|---|---|---|
@@ -216,10 +228,10 @@ For show-only requests, system actions placed no sensitive value in the model's 
 | H2 | Structured identifiers: 100% / ≥ 95% recall; others: hybrid ≥ 15 points above rules; precision loss ≤ 2 points | 100% / 100%; names +96, addresses +98 points (`newmean`); no precision loss | Supported |
 | H2b | Show-only: zero exposure, within 5 points; reason-over-data: ≥ 80% less exposure, within 10 points | Zero exposure, 7.5 points better; 100% less exposure, +0.3 points | Supported |
 | H3 | Each tier within its illustrative limit; coverage ≥ 15 points above one strict threshold | No tier within its limit at any threshold (6.7%, 3.5%, 7.8% at $\tau = 1$); no coverage gain | Not supported |
-| H4 | On-device stages ≤ 150 ms at p95 and ≤ 10% of end-to-end; models ≤ 25 MB | Desktop indication: 19.8 ms at p95, about 1%, 7.1 MB; phones not yet measured | Not yet tested |
+| H4 | On-device stages ≤ 150 ms at p95 and ≤ 10% of end-to-end; models ≤ 25 MB | Xiaomi 14 Pro (flagship): 102.3 ms at p95, 4.3%, 7.1 MB; iPhone and a mid-range Android phone not yet measured **[EXPERIMENT REQUIRED]** | Not yet tested as specified (met on one flagship Android phone) |
 
 Three results go beyond the verdicts. The rule layer is reliable only for identifiers written the way it expects; a typing error leaves most of them to the NER model (Experiment A's follow-up). The output gate fails mainly by omission: a judge model rarely accepts a wrong statement, but often accepts an answer that leaves out a condition, and two judges disagree most on exactly that criterion (Experiment C). And with content capture on, the product kept model outputs that repeat what the customer wrote, although it masked the inputs (the non-retention test).
 
 
-Verdicts are *supported*, *partly supported* or *not supported*, as defined in Section \ref{sec:rq-criteria}; H4 has no verdict until it is measured on phones. Chapter \ref{sec:discussion} interprets them.
+Verdicts are *supported*, *partly supported* or *not supported*, as defined in Section \ref{sec:rq-criteria}; H4 has no verdict until it is measured on the mid-range phones it names. Chapter \ref{sec:discussion} interprets them.
 :::
