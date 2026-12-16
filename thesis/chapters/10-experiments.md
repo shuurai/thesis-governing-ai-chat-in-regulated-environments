@@ -30,11 +30,6 @@ The exact model versions, settings and dates are recorded in each run's manifest
 
 ## The synthetic dataset {#sec:exp-data}
 
-**[YOU WRITE]**
-
-::: guide
-**Draft**
-
 All experiments use synthetic data. Real conversations are not kept (R1) and could not be used if they were.
 
 The dataset is made in two layers, so that its labels are exact. First, code invents a set of fictional customers: names, addresses, policies, identity numbers and card numbers, each identifier passing its check digits, and plan benefits, limits and claims. Then the generator model writes multi-turn conversations from scenario descriptions written by the author, using placeholders where a customer would mention a personal detail. Code fills each placeholder with the invented value and records where in the text it was placed. Because code inserted every identifier, the location and type of each one is known without manual annotation.
@@ -55,14 +50,8 @@ The dataset, the scenario descriptions, the generator prompts and the knowledge 
 | Knowledge base of a fictional insurer | B, C, E | 20 articles with named facts |
 
 The identifiers recorded in Experiment A's conversations are: names 344, other people's names 78, phone numbers 163, policy numbers 169, email addresses 116, claim numbers 107, addresses 105, card numbers 90, dates of birth 84, Hong Kong identity numbers 70 and IBANs 49; and, as context that is not redacted, conditions 122 and treatments 147. The adversarial variants split an identifier across turns (38), space out its characters (21), use full-width digits (16) or zero-width characters (16), or spell it out (7). IBAN has one instance fewer than the 50 per type planned; it is reported as is. The check found four conversations in B in which the fact was stated later than planned, still outside the recent window, and corrected their recorded position; it changed nothing else.
-:::
 
 ## Experiment A: PII redaction effectiveness {#sec:exp-a}
-
-**[YOU WRITE]**
-
-::: guide
-**Draft**
 
 *Hypothesis and criteria.* H2, with the criteria of Section \ref{sec:rq-criteria}.
 
@@ -88,7 +77,7 @@ Precision on structured identifiers was 100% for the rules and for both hybrids 
 All criteria of H2 were met with either model: 100% and at least 95% recall on structured identifiers, a gain of 96 points on names and 98 on addresses with `newmean` (82 and 32 with Rampart), and no loss of precision. **H2 is supported.**
 
 *A limit of this result, and a follow-up check.* The identifiers in the dataset were written in the formats the rules were built for, so the rules' 100% shows that they cover those formats, not that they cope with others. A follow-up check, decided after A's results and not part of H2's verdict (decision D13), altered every plain structured identifier by code, and had the generator write 221 messages giving identifier values in its own formatting. A wrong or transposed digit leaves about 40% of identifiers to the rules alone, because the check digit then fails (wrong digit 39.7%, transposed 38.6%); an extra or dropped character, 0.9% and 2.4%; loose separators or a change of case, 68.4%. The hybrid with `newmean` found 91.1% to 97.1% in each case, the hybrid with Rampart 43.5% to 88.5%. In the free-form messages, recall was 94.8% for the rules, 98.0% for the hybrid with `newmean` and 94.8% with Rampart. The rules are case-sensitive; this was not changed in response, and is reported as residual risk. Materials: [`experiments/a2-robustness/`](https://github.com/shuurai/thesis-governing-ai-chat-in-regulated-environments/tree/main/experiments/a2-robustness).
-:::
+
 
 ## Experiment B: Context assembly {#sec:exp-b}
 
