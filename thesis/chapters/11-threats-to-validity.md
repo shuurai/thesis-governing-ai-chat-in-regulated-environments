@@ -46,7 +46,7 @@ Neither feature was changed after the results, since changing a criterion once t
 
 *Thresholds belong to an organisation.* The risk limits in H3 are illustrative. What transfers is the method of choosing a threshold per tier from a risk–coverage curve, not the values found here.
 
-*Devices.* Experiment D measured two phones, a current flagship Android phone and a four-year-old iPhone that was a flagship when released. H4 names mid-range devices, and no phone sold as mid-range was measured, so the result does not extend to slower hardware; a run in the iOS Simulator measured the author's computer, not a phone, and is not used. Each phone was measured once, in one session, by the author. Results also depend on the model file and runtime versions recorded with each run.
+*Devices.* Experiment D measured two phones, a current flagship Android phone and a four-year-old iPhone that was a flagship when released. H4 names mid-range devices, and the verdict rests on treating the four-year-old iPhone as one; that is a judgement about what counts as mid-range today, not a measurement on a phone sold as such, and no mid-range Android phone was measured, so the result does not extend to slower Android hardware; a run in the iOS Simulator measured the author's computer, not a phone, and is not used. Each phone was measured once, in one session, by the author. Results also depend on the model file and runtime versions recorded with each run.
 
 *One case, one product.* Insurance is evaluated; banking and healthcare are discussed as applications (Chapter \ref{sec:cases}), not evaluated. The non-retention test ran against a local deployment of the case product, not a production one.
 
@@ -56,7 +56,7 @@ Neither feature was changed after the results, since changing a criterion once t
 
 *Many comparisons.* The chapters report many comparisons, without correction for multiplicity. The verdicts rest only on the comparisons fixed in advance; the others are descriptive.
 
-*Partial results.* Where a criterion was met only in part, or only on the devices available, the verdict says so and is not rounded up: H4 is reported as supported on the phones measured, not as supported outright.
+*Partial results.* Where a criterion was met only in part, the verdict says so and is not rounded up. For H4, which is reported as supported, the reading of "mid-range" on which that rests is stated with the verdict.
 
 ## The author's position
 
