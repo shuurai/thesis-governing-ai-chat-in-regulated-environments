@@ -87,7 +87,7 @@ undertakings described a step-by-step rollout that keeps customer-facing uses
 back at the early stage, or keeps a person checking the output
 [@eiopa-genai2026]. Or it launches with settings so strict (no memory, narrow
 scripted answers) that customers find it worse than the free tools they already
-know. The customer side of that complaint is measured, even where the studies do
+know, like ChatGPT, Muse and Workbuddy. The customer side of that complaint is measured, even where the studies do
 not attribute it to a compliance setting. In a November 2022 study of 1,554
 people who had recently used a sales or support chatbot, 63% said it had no
 context from earlier interactions and 66% said their question was outside what
@@ -106,7 +106,7 @@ that interest can fade when early work does not pay off as soon as boards expect
 
 Some alternative solution approaches, are too expensive to be viable. For
 example, it is possible to give every customer an isolated, fully agentic
-runtime in a dedicated virtual machine with its own segregated data source,
+runtime (openclaw style) in a dedicated virtual machine with its own segregated data source,
 containing the customer's data, model control and processing priviledges, but
 the cost and operational complexity are hard to justify when today the value of
 the feature cannot yet be measured.

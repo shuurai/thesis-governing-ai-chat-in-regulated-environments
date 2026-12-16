@@ -45,3 +45,6 @@ experiments/d-latency/web/test/rules-expected.json
 
 # onnxruntime-web fetched by experiments/d-latency/web/serve.py
 experiments/d-latency/web/.local/
+
+# Private working notes on the author's writing style
+author-style-notes.md
