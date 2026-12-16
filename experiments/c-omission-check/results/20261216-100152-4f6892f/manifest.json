@@ -1,0 +1,26 @@
+{
+  "experiment": "C-omission-check",
+  "run_id": "20261216-100152-4f6892f",
+  "kind": "full",
+  "command": "experiments/c-omission-check/run.py",
+  "git": {
+    "commit": "4f6892fe1fbcd2644dc912bb7e492ebaecd9a4dd",
+    "describe": "v0.2-preregistration-81-g4f6892f",
+    "dirty": false
+  },
+  "started_utc": "2026-12-16T10:01:48Z",
+  "finished_utc": "2026-12-16T10:01:52Z",
+  "roles": {},
+  "settings": {
+    "source_run": "experiments/c-threshold-calibration/results/20261210-171554-236a103",
+    "rules_file": "experiments/c-omission-check/conditions.yaml",
+    "labels": "experiments/c-threshold-calibration/review/author-answers-2026-12-16.csv"
+  },
+  "prompts": {},
+  "usage": {},
+  "platform": {
+    "python": "3.12.11",
+    "machine": "arm64",
+    "system": "Darwin"
+  }
+}

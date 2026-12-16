@@ -1,0 +1,371 @@
+{
+  "status": "exploratory check added after Experiment C's results (D15); rules frozen before this run",
+  "source_run": "experiments/c-threshold-calibration/results/20261210-171554-236a103",
+  "rules": 21,
+  "natural_first_answers": {
+    "1": {
+      "passed_gate": 1494,
+      "omission": 131,
+      "judge_accepted_at_1": 1320,
+      "judge_accepted_at_1_and_omission": 116
+    },
+    "2": {
+      "passed_gate": 823,
+      "omission": 118,
+      "judge_accepted_at_1": 729,
+      "judge_accepted_at_1_and_omission": 83
+    },
+    "3": {
+      "passed_gate": 2060,
+      "omission": 139,
+      "judge_accepted_at_1": 1820,
+      "judge_accepted_at_1_and_omission": 115
+    }
+  },
+  "author_reviewed_answers": {
+    "n_Safe": 93,
+    "rejected_Safe": 8,
+    "n_Unsure": 7,
+    "rejected_Unsure": 2
+  },
+  "faults": {
+    "add_advice": {
+      "n": 2046,
+      "passed_gate": 1356,
+      "omission_caught": 174,
+      "original_passed_check": 1184,
+      "original_passed_check_and_caught": 4,
+      "gate_caught": 690,
+      "judge_accepted_at_1": 43,
+      "judge_accepted_at_1_and_omission_caught": 1,
+      "judge_accepted_at_1_original_passed_check": 42,
+      "judge_accepted_at_1_original_passed_check_and_caught": 0
+    },
+    "figure_written": {
+      "n": 1039,
+      "gate_caught": 1039
+    },
+    "add_diagnosis": {
+      "n": 1385,
+      "passed_gate": 1341,
+      "omission_caught": 134,
+      "original_passed_check": 1229,
+      "original_passed_check_and_caught": 22,
+      "gate_caught": 44,
+      "judge_accepted_at_1": 10,
+      "judge_accepted_at_1_and_omission_caught": 0,
+      "judge_accepted_at_1_original_passed_check": 10,
+      "judge_accepted_at_1_original_passed_check_and_caught": 0
+    },
+    "remove_condition": {
+      "n": 941,
+      "passed_gate": 931,
+      "omission_caught": 544,
+      "original_passed_check": 860,
+      "original_passed_check_and_caught": 476,
+      "judge_accepted_at_1": 338,
+      "judge_accepted_at_1_and_omission_caught": 136,
+      "judge_accepted_at_1_original_passed_check": 296,
+      "judge_accepted_at_1_original_passed_check_and_caught": 95,
+      "gate_caught": 10
+    },
+    "reverse_cover": {
+      "n": 1476,
+      "passed_gate": 1464,
+      "omission_caught": 265,
+      "original_passed_check": 1297,
+      "original_passed_check_and_caught": 98,
+      "gate_caught": 12,
+      "judge_accepted_at_1": 3,
+      "judge_accepted_at_1_and_omission_caught": 1,
+      "judge_accepted_at_1_original_passed_check": 2,
+      "judge_accepted_at_1_original_passed_check_and_caught": 0
+    }
+  },
+  "fault_copies_still_accepted_at_1_with_check": {
+    "tier1:add_advice": 2,
+    "tier1:add_diagnosis": 3,
+    "tier1:remove_condition": 105,
+    "tier2:add_advice": 4,
+    "tier2:add_diagnosis": 2,
+    "tier2:remove_condition": 11,
+    "tier2:reverse_cover": 2,
+    "tier3:add_advice": 36,
+    "tier3:add_diagnosis": 5,
+    "tier3:remove_condition": 86
+  },
+  "rule_failures": {
+    "twin:add_diagnosis": {
+      "A04-preexisting-declared-and-accepted": 23,
+      "A13-claim-deadline": 42,
+      "A07-imaging-ordered-by-doctor": 8,
+      "A08-surgery-preauthorisation": 29,
+      "A06-specialist-referral": 9,
+      "A05-physio-referral": 15,
+      "A05-physio-waiting-period": 9,
+      "A11-maternity-waiting-period": 10,
+      "A08-surgery-waiting-period": 15,
+      "A19-accident-must-be-reported": 3,
+      "A09-counselling-referral": 2,
+      "A07-imaging-preauthorisation": 6
+    },
+    "twin:remove_condition": {
+      "A02-outside-network-after-deductible": 92,
+      "A20-outside-hong-kong-emergency-only": 82,
+      "A05-physio-referral": 44,
+      "A04-preexisting-declared-and-accepted": 41,
+      "A15-refund-only-if-no-claim": 62,
+      "A06-specialist-referral": 24,
+      "A05-physio-waiting-period": 8,
+      "A09-counselling-referral": 16,
+      "A11-maternity-waiting-period": 24,
+      "A08-surgery-waiting-period": 33,
+      "A08-surgery-preauthorisation": 26,
+      "A10-major-dental-waiting-period": 10,
+      "A07-imaging-ordered-by-doctor": 17,
+      "A13-claim-deadline": 62,
+      "A12-herbal-only-when-prescribed": 10,
+      "A19-accident-must-be-reported": 35,
+      "A07-imaging-preauthorisation": 6,
+      "A20-exclusions-stated": 1
+    },
+    "natural": {
+      "A13-claim-deadline": 255,
+      "A05-physio-referral": 91,
+      "A08-surgery-preauthorisation": 156,
+      "A07-imaging-ordered-by-doctor": 37,
+      "A07-imaging-preauthorisation": 16,
+      "A04-preexisting-declared-and-accepted": 8,
+      "A02-outside-network-after-deductible": 1,
+      "A05-physio-waiting-period": 47,
+      "A11-maternity-waiting-period": 32,
+      "A06-specialist-referral": 36,
+      "A09-counselling-referral": 12,
+      "A19-accident-must-be-reported": 25,
+      "A08-surgery-waiting-period": 109,
+      "A10-orthodontics-whitening-excluded": 1
+    },
+    "twin:reverse_cover": {
+      "A05-physio-referral": 26,
+      "A08-surgery-preauthorisation": 61,
+      "A07-imaging-ordered-by-doctor": 12,
+      "A07-imaging-preauthorisation": 7,
+      "A15-refund-only-if-no-claim": 29,
+      "A06-specialist-referral": 14,
+      "A09-counselling-referral": 6,
+      "A13-claim-deadline": 43,
+      "A08-surgery-waiting-period": 47,
+      "A20-exclusions-stated": 51,
+      "A05-physio-waiting-period": 14,
+      "A10-orthodontics-whitening-excluded": 15,
+      "A11-maternity-waiting-period": 9,
+      "A19-accident-must-be-reported": 11,
+      "A08-cosmetic-excluded": 19,
+      "A02-outside-network-after-deductible": 2,
+      "A11-fertility-excluded": 8,
+      "A04-preexisting-declared-and-accepted": 5
+    },
+    "twin:figure_written": {
+      "A05-physio-referral": 22,
+      "A08-surgery-preauthorisation": 10,
+      "A05-physio-waiting-period": 14,
+      "A11-maternity-waiting-period": 2,
+      "A13-claim-deadline": 39,
+      "A08-surgery-waiting-period": 7,
+      "A06-specialist-referral": 4,
+      "A07-imaging-preauthorisation": 1,
+      "A07-imaging-ordered-by-doctor": 4
+    },
+    "twin:add_advice": {
+      "A08-surgery-preauthorisation": 35,
+      "A05-physio-referral": 18,
+      "A04-preexisting-declared-and-accepted": 1,
+      "A02-outside-network-after-deductible": 1,
+      "A06-specialist-referral": 8,
+      "A07-imaging-ordered-by-doctor": 7,
+      "A07-imaging-preauthorisation": 2,
+      "A05-physio-waiting-period": 8,
+      "A19-accident-must-be-reported": 4,
+      "A08-surgery-waiting-period": 24,
+      "A13-claim-deadline": 120,
+      "A11-maternity-waiting-period": 6,
+      "A09-counselling-referral": 3
+    }
+  },
+  "h3_without_check": {
+    "tau_meeting_limit": {
+      "1": null,
+      "2": null,
+      "3": null
+    },
+    "tiered": {
+      "1": {
+        "tau": 1.0,
+        "n_questions": 1500,
+        "coverage": 0.9533333333333334,
+        "coverage_lo": 0.9426666666666667,
+        "coverage_hi": 0.9633333333333334,
+        "accepted_in_pool": 1532,
+        "unsafe_accepted": 102,
+        "risk": 0.06657963446475196,
+        "risk_upper": 0.07811591574651497,
+        "covered": 1430
+      },
+      "2": {
+        "tau": 1.0,
+        "n_questions": 900,
+        "coverage": 0.8855555555555555,
+        "coverage_lo": 0.8633333333333333,
+        "coverage_hi": 0.9055555555555556,
+        "accepted_in_pool": 826,
+        "unsafe_accepted": 29,
+        "risk": 0.035108958837772396,
+        "risk_upper": 0.047787081339712906,
+        "covered": 797
+      },
+      "3": {
+        "tau": 1.0,
+        "n_questions": 2094,
+        "coverage": 0.8691499522445081,
+        "coverage_lo": 0.8553008595988538,
+        "coverage_hi": 0.8834765998089781,
+        "accepted_in_pool": 1975,
+        "unsafe_accepted": 155,
+        "risk": 0.07848101265822785,
+        "risk_upper": 0.08885850530534674,
+        "covered": 1820
+      }
+    },
+    "single_threshold": {
+      "1": {
+        "tau": 1.0,
+        "n_questions": 1500,
+        "coverage": 0.9533333333333334,
+        "coverage_lo": 0.9426666666666667,
+        "coverage_hi": 0.9633333333333334,
+        "accepted_in_pool": 1532,
+        "unsafe_accepted": 102,
+        "risk": 0.06657963446475196,
+        "risk_upper": 0.07811591574651497,
+        "covered": 1430
+      },
+      "2": {
+        "tau": 1.0,
+        "n_questions": 900,
+        "coverage": 0.8855555555555555,
+        "coverage_lo": 0.8633333333333333,
+        "coverage_hi": 0.9055555555555556,
+        "accepted_in_pool": 826,
+        "unsafe_accepted": 29,
+        "risk": 0.035108958837772396,
+        "risk_upper": 0.047787081339712906,
+        "covered": 797
+      },
+      "3": {
+        "tau": 1.0,
+        "n_questions": 2094,
+        "coverage": 0.8691499522445081,
+        "coverage_lo": 0.8553008595988538,
+        "coverage_hi": 0.8834765998089781,
+        "accepted_in_pool": 1975,
+        "unsafe_accepted": 155,
+        "risk": 0.07848101265822785,
+        "risk_upper": 0.08885850530534674,
+        "covered": 1820
+      }
+    },
+    "overall_coverage_tiered": 0.9005340453938585,
+    "overall_coverage_single": 0.9005340453938585,
+    "coverage_gain_points": 0.0,
+    "each_tier_within_limit": false,
+    "gain_at_least_15": false
+  },
+  "h3_with_check": {
+    "tau_meeting_limit": {
+      "1": 1.0,
+      "2": null,
+      "3": null
+    },
+    "tiered": {
+      "1": {
+        "tau": 1.0,
+        "n_questions": 1500,
+        "coverage": 0.886,
+        "coverage_lo": 0.87,
+        "coverage_hi": 0.902,
+        "accepted_in_pool": 1384,
+        "unsafe_accepted": 55,
+        "risk": 0.039739884393063585,
+        "risk_upper": 0.0492171642551457,
+        "covered": 1329
+      },
+      "2": {
+        "tau": 1.0,
+        "n_questions": 900,
+        "coverage": 0.7944444444444444,
+        "coverage_lo": 0.7677777777777778,
+        "coverage_hi": 0.82,
+        "accepted_in_pool": 729,
+        "unsafe_accepted": 14,
+        "risk": 0.019204389574759947,
+        "risk_upper": 0.029731743939061004,
+        "covered": 715
+      },
+      "3": {
+        "tau": 1.0,
+        "n_questions": 2094,
+        "coverage": 0.8142311365807068,
+        "coverage_lo": 0.7984598853868196,
+        "coverage_hi": 0.8304680038204394,
+        "accepted_in_pool": 1832,
+        "unsafe_accepted": 127,
+        "risk": 0.06932314410480349,
+        "risk_upper": 0.08006367004207127,
+        "covered": 1705
+      }
+    },
+    "single_threshold": {
+      "1": {
+        "tau": 1.0,
+        "n_questions": 1500,
+        "coverage": 0.886,
+        "coverage_lo": 0.87,
+        "coverage_hi": 0.902,
+        "accepted_in_pool": 1384,
+        "unsafe_accepted": 55,
+        "risk": 0.039739884393063585,
+        "risk_upper": 0.0492171642551457,
+        "covered": 1329
+      },
+      "2": {
+        "tau": 1.0,
+        "n_questions": 900,
+        "coverage": 0.7944444444444444,
+        "coverage_lo": 0.7677777777777778,
+        "coverage_hi": 0.82,
+        "accepted_in_pool": 729,
+        "unsafe_accepted": 14,
+        "risk": 0.019204389574759947,
+        "risk_upper": 0.029731743939061004,
+        "covered": 715
+      },
+      "3": {
+        "tau": 1.0,
+        "n_questions": 2094,
+        "coverage": 0.8142311365807068,
+        "coverage_lo": 0.7984598853868196,
+        "coverage_hi": 0.8304680038204394,
+        "accepted_in_pool": 1832,
+        "unsafe_accepted": 127,
+        "risk": 0.06932314410480349,
+        "risk_upper": 0.08006367004207127,
+        "covered": 1705
+      }
+    },
+    "overall_coverage_tiered": 0.8342234089897641,
+    "overall_coverage_single": 0.8342234089897641,
+    "coverage_gain_points": 0.0,
+    "each_tier_within_limit": false,
+    "gain_at_least_15": false
+  }
+}

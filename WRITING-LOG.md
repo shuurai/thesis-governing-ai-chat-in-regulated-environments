@@ -2,6 +2,11 @@
 
 Newest first. One entry per milestone or notable decision.
 
+## 2026-12-16 — Omission check on Experiment C (D15) and Experiment D on phones
+
+- Omission check, added after C's results and labelled exploratory (D15): 21 rules, each a condition tied to the claim it qualifies, written from the knowledge base alone and committed before running. It caught 55% of the omissions it could owe to the fault (32% of those the judge accepted) and rejected 7% to 14% of good answers, mostly through one blunt rule (claim deadline). Tier 1 falls within its limit (upper bound 4.9%); Tiers 2 and 3 do not. H3's verdict is unchanged.
+- Experiment D on phones: a published test page (same stages, sample and model file as the desktop run; the rule layer ported to JavaScript and shown identical), served by GitHub Pages or from the author's computer. Xiaomi 14 Pro: 102.3 ms at p95 with onnxruntime-web, 4.3% of end-to-end time. An iOS Simulator run measures the Mac, not a phone, and is kept only as a WebKit check. H4 is not yet tested as specified: an iPhone 14 and a mid-range Android phone are still to be measured.
+
 ## 2026-12-16 — Second judge, non-retention test and Chapter 10 results drafted
 
 - Second judge (D11): Qwen3 32B, run locally, re-judged run 1 of Experiment C (4,591 items). Accept/reject agreement 72.4%, kappa 0.42; lowest on *complete enough* (kappa 0.08). No tier meets its limit under either judge, so H3 is not supported whichever judge is used; coverage depends strongly on the judge. A first attempt stopped when the Mac slept; it is kept and marked abandoned in `experiments/RUNS.md`.
