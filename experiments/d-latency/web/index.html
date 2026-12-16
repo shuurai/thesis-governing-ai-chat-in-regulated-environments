@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiment D: on-device latency</title>
+<script>
+  // onnxruntime-web 1.31.1 (the version the SDK depends on), from jsDelivr unless ?ort=<folder/> is given
+  const ortBase = new URLSearchParams(location.search).get("ort") || "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/";
+  const map = document.createElement("script");
+  map.type = "importmap";
+  map.textContent = JSON.stringify({ imports: { "onnxruntime-web/wasm": ortBase + "ort.wasm.min.mjs" } });
+  document.currentScript.after(map);
+</script>
+<style>
+  body { font: 16px/1.45 -apple-system, system-ui, sans-serif; margin: 0 auto; padding: 16px; max-width: 640px; color: #1d1d1f; }
+  h1 { font-size: 20px; margin: 0 0 8px; }
+  p { margin: 6px 0; color: #444; }
+  label { display: block; margin: 10px 0 4px; font-weight: 600; }
+  input[type=text], select { width: 100%; font: inherit; padding: 8px; box-sizing: border-box; }
+  .engines label { display: inline-block; font-weight: 400; margin-right: 16px; }
+  button { font: inherit; padding: 10px 16px; margin: 12px 8px 0 0; border-radius: 8px; border: 1px solid #888; background: #f5f5f7; }
+  #start { background: #1d1d1f; color: #fff; border-color: #1d1d1f; }
+  progress { width: 100%; margin-top: 12px; }
+  pre { white-space: pre-wrap; font-size: 13px; background: #f5f5f7; padding: 8px; border-radius: 6px; }
+  table { border-collapse: collapse; width: 100%; margin-top: 8px; font-size: 14px; }
+  td, th { border-bottom: 1px solid #ddd; padding: 4px 6px; text-align: left; }
+  td:nth-child(n+3), th:nth-child(n+3) { text-align: right; }
+</style>
+</head>
+<body>
+<h1>Experiment D: on-device stages on this phone</h1>
+<p>Times the redaction, context assembly and restoring stages of the thesis design over 500 synthetic messages. Nothing leaves the phone; the model files are downloaded once from their published location and checked against their published SHA-256.</p>
+<p>Before starting: battery above 50% or charging, Low Power Mode off, other apps closed, screen kept on. It takes about 10 minutes.</p>
+
+<label for="device">Device (model and OS version)</label>
+<input id="device" type="text" placeholder="e.g. iPhone 13, iOS 18.2 · or · Samsung Galaxy A54, Android 15">
+
+<label>Engine</label>
+<div class="engines">
+  <label><input type="checkbox" name="engine" value="onnxruntime" checked> onnxruntime-web (as on the desktop)</label>
+  <label><input type="checkbox" name="engine" value="builtin" checked> SDK's own engine</label>
+</div>
+
+<label for="messages">Messages</label>
+<select id="messages"><option value="500" selected>500 (the full sample)</option><option value="50">50 (a quick try)</option></select>
+<label for="repeats">Repetitions (the first is a warm-up)</label>
+<select id="repeats"><option value="5" selected>5</option><option value="2">2</option></select>
+
+<button id="start">Start</button>
+<progress id="bar" value="0" max="1"></progress>
+<p id="status"></p>
+<pre id="log"></pre>
+
+<div id="out" hidden>
+  <table id="table"></table>
+  <button id="share">Share results</button>
+  <button id="download">Download results</button>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

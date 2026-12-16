@@ -170,7 +170,7 @@ Each section lists what the script does and what it writes. Criteria are those i
 
 ### D. Latency on devices (H4)
 
-- Needs a small mobile harness that runs the rule layer and the chosen NER model on iOS and Android and logs per-stage timings. **[DECIDE]** where the harness lives: it must be publishable, so it cannot reuse proprietary product code.
+- Needs a small mobile harness that runs the rule layer and the chosen NER model on iOS and Android and logs per-stage timings. **Decided 2026-12-16:** a page in this repository, `experiments/d-latency/web/`, served by GitHub Pages and opened in each phone's browser. It runs the rule layer (ported to JavaScript and checked against the Python one), the same model file through its publisher's SDK with onnxruntime-web, and the same assembly and restore steps, over the same 500 messages as the desktop run. It measures the WebAssembly path an app's web view would take; `analyse_phones.py` gives H4's verdict.
 - `analyse.py` reads the device logs and reports p50 and p95 per stage and end to end, with network and model times taken from the API runs of B and C.
 
 ### E. Tool use and the data boundary (H2b)
