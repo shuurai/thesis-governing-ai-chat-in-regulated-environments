@@ -191,7 +191,7 @@ Three things keep the residual risk in Tier 3 smaller than the judge's error rat
 
 *What the framework does not set.* The limits $r^*_k$ are not technical quantities. They are decisions about acceptable risk, for the organisation and its regulator, and they belong in its risk appetite alongside other operational limits. The contribution here is the method that turns such a limit into a threshold, and the evidence of what it costs.
 
-**[EXPERIMENT REQUIRED]** Evidence comes from Experiment C (Section \ref{sec:exp-c}).
+*What the experiment found.* Experiment C (Section \ref{sec:exp-c}) put this procedure to the test on a fictional insurer's content, with a deliberately pessimistic pool in which every answer was paired with a copy carrying a seeded fault. In Tiers 1 and 2 the risk–coverage curve had the expected shape, with its knee at thirteen of the fifteen verdicts, and the deterministic checks and the judge between them rejected nearly every wrong statement. But no tier met its illustrative limit on that pool, even at the strictest threshold, so each ended in the case just described, with a measured residual risk of 6.7%, 3.5% and 7.8%. That risk came almost entirely from answers that left out a condition, which the judge did not notice, and separate thresholds per tier won back almost no coverage. Chapter \ref{sec:discussion} discusses what this means for the framework: the method located the operating point and measured what remained, while the remedy for what remained lies with the first part of the position above, construction, more than with the second.
 
 ## Operating and governing the thresholds {#sec:og-operation}
 

@@ -1,6 +1,6 @@
 # Experiment C — Evaluator threshold calibration (core)
 
-**Status:** not started
+**Status:** run on 10 December 2026. Results in `results/20261210-171554-236a103/`: H3 not supported; see also `review/`, `sensitivity.py`, `prevalence.py`, `figures.py`, `../c-second-judge/` and `../c-omission-check/`. Reported in Chapter 10; the table below is the plan as written before the run.
 
 | | |
 |---|---|
@@ -12,4 +12,4 @@
 | Score | Judge (a different model from the answering model) answers 5 yes/no criteria, run 3 times; score = share of the 15 verdicts that are yes. Tier 3: criteria 1, 2, 4 are critical (one no rejects). Deterministic checks always required. Tier 3 answers are not regenerated. Fixed 2026-12-09; see Chapter 3, *Success criteria* |
 | Output | Knee point per tier |
 | Needs | Annotated test set with safety labels and quality ratings (`../data/`) |
-| Reproduce | *[command]* |
+| Reproduce | `experiments/exp.sh c` (after `experiments/exp.sh setup` and `data`) |

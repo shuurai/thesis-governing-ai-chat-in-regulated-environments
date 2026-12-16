@@ -9,6 +9,6 @@ Verify licence, version and maintenance status of each before citing; record the
 | Langfuse | Observability, tracing, evaluator framework | [@langfuse] |
 | LangGraph | Auditable orchestration graph | [@langgraph] |
 | Microsoft Presidio | PII detection / anonymisation (server-side reference) | [@presidio] |
-| Desert Ant Redact, Rampart, newmean-ai PII models | On-device PII models | **[DATA / SOURCE NEEDED]** |
+| Desert Ant Redact, Rampart, newmean-ai PII models | On-device PII models; Rampart and `newmean-pii-small` were run in Experiments A and D | [@desertant-redact; @rampart; @newmean-pii] |
 | Core ML, LiteRT, ONNX Runtime | On-device inference runtimes | [@coreml; @litert; @onnxruntime] |
 | Open Policy Agent | Policy enforcement for tool authorisation (optional) | [@opa] |

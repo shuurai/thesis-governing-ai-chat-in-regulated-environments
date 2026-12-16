@@ -24,7 +24,7 @@ Table 9.1 sets the product, as of December 2026, against the requirements of Sec
 | R4 Useful, context-aware answers | Recent turns and a running summary; a short services context note | Long-term memory items |
 | R5 Checks in proportion to risk | Safety rules before the model; answers only from approved knowledge; deterministic checks; hand-over to a person | Risk tiers, the per-turn judge and per-tier thresholds |
 | R6 Traceable without the conversation | Turn records without text; a chained log of governance decisions | Verifying a customer's copy against a turn record |
-| R7 Runs on ordinary devices | Not yet applicable: no model runs on the device | To be measured (Experiments A and D) |
+| R7 Runs on ordinary devices | Not yet applicable: no model runs on the device | The device redactor, measured for the design in Experiments A and D (Sections \ref{sec:exp-a} and \ref{sec:exp-d}) |
 | R8 No runtime per customer | One shared, stateless backend per insurer | — |
 | R9 Tool use within the boundary | Cards that open prebuilt journeys; brokered calls that show the model only declared fields; figures as slots | The action handler on the device |
 | R10 Services context under governance | Built from approved service data only; rebuilt on change; forgotten on erasure | — |

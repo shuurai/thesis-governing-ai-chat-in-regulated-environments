@@ -1,6 +1,6 @@
 # Experiment A — PII redaction effectiveness
 
-**Status:** not started
+**Status:** run on 10 December 2026. Results in `results/20261210-155558-6a99b0e/`: H2 supported; follow-up check in `../a2-robustness/`. Reported in Chapter 10; the table below is the plan as written before the run.
 
 | | |
 |---|---|
@@ -11,4 +11,4 @@
 | Baseline | Regex / checksum rules only |
 | Proposed | Hybrid: rules + lightweight on-device NER |
 | Metrics | Precision, recall, F1 per entity type; false-positive rate; latency p50/p95 on device |
-| Reproduce | *[command]* |
+| Reproduce | `experiments/exp.sh a` (after `experiments/exp.sh setup` and `data`) |

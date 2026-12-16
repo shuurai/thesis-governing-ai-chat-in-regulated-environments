@@ -1,6 +1,6 @@
 # Experiment E — Tool use and the data boundary
 
-**Status:** not started
+**Status:** run on 10 December 2026. Results in `results/20261210-154043-6a99b0e/`: H2b supported. Reported in Chapter 10; the table below is the plan as written before the run.
 
 | | |
 |---|---|
@@ -9,4 +9,4 @@
 | Requests | Show-only ("show my policy") and reason-over-data ("how much physiotherapy is left?"), against a synthetic policy API with fake records |
 | Conditions | (i) model-executed tool, unredacted results (baseline) · (ii) model-executed tool, reduced and redacted results · (iii) device-side system action |
 | Metrics | Task success; sensitive entities reaching the model's context, by type; latency — each by kind of request |
-| Reproduce | *[command]* |
+| Reproduce | `experiments/exp.sh e` (after `experiments/exp.sh setup` and `data`) |
