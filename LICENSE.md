@@ -1,11 +1,13 @@
-# Licence
+# License
 
-## Thesis text, figures and data — all rights reserved
+## Thesis text, figures and data: CC BY-NC-ND 4.0
 
-Copyright © 2026 Shane D. All rights reserved.
+Copyright © 2026 Shane D.
 
-The contents of `thesis/` and `experiments/data/` are published for transparency and as a public record of authorship. You may read them and quote short passages with attribution, as permitted by applicable law (e.g. fair dealing / fair use for criticism, review and scholarship). Any other reproduction, adaptation or redistribution requires the author's written permission.
+The thesis (`thesis/`, including its text, figures and the PDFs built from it), the synthetic data (`experiments/data/`) and the experiment results (the `results/` folders under `experiments/`) are licensed under the [Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License](https://creativecommons.org/licenses/by-nc-nd/4.0/) (CC BY-NC-ND 4.0).
 
-## Build tooling — MIT
+You may copy and share them in any medium or format, as long as you give appropriate credit (cite the thesis, for example with its DOI, [10.5281/zenodo.25297904](https://doi.org/10.5281/zenodo.25297904)), link to this license and indicate if changes were made. You may not use them for commercial purposes, and you may not distribute modified versions. Short quotations with attribution remain allowed as fair dealing or fair use. For any other use, ask the author.
 
-Files in `tools/` and `.github/` are released under the MIT licence; see [`tools/LICENSE`](tools/LICENSE).
+## Code: MIT
+
+The build tooling (`tools/` and `.github/`) and the experiment code (everything under `experiments/` apart from `experiments/data/` and the `results/` folders) are released under the MIT License; see [`tools/LICENSE`](tools/LICENSE).

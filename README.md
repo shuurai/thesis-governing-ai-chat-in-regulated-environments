@@ -139,4 +139,4 @@ To see locally what a release will contain: `tools/build.sh --final --allow-mark
 
 ## Licence
 
-Thesis text and figures: © the author, all rights reserved (see [LICENSE.md](LICENSE.md)). Build tooling in `tools/`: MIT.
+Thesis text, figures, synthetic data and results: [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/). Build tooling and experiment code: MIT. See [LICENSE.md](LICENSE.md).

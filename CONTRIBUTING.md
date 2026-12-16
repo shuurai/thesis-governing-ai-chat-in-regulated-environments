@@ -34,4 +34,4 @@ Reviewers are thanked in the Acknowledgements only with their explicit permissio
 
 - **Do not post confidential information.** That covers your employer's or clients' data, internal documents and anything under NDA. This repository is public and its history is permanent.
 - Be specific and courteous. Disagreement is welcome; disrespect is not.
-- **Licence of contributions:** by opening an issue, discussion or pull request you agree that the author may use your feedback in the thesis, with acknowledgement as above. The thesis text remains © the author (see [LICENSE.md](LICENSE.md)). Contributions to `tools/` are under MIT.
+- **Licence of contributions:** by opening an issue, discussion or pull request you agree that the author may use your feedback in the thesis, with acknowledgement as above. The thesis text remains © the author under CC BY-NC-ND 4.0 (see [LICENSE.md](LICENSE.md)). Contributions to `tools/` and to the experiment code are under MIT.
