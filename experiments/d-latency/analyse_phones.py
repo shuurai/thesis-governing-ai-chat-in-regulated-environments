@@ -33,7 +33,7 @@ def model_call_median_s() -> tuple[float, str]:
 
 
 def main(folder: Path) -> None:
-    files = sorted(p for p in folder.glob("*.json") if p.name != "analysis.json")
+    files = sorted(p for p in [*folder.glob("*.json"), *folder.glob("d-phone-*.txt")] if p.name != "analysis.json")
     if not files:
         sys.exit(f"No phone result files in {folder}")
     model_s, model_src = model_call_median_s()

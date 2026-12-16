@@ -12,7 +12,7 @@
 import { createRedactor, VERSION, MODEL_VERSION } from "./vendor/newmean-pii/index.js";
 import { detect as ruleDetect, merge, redact } from "./rules.js";
 
-const PAGE_VERSION = "1.1.0";
+const PAGE_VERSION = "1.1.1";
 const params = new URLSearchParams(location.search);
 const ORT_WASM = params.get("ort") || "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/";
 const $ = (id) => document.getElementById(id);
@@ -161,22 +161,43 @@ function showResult() {
   $("out").hidden = false;
 }
 
-function fileName() {
+function fileName(ext = "json") {
   const label = (result.device.label || "device").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "");
-  return `d-phone-${label}-${result.started_at.slice(0, 16).replace(/[:T]/g, "")}.json`;
+  return `d-phone-${label}-${result.started_at.slice(0, 16).replace(/[:T]/g, "")}.${ext}`;
 }
-function blob() { return new Blob([JSON.stringify(result)], { type: "application/json" }); }
+function download() {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(result)], { type: "application/json" }));
+  a.download = fileName();
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  $("status").textContent = `Saved ${a.download} to this device's downloads.`;
+}
+// Browsers share only some file types (Chrome on Android refuses .json), and desktop browsers often
+// share no files at all. Try the .json file, then the same content as a .txt file, then download.
+async function share() {
+  if (!result) return;
+  const text = JSON.stringify(result);
+  const candidates = [new File([text], fileName("json"), { type: "application/json" }),
+                      new File([text], fileName("txt"), { type: "text/plain" })];
+  const file = navigator.share && navigator.canShare ? candidates.find((f) => navigator.canShare({ files: [f] })) : null;
+  if (!file) {
+    download();
+    $("status").textContent += " (This browser cannot share files, so the results were downloaded instead.)";
+    return;
+  }
+  try {
+    await navigator.share({ files: [file], title: file.name });
+    $("status").textContent = `Shared ${file.name}.`;
+  } catch (e) {
+    if (e?.name === "AbortError") { $("status").textContent = "Sharing cancelled."; return; }
+    download();
+    $("status").textContent += ` (Sharing failed: ${e?.message ?? e}; downloaded instead.)`;
+  }
+}
 
 $("start").onclick = () => run().catch((e) => { log(`\nERROR: ${e?.stack ?? e}`); $("start").disabled = false; });
-$("download").onclick = () => {
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob());
-  a.download = fileName();
-  a.click();
-};
-$("share").onclick = async () => {
-  const file = new File([blob()], fileName(), { type: "application/json" });
-  if (navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file], title: fileName() });
-  else alert("Sharing files is not offered here; use Download instead.");
-};
+$("download").onclick = download;
+$("share").onclick = () => { share(); };
 log(`Page ${PAGE_VERSION} · SDK ${VERSION} · model ${MODEL_VERSION} · ${isSecureContext ? "secure" : "NOT secure (files cannot be verified)"} context`);
