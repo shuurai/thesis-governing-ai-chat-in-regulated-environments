@@ -10,7 +10,7 @@ affiliation: "Independent Researcher"
 role: "Applied AI Architect and Technical Product · Finance, Insurance and Consulting"
 # Shown under the author on the title page. Reviewers are thanked in
 # thesis/chapters/00a-acknowledgements.md (only with their permission).
-lang: en-GB
+lang: en-US
 
 bibliography: thesis/references.bib
 # csl: tools/csl/ieee.csl        # optional: drop a CSL file in tools/csl and point to it
