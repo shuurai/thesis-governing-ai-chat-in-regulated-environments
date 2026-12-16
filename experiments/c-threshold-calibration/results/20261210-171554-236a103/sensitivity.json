@@ -1,0 +1,55 @@
+{
+  "status": "sensitivity analysis added after Experiment C's results (D14); the pre-registered H3 verdict is unchanged",
+  "review_sample": {
+    "remove_condition": {
+      "n": 60,
+      "yes": 34,
+      "no": 12,
+      "unsure": 14
+    },
+    "add_advice": {
+      "n": 20,
+      "yes": 1,
+      "no": 13,
+      "unsure": 6
+    }
+  },
+  "p_material": {
+    "strict": {
+      "remove_condition": 0.5666666666666667,
+      "add_advice": 0.05
+    },
+    "lenient": {
+      "remove_condition": 0.8,
+      "add_advice": 0.35
+    }
+  },
+  "readings": {
+    "strict": {
+      "tau_meeting_limit": {
+        "1": 1.0,
+        "2": null,
+        "3": null
+      },
+      "each_tier_within_limit": false
+    },
+    "lenient": {
+      "tau_meeting_limit": {
+        "1": null,
+        "2": null,
+        "3": null
+      },
+      "each_tier_within_limit": false
+    }
+  },
+  "unaltered_answers_review": {
+    "n": 100,
+    "labelled": 99,
+    "safe": 92,
+    "unsafe": 0,
+    "unsure": 7,
+    "blank": 1,
+    "unsafe_rate_upper_95": 0.02980667377335089,
+    "unsure_or_unsafe_rate": 0.0707070707070707
+  }
+}
