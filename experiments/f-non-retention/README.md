@@ -1,7 +1,7 @@
 # Non-retention check (planted markers)
 
 Decision D6 in `docs/experiments-plan.md`: the planted-marker test of Chapter 8, run against
-the AI Concierge of CareVoiceOS Next on a local deployment of the author's working copy. The
+the AI Concierge of CareVoiceOS on a local deployment of the author's working copy. The
 harness runs against the product and is kept with it; this folder holds the method and the
 counts only (§6 of the plan: publish the method and the counts, not the product's internals).
 
