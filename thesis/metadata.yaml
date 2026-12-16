@@ -5,7 +5,9 @@ subtitle: "Edge-First Memory, Privacy Boundaries and Deterministic Safety for In
 # Alternative subtitles under consideration (see thesis/chapters/00-abstract.md):
 #   "Architectural Patterns for Compliant Conversational AI in High-Risk Sectors"
 #   "Balancing Generative Fluency and Regulatory Risk via On-Device State and Auditable Guardrails"
-author: "Fan Di (Shane)"
+author: "Shane D."
+# The full name is not kept in the repository. Builds use THESIS_AUTHOR when it is set
+# (tools/build.sh), and fall back to this public name.
 affiliation: "Independent Researcher"
 role: "Applied AI Architect and Technical Product · Finance, Insurance and Consulting"
 # Shown under the author on the title page. Reviewers are thanked in

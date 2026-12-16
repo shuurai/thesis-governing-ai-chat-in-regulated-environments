@@ -1,6 +1,6 @@
 # Reviewing this thesis
 
-Thank you for taking a look. This is independent research by **[Fan Di (Shane)](https://www.linkedin.com/in/shanefdi/)** (Applied AI Architect and technical product, finance, insurance and consulting), written in public. Critical review from practitioners and researchers is the main way this work gets checked, and it is welcome.
+Thank you for taking a look. This is independent research by **[Shane D.](https://www.linkedin.com/in/shanefdi/)** (Applied AI Architect and technical product, finance, insurance and consulting), written in public. Critical review from practitioners and researchers is the main way this work gets checked, and it is welcome.
 
 ## Where review helps most
 

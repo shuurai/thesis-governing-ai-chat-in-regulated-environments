@@ -80,6 +80,9 @@ ARGS=(
   ${CITE[@]+"${CITE[@]}"}
 )
 [[ "$ALLOW" == true ]] && ARGS+=(--metadata "allow-markers=true")
+# The author's full name is not kept in the repository: set THESIS_AUTHOR to put it on the
+# title page and in the PDF metadata (on GitHub, a repository secret of the same name).
+[[ -n "${THESIS_AUTHOR:-}" ]] && ARGS+=(--metadata "author=${THESIS_AUTHOR}")
 
 case "$FORMAT" in
   pdf|tex)

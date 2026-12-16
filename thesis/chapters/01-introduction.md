@@ -1,6 +1,6 @@
 # Introduction {#sec:intro}
 
-The author (Shane, Fan Di) has worked in a government department in Australia and a global insurer in Hong Kong, and has engaged many MNC firms from a variety of industries while acting in technology director roles in consulting and in an insurance-oriented fintech startup.
+The author has worked in a government department in Australia and a global insurer in Hong Kong, and has engaged many MNC firms from a variety of industries while acting in technology director roles in consulting and in an insurance-oriented fintech startup.
 
 Digital customer engagement has always been one of the most sought-after topics, yet its perceived value stays weak because of data, security and regulatory boundaries. Take a simple example from an insurer's app, where a customer asks whether a physiotherapy session is covered, and two messages later asks how much of the limit is left. For the assistant to answer the second question, it needs to remember the first one, know which policy the customer holds and keep track of what it has already answered. For most industries this is simply an engineering task. However, in insurance, banking and healthcare such memory is regulated personal data, therefore keeping it on a server and sending the message to an LLM through its inference API brings obligations on retention, erasure, audit and (in the AI jargon) explainability, which many organizations are not prepared to take on for a new and unproven feature.
 

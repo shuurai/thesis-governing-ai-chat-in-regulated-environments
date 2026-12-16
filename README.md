@@ -2,7 +2,7 @@
 
 *Edge-First Memory, Privacy Boundaries and Deterministic Safety for Insurance, Finance and Healthcare*
 
-**Fan Di (Shane)** · Independent Researcher · Applied AI Architect and Technical Product, Finance, Insurance and Consulting · [LinkedIn](https://www.linkedin.com/in/shanefdi/)
+**Shane D.** · Independent Researcher · Applied AI Architect and Technical Product, Finance, Insurance and Consulting · [LinkedIn](https://www.linkedin.com/in/shanefdi/)
 
 A thesis written in the open. This repository is the public record of the work: every chapter, experiment and figure is versioned here, and each milestone is released as a PDF stamped with the commit it was built from.
 
@@ -15,7 +15,7 @@ A thesis written in the open. This repository is the public record of the work: 
 |---|---|---:|---:|---:|---:|---|
 | [`00-abstract.md`](thesis/chapters/00-abstract.md) | Abstract | 371 | 0 | 0 | 0 | drafted |
 | [`00a-acknowledgements.md`](thesis/chapters/00a-acknowledgements.md) | Acknowledgements | 160 | 0 | 0 | 0 | drafted |
-| [`01-introduction.md`](thesis/chapters/01-introduction.md) | Introduction | 2335 | 0 | 0 | 0 | drafted |
+| [`01-introduction.md`](thesis/chapters/01-introduction.md) | Introduction | 2332 | 0 | 0 | 0 | drafted |
 | [`02-background.md`](thesis/chapters/02-background.md) | Background and Related Work | 2345 | 0 | 0 | 0 | drafted |
 | [`03-problem-statement.md`](thesis/chapters/03-problem-statement.md) | Problem Statement and Research Questions | 4112 | 0 | 0 | 0 | drafted |
 | [`04-architecture.md`](thesis/chapters/04-architecture.md) | Proposed Architecture: Edge-First Compliant Chat Framework | 3270 | 0 | 0 | 0 | drafted |
@@ -32,7 +32,7 @@ A thesis written in the open. This repository is the public record of the work: 
 | [`99-references.md`](thesis/chapters/99-references.md) | References | 0 | 0 | 0 | 0 | drafted |
 | [`a-deliverables.md`](thesis/appendices/a-deliverables.md) | Research Deliverables | 318 | 0 | 0 | 0 | drafted |
 | [`b-tools.md`](thesis/appendices/b-tools.md) | Open-Source Tools Referenced | 63 | 0 | 0 | 0 | drafted |
-| | **Total** | **47114** | | | | **0 open markers** |
+| | **Total** | **47111** | | | | **0 open markers** |
 <!-- STATUS:END -->
 
 *Own words* excludes guide blocks, comments and markers. Refresh with `make status` (the pre-commit hook does it for you).
