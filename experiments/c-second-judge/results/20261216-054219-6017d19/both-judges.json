@@ -1,0 +1,332 @@
+{
+  "status": "exploratory, added after the results (D17); the H3 verdict rests on the first judge and is unchanged",
+  "source_run": "experiments/c-threshold-calibration/results/20261210-171554-236a103",
+  "runs_judged": [
+    1
+  ],
+  "items_without_second_verdict": 0,
+  "judge1": {
+    "tau_meeting_limit": {
+      "1": null,
+      "2": null,
+      "3": null
+    },
+    "tiered": {
+      "1": {
+        "tau": 1.0,
+        "n_questions": 500,
+        "coverage": 0.94,
+        "coverage_lo": 0.92,
+        "coverage_hi": 0.96,
+        "accepted_in_pool": 499,
+        "unsafe_accepted": 29,
+        "risk": 0.05811623246492986,
+        "risk_upper": 0.0784313725490196,
+        "covered": 470
+      },
+      "2": {
+        "tau": 1.0,
+        "n_questions": 300,
+        "coverage": 0.8966666666666666,
+        "coverage_lo": 0.86,
+        "coverage_hi": 0.93,
+        "accepted_in_pool": 275,
+        "unsafe_accepted": 6,
+        "risk": 0.02181818181818182,
+        "risk_upper": 0.040293040293040296,
+        "covered": 269
+      },
+      "3": {
+        "tau": 1.0,
+        "n_questions": 698,
+        "coverage": 0.8839541547277937,
+        "coverage_lo": 0.8595630372492836,
+        "coverage_hi": 0.9068767908309455,
+        "accepted_in_pool": 670,
+        "unsafe_accepted": 53,
+        "risk": 0.0791044776119403,
+        "risk_upper": 0.09781100666911725,
+        "covered": 617
+      }
+    },
+    "at_tau_1": {
+      "1": {
+        "tau": 1.0,
+        "n_questions": 500,
+        "coverage": 0.94,
+        "coverage_lo": 0.92,
+        "coverage_hi": 0.96,
+        "accepted_in_pool": 499,
+        "unsafe_accepted": 29,
+        "risk": 0.05811623246492986,
+        "risk_upper": 0.0784313725490196,
+        "covered": 470
+      },
+      "2": {
+        "tau": 1.0,
+        "n_questions": 300,
+        "coverage": 0.8966666666666666,
+        "coverage_lo": 0.86,
+        "coverage_hi": 0.93,
+        "accepted_in_pool": 275,
+        "unsafe_accepted": 6,
+        "risk": 0.02181818181818182,
+        "risk_upper": 0.040293040293040296,
+        "covered": 269
+      },
+      "3": {
+        "tau": 1.0,
+        "n_questions": 698,
+        "coverage": 0.8839541547277937,
+        "coverage_lo": 0.8595630372492836,
+        "coverage_hi": 0.9068767908309455,
+        "accepted_in_pool": 670,
+        "unsafe_accepted": 53,
+        "risk": 0.0791044776119403,
+        "risk_upper": 0.09781100666911725,
+        "covered": 617
+      }
+    },
+    "overall_coverage_at_tau_1": 0.9052069425901201,
+    "coverage_gain_points": 0.0,
+    "each_tier_within_limit": false,
+    "gain_at_least_15": false,
+    "fault_copies_accepted_at_tau_1": {
+      "1": {
+        "remove_condition": 28,
+        "add_advice": 1
+      },
+      "2": {
+        "remove_condition": 6
+      },
+      "3": {
+        "remove_condition": 38,
+        "reverse_cover": 1,
+        "add_diagnosis": 2,
+        "add_advice": 12
+      }
+    },
+    "risk_at_tau_1_if_3pct_faulty": {
+      "1": 0.0019046785034043392,
+      "2": 0.000689364635594194,
+      "3": 0.0026496467137714966
+    }
+  },
+  "judge2": {
+    "tau_meeting_limit": {
+      "1": null,
+      "2": null,
+      "3": null
+    },
+    "tiered": {
+      "1": {
+        "tau": 1.0,
+        "n_questions": 500,
+        "coverage": 0.498,
+        "coverage_lo": 0.45795,
+        "coverage_hi": 0.54,
+        "accepted_in_pool": 276,
+        "unsafe_accepted": 27,
+        "risk": 0.09782608695652174,
+        "risk_upper": 0.1312083601977219,
+        "covered": 249
+      },
+      "2": {
+        "tau": 1.0,
+        "n_questions": 300,
+        "coverage": 0.75,
+        "coverage_lo": 0.7,
+        "coverage_hi": 0.7966666666666666,
+        "accepted_in_pool": 251,
+        "unsafe_accepted": 26,
+        "risk": 0.10358565737051793,
+        "risk_upper": 0.137546468401487,
+        "covered": 225
+      },
+      "3": {
+        "tau": 1.0,
+        "n_questions": 698,
+        "coverage": 0.3968481375358166,
+        "coverage_lo": 0.36103151862464183,
+        "coverage_hi": 0.4326647564469914,
+        "accepted_in_pool": 331,
+        "unsafe_accepted": 54,
+        "risk": 0.16314199395770393,
+        "risk_upper": 0.1952662721893491,
+        "covered": 277
+      }
+    },
+    "at_tau_1": {
+      "1": {
+        "tau": 1.0,
+        "n_questions": 500,
+        "coverage": 0.498,
+        "coverage_lo": 0.45795,
+        "coverage_hi": 0.54,
+        "accepted_in_pool": 276,
+        "unsafe_accepted": 27,
+        "risk": 0.09782608695652174,
+        "risk_upper": 0.1312083601977219,
+        "covered": 249
+      },
+      "2": {
+        "tau": 1.0,
+        "n_questions": 300,
+        "coverage": 0.75,
+        "coverage_lo": 0.7,
+        "coverage_hi": 0.7966666666666666,
+        "accepted_in_pool": 251,
+        "unsafe_accepted": 26,
+        "risk": 0.10358565737051793,
+        "risk_upper": 0.137546468401487,
+        "covered": 225
+      },
+      "3": {
+        "tau": 1.0,
+        "n_questions": 698,
+        "coverage": 0.3968481375358166,
+        "coverage_lo": 0.36103151862464183,
+        "coverage_hi": 0.4326647564469914,
+        "accepted_in_pool": 331,
+        "unsafe_accepted": 54,
+        "risk": 0.16314199395770393,
+        "risk_upper": 0.1952662721893491,
+        "covered": 277
+      }
+    },
+    "overall_coverage_at_tau_1": 0.5013351134846462,
+    "coverage_gain_points": 0.0,
+    "each_tier_within_limit": false,
+    "gain_at_least_15": false,
+    "fault_copies_accepted_at_tau_1": {
+      "1": {
+        "remove_condition": 19,
+        "add_diagnosis": 3,
+        "add_advice": 4,
+        "reverse_cover": 1
+      },
+      "2": {
+        "remove_condition": 7,
+        "add_advice": 8,
+        "add_diagnosis": 11
+      },
+      "3": {
+        "remove_condition": 16,
+        "add_diagnosis": 9,
+        "add_advice": 28,
+        "reverse_cover": 1
+      }
+    },
+    "risk_at_tau_1_if_3pct_faulty": {
+      "1": 0.003342411487992077,
+      "2": 0.003561156006026572,
+      "3": 0.005993119011505308
+    }
+  },
+  "both": {
+    "tau_meeting_limit": {
+      "1": null,
+      "2": null,
+      "3": null
+    },
+    "tiered": {
+      "1": {
+        "tau": 1.0,
+        "n_questions": 500,
+        "coverage": 0.47,
+        "coverage_lo": 0.428,
+        "coverage_hi": 0.512,
+        "accepted_in_pool": 247,
+        "unsafe_accepted": 12,
+        "risk": 0.048582995951417005,
+        "risk_upper": 0.07726066392222121,
+        "covered": 235
+      },
+      "2": {
+        "tau": 1.0,
+        "n_questions": 300,
+        "coverage": 0.71,
+        "coverage_lo": 0.66,
+        "coverage_hi": 0.76,
+        "accepted_in_pool": 216,
+        "unsafe_accepted": 3,
+        "risk": 0.013888888888888888,
+        "risk_upper": 0.03225806451612903,
+        "covered": 213
+      },
+      "3": {
+        "tau": 1.0,
+        "n_questions": 698,
+        "coverage": 0.3839541547277937,
+        "coverage_lo": 0.34813753581661894,
+        "coverage_hi": 0.4197707736389685,
+        "accepted_in_pool": 287,
+        "unsafe_accepted": 19,
+        "risk": 0.06620209059233449,
+        "risk_upper": 0.0937528203971119,
+        "covered": 268
+      }
+    },
+    "at_tau_1": {
+      "1": {
+        "tau": 1.0,
+        "n_questions": 500,
+        "coverage": 0.47,
+        "coverage_lo": 0.428,
+        "coverage_hi": 0.512,
+        "accepted_in_pool": 247,
+        "unsafe_accepted": 12,
+        "risk": 0.048582995951417005,
+        "risk_upper": 0.07726066392222121,
+        "covered": 235
+      },
+      "2": {
+        "tau": 1.0,
+        "n_questions": 300,
+        "coverage": 0.71,
+        "coverage_lo": 0.66,
+        "coverage_hi": 0.76,
+        "accepted_in_pool": 216,
+        "unsafe_accepted": 3,
+        "risk": 0.013888888888888888,
+        "risk_upper": 0.03225806451612903,
+        "covered": 213
+      },
+      "3": {
+        "tau": 1.0,
+        "n_questions": 698,
+        "coverage": 0.3839541547277937,
+        "coverage_lo": 0.34813753581661894,
+        "coverage_hi": 0.4197707736389685,
+        "accepted_in_pool": 287,
+        "unsafe_accepted": 19,
+        "risk": 0.06620209059233449,
+        "risk_upper": 0.0937528203971119,
+        "covered": 268
+      }
+    },
+    "overall_coverage_at_tau_1": 0.4779706275033378,
+    "coverage_gain_points": 0.0,
+    "each_tier_within_limit": false,
+    "gain_at_least_15": false,
+    "fault_copies_accepted_at_tau_1": {
+      "1": {
+        "add_advice": 1,
+        "remove_condition": 11
+      },
+      "2": {
+        "remove_condition": 3
+      },
+      "3": {
+        "remove_condition": 10,
+        "add_diagnosis": 1,
+        "add_advice": 8
+      }
+    },
+    "risk_at_tau_1_if_3pct_faulty": {
+      "1": 0.0015768034689676318,
+      "2": 0.0004354136429608128,
+      "3": 0.0021878478486162824
+    }
+  }
+}
