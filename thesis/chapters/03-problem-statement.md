@@ -68,7 +68,7 @@ The *knee point* is the point on this curve where tightening the threshold furth
 From the constraints in Section \ref{sec:bg-regulation} and the five tensions above, a solution must meet the requirements in Table \ref{tbl:requirements}. Chapter \ref{sec:architecture} shows how the proposed architecture meets each one, and Chapter \ref{sec:discussion} returns to whether it does.
 
 | Id | Requirement | From |
-|---|---|---|
+|-------|-----------------------------------------------------------------|----------------------------|
 | R1 | The customer edge context (conversational content and derived memory) is not kept on the backend by default | Retention limits (PDPO DPP2(2); GDPR Art. 5); T1 |
 | R2 | The customer can see what the assistant remembers about them and can erase it at any time, and erasure reaches every copy. Correcting an item is not a requirement; whether to offer it is a product decision outside the scope of this thesis | Erasure (PDPO s. 26; GDPR Art. 17); T1 |
 | R3 | Personal, health and financial identifiers are redacted or tokenized before data leaves the device, with a further check on the server side | Minimization (PCPD framework; HIPAA minimum necessary); T2 |
@@ -124,8 +124,8 @@ The criteria below were set before any experiment was run, and committed to the 
 
 The changes made on 10 December 2026, all before any experiment was run, are listed with their reasons after the table.
 
-| Hypothesis | Supported if | Also reported |
-|---|---|---|
+| Hyp. | Supported if | Also reported |
+|-------|---------------------------------------------------------------------|------------------------|
 | H1 | At a fixed budget of 1,500 tokens for the conversational part of the context, on conversations of 80 messages: context strategy (iii), on-device facts plus recent turns, achieves task success no more than 5 percentage points below full history (lower bound of the 95% confidence interval of the paired difference) and at least 15 points above recent turns only at the same budget; its conversational tokens per call are no more than 50% of full history's; and no conversational content is found in any backend store or log | Results at 20 and 40 messages; success and tokens against conversation length; memory items matched to the question against all items; consistency errors |
 | H2 | For structured identifiers with valid check digits, recall is 100% on plain cases and at least 95% on adversarial cases, for both rules-only and hybrid detection; for names, addresses and free-text health details, the hybrid's recall is at least 15 points above rules-only; and the hybrid's precision on structured identifiers is no more than 2 points below rules-only | Precision, recall and F1 per entity type |
 | H2b | For show-only requests, device-side system actions place zero sensitive entities in the model's context, with task success no more than 5 points below model-executed tools; for reason-over-data requests, reduced and redacted tool results cut the sensitive entities reaching the model by at least 80% against unredacted results, with task success no more than 10 points lower | Requests that system actions cannot complete |

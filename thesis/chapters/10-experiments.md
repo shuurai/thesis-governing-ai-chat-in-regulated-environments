@@ -244,8 +244,8 @@ For show-only requests, system actions placed no sensitive value in the model's 
 
 Table \ref{tbl:exp-summary} brings the verdicts together.
 
-| Hypothesis | Criterion (Section \ref{sec:rq-criteria}) | Result | Verdict |
-|---|---|---|---|
+| Hyp. | Criterion (Section \ref{sec:rq-criteria}) | Result | Verdict |
+|-------|--------------------------------------|---------------------------------------|----------------|
 | H1 | The design (strategy iii) within 5 points of full history at ≤ 50% of its tokens; nothing conversational retained | At 80 messages: +8.7 points against full history (lower bound 0.0), +56.0 against recent turns, 21.5% of the tokens; no marker found with default settings | Supported |
 | H2 | Structured identifiers: 100% / ≥ 95% recall; others: hybrid ≥ 15 points above rules; precision loss ≤ 2 points | 100% / 100%; names +96, addresses +98 points (`newmean`); no precision loss | Supported |
 | H2b | Show-only: zero exposure, within 5 points; reason-over-data: ≥ 80% less exposure, within 10 points | Zero exposure, 7.5 points better; 100% less exposure, +0.3 points | Supported |

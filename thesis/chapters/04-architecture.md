@@ -110,7 +110,7 @@ Table: How the tier and the kind of request select the executor of a tool \label
 Table \ref{tbl:arch-requirements} sets out how the design meets each requirement, its limits, and where each is examined and tested.
 
 | Req. | Met by | Limits | Examined in | Tested by |
-|---|---|---|---|---|
+|-------|----------------------------------|--------------------------|---------------|------------------|
 | R1 | Chat store on the device; sealed session context carried by the device; backend keeps no conversational content | The backend reads the context during each turn | Ch. \ref{sec:memory} | Exp. B |
 | R2 | Memory view; *New chat*; destroying the customer's key makes all sealed contexts unreadable | The summary inside the sealed context is not itself shown, only the chat it is derived from; device backups must be handled | Ch. \ref{sec:memory} | — |
 | R3 | Device redactor and vault; second pass with leak counting at the gateway | Lowers identifiability, does not remove it | Ch. \ref{sec:pii} | Exp. A |
@@ -131,7 +131,7 @@ R2, R6 and R8 are argued by design rather than measured. R10 concerns the custom
 The architecture grew out of work on the conversational concierge of CareVoiceOS (v4.0), by The CareVoice Limited, and parts of it run there today. Other parts are proposed in this thesis and are not yet built. This thesis is written as the reference design for that product. Where the two differ, the thesis describes the target design, and Table \ref{tbl:arch-status} lists the status as of December 2026. Chapter \ref{sec:cases} describes the product and the case in full.
 
 | Element | Status |
-|---|---|
+|--------------------------------------------------------------------------------------|--------------|
 | Conversation kept on the device; none stored on the backend | Built |
 | Sealed, bounded, expiring session context carried by the device | Built |
 | Turn records without text (hashes, identifiers, codes) | Built |
@@ -144,11 +144,11 @@ The architecture grew out of work on the conversational concierge of CareVoiceOS
 | Cards that open a prebuilt journey in the app (the routing form of a system action) | Built |
 | Calls to other services through a broker that shows the model only declared fields | Built |
 | Customer services context: a short note built ahead of time from service data approved for AI use, sealed, rebuilt on change, forgotten on erasure | Built |
-| Judge model different from the answering model | Built for offline evaluation before release; **roadmap** as a per-turn check with tier thresholds |
-| Redaction on the device, token vault, small NER model | **Roadmap** |
-| Action handler that resolves surrogates and calls a business API on the device | **Roadmap** |
-| Risk tiers with per-tier thresholds and fallbacks | **Roadmap** |
-| Long-term memory with a memory view | Built on the server, sealed with a key held for the customer; on the device is the target (see below) |
+| Judge model different from the answering model (built for offline evaluation before release; a per-turn check with tier thresholds is on the roadmap) | Partial |
+| Redaction on the device, token vault, small NER model | Roadmap |
+| Action handler that resolves surrogates and calls a business API on the device | Roadmap |
+| Risk tiers with per-tier thresholds and fallbacks | Roadmap |
+| Long-term memory with a memory view (built on the server, sealed with a key held for the customer; on the device is the target, see below) | Partial |
 
 Table: Implementation status in CareVoiceOS, December 2026 \label{tbl:arch-status}
 
