@@ -12,7 +12,7 @@
 import { createRedactor, VERSION, MODEL_VERSION } from "./vendor/newmean-pii/index.js";
 import { detect as ruleDetect, merge, redact } from "./rules.js";
 
-const PAGE_VERSION = "1.0.0";
+const PAGE_VERSION = "1.1.0";
 const params = new URLSearchParams(location.search);
 const ORT_WASM = params.get("ort") || "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/";
 const $ = (id) => document.getElementById(id);
@@ -85,6 +85,7 @@ async function run() {
 
   result = {
     experiment: "D", kind: "phone", page_version: PAGE_VERSION, started_at: new Date().toISOString(),
+    served_from: location.origin, model_url_override: params.get("model"), ort_override: params.get("ort"),
     sdk: { package: "@newmean-ai/pii", version: VERSION, model_version: MODEL_VERSION },
     settings: { messages: msgs.length, repeats, warmup_repeats: 1, sample_seed: sample.seed, engines, sub_ms_budget_ms: 5 },
     device, engines: {},
@@ -97,6 +98,9 @@ async function run() {
     const t0 = performance.now();
     const r = await createRedactor({
       size: "small", variant: "q4", engine,
+      // the Cache API and the browser's SHA-256 need a secure (https) page; served over the local network,
+      // serve.py checks the files' SHA-256 before serving them
+      cache: isSecureContext,
       ...(params.get("model") ? { modelUrl: params.get("model") } : {}),
       ...(engine === "onnxruntime" ? { wasmPaths: ORT_WASM, threads: 1 } : {}),
     });

@@ -1,0 +1,98 @@
+{
+  "criteria": {
+    "p95_ms": 150.0,
+    "share_of_median_end_to_end": 0.1,
+    "model_mb": 25.0
+  },
+  "model_call_median_s": 1.1486091876868159,
+  "model_call_source": "experiments/b-context-assembly/results/20261210-161109-236a103",
+  "devices": [
+    {
+      "file": "d-phone-iPhone-18-Pro-2026-12-160919.json",
+      "device": "iPhone 18 Pro",
+      "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1",
+      "cores": 8,
+      "clock_step_ms": 1,
+      "messages": 500,
+      "repeats": 5,
+      "engines": {
+        "onnxruntime": {
+          "stages_ms": {
+            "rules": {
+              "p50": 0.037037037037037035,
+              "p95": 0.05813953488372093
+            },
+            "ner": {
+              "p50": 35,
+              "p95": 49
+            },
+            "tokenise": {
+              "p50": 0.0009807768129432375,
+              "p95": 0.0016265981653925394
+            },
+            "assemble": {
+              "p50": 0.0020197940634128033,
+              "p95": 0.0030139546618910195
+            },
+            "restore": {
+              "p50": 0.0004398504516976838,
+              "p95": 0.0005174456835094228
+            },
+            "total": {
+              "p50": 35.038856627716875,
+              "p95": 49.06376262644422
+            }
+          },
+          "model_mb": 7.11,
+          "files_checked_by": "browser (SHA-256)",
+          "load_s": 71.42,
+          "first_message_ms": 57,
+          "share_of_median_end_to_end": 0.029602428522583643,
+          "within_150ms_p95": true,
+          "within_10pct": true,
+          "within_25mb": true
+        },
+        "builtin": {
+          "stages_ms": {
+            "rules": {
+              "p50": 0.037037037037037035,
+              "p95": 0.05817373461012309
+            },
+            "ner": {
+              "p50": 24,
+              "p95": 39
+            },
+            "tokenise": {
+              "p50": 0.0009874597391007923,
+              "p95": 0.0015669069257286117
+            },
+            "assemble": {
+              "p50": 0.001996406547926511,
+              "p95": 0.0029832935560859188
+            },
+            "restore": {
+              "p50": 0.0004317789291882556,
+              "p95": 0.0004881313960017196
+            },
+            "total": {
+              "p50": 24.04114072374962,
+              "p95": 39.05821220324821
+            }
+          },
+          "model_mb": 7.11,
+          "files_checked_by": "browser (SHA-256)",
+          "load_s": 0.98,
+          "first_message_ms": 35,
+          "share_of_median_end_to_end": 0.020501542651964702,
+          "within_150ms_p95": true,
+          "within_10pct": true,
+          "within_25mb": true
+        }
+      },
+      "full_run": true
+    }
+  ],
+  "h4_all_criteria_met_on_every_device_full_runs": true,
+  "full_runs": 1,
+  "note": "H4 needs a mid-range iOS and a mid-range Android device; the analysis does not check which devices were used."
+}

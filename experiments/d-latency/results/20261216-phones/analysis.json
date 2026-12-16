@@ -1,0 +1,182 @@
+{
+  "criteria": {
+    "p95_ms": 150.0,
+    "share_of_median_end_to_end": 0.1,
+    "model_mb": 25.0
+  },
+  "model_call_median_s": 1.1486091876868159,
+  "model_call_source": "experiments/b-context-assembly/results/20261210-161109-236a103",
+  "devices": [
+    {
+      "file": "d-phone-Xiaomi-14-Pro-2026-12-160914.json",
+      "device": "Xiaomi 14 Pro",
+      "user_agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Mobile Safari/537.36 EdgA/159.0.0.0",
+      "cores": 8,
+      "clock_step_ms": 0.09999996423721313,
+      "messages": 50,
+      "repeats": 5,
+      "engines": {
+        "onnxruntime": {
+          "stages_ms": {
+            "rules": {
+              "p50": 0.030303030303030304,
+              "p95": 0.05007575758779894
+            },
+            "ner": {
+              "p50": 45.400000005960464,
+              "p95": 69.92499997615815
+            },
+            "tokenise": {
+              "p50": 0.0012201458041484364,
+              "p95": 0.0017957531198105705
+            },
+            "assemble": {
+              "p50": 0.005449592899076509,
+              "p95": 0.006760916182940808
+            },
+            "restore": {
+              "p50": 0.0009443763152952968,
+              "p95": 0.001108010724449481
+            },
+            "total": {
+              "p50": 45.43896827644614,
+              "p95": 69.98031133047435
+            }
+          },
+          "model_mb": 7.11,
+          "files_checked_by": "browser (SHA-256)",
+          "load_s": 5.69,
+          "first_message_ms": 118.6,
+          "share_of_median_end_to_end": 0.038054552531668735,
+          "within_150ms_p95": true,
+          "within_10pct": true,
+          "within_25mb": true
+        },
+        "builtin": {
+          "stages_ms": {
+            "rules": {
+              "p50": 0.03184713375796178,
+              "p95": 0.050557117567426854
+            },
+            "ner": {
+              "p50": 29.30000001192093,
+              "p95": 49.40999997854233
+            },
+            "tokenise": {
+              "p50": 0.0011899365238810804,
+              "p95": 0.0016629051222764976
+            },
+            "assemble": {
+              "p50": 0.005810577208762121,
+              "p95": 0.007127653442682346
+            },
+            "restore": {
+              "p50": 0.0009203018901879456,
+              "p95": 0.0011069538946139488
+            },
+            "total": {
+              "p50": 29.34125113195084,
+              "p95": 49.469406895723566
+            }
+          },
+          "model_mb": 7.11,
+          "files_checked_by": "browser (SHA-256)",
+          "load_s": 0.87,
+          "first_message_ms": 32.1,
+          "share_of_median_end_to_end": 0.02490873144151452,
+          "within_150ms_p95": true,
+          "within_10pct": true,
+          "within_25mb": true
+        }
+      },
+      "full_run": false
+    },
+    {
+      "file": "d-phone-Xiaomi-14-Pro-2026-12-160916.json",
+      "device": "Xiaomi 14 Pro",
+      "user_agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Mobile Safari/537.36 EdgA/159.0.0.0",
+      "cores": 8,
+      "clock_step_ms": 0.09999996423721313,
+      "messages": 500,
+      "repeats": 5,
+      "engines": {
+        "onnxruntime": {
+          "stages_ms": {
+            "rules": {
+              "p50": 0.033783783783783786,
+              "p95": 0.06329113924050633
+            },
+            "ner": {
+              "p50": 51.150000005960464,
+              "p95": 102.2149999886751
+            },
+            "tokenise": {
+              "p50": 0.001290489116858461,
+              "p95": 0.002039401813261055
+            },
+            "assemble": {
+              "p50": 0.006082725060827251,
+              "p95": 0.00856237811038793
+            },
+            "restore": {
+              "p50": 0.0010143016637469099,
+              "p95": 0.0013028128106161332
+            },
+            "total": {
+              "p50": 51.19315363467713,
+              "p95": 102.30259688891253
+            }
+          },
+          "model_mb": 7.11,
+          "files_checked_by": "browser (SHA-256)",
+          "load_s": 0.13,
+          "first_message_ms": 51.2,
+          "share_of_median_end_to_end": 0.04266798944423769,
+          "within_150ms_p95": true,
+          "within_10pct": true,
+          "within_25mb": true
+        },
+        "builtin": {
+          "stages_ms": {
+            "rules": {
+              "p50": 0.0390625,
+              "p95": 0.07246376811594203
+            },
+            "ner": {
+              "p50": 39.400000005960464,
+              "p95": 67.80500001311302
+            },
+            "tokenise": {
+              "p50": 0.001374192687761516,
+              "p95": 0.0020696221544302825
+            },
+            "assemble": {
+              "p50": 0.006693440428380187,
+              "p95": 0.008561643835616438
+            },
+            "restore": {
+              "p50": 0.0011013215859030838,
+              "p95": 0.0012214508441732719
+            },
+            "total": {
+              "p50": 39.45580176648379,
+              "p95": 67.90109656921271
+            }
+          },
+          "model_mb": 7.11,
+          "files_checked_by": "browser (SHA-256)",
+          "load_s": 0.19,
+          "first_message_ms": 32.4,
+          "share_of_median_end_to_end": 0.03321013759073885,
+          "within_150ms_p95": true,
+          "within_10pct": true,
+          "within_25mb": true
+        }
+      },
+      "full_run": true
+    }
+  ],
+  "h4_all_criteria_met_on_every_device_full_runs": true,
+  "full_runs": 1,
+  "note": "H4 needs a mid-range iOS and a mid-range Android device; the analysis does not check which devices were used."
+}

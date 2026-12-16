@@ -40,9 +40,17 @@ On each phone: open it in the default browser, name the device, keep the screen 
 python experiments/d-latency/analyse_phones.py experiments/d-latency/results/<folder>
 ```
 
-To serve the page yourself, serve this repository over HTTPS and open
-`experiments/d-latency/web/`. `?model=<folder/>` reads the model from another location (checked
-against the same SHA-256) and `?ort=<folder/>` loads onnxruntime-web from another location.
+**Or serve it from your computer** to phones on the same Wi-Fi, with the model and onnxruntime-web
+served locally too (no access to Hugging Face or jsDelivr needed):
+
+```bash
+python3 experiments/d-latency/web/serve.py      # prints the address to open on each phone
+```
+
+It checks the model files in `models/newmean-pii-small/` against their published SHA-256 first
+(a page served over plain http cannot do this in the browser), fetches onnxruntime-web 1.31.1 once
+with npm into `web/.local/ort/`, and serves only the page and those files: nothing else in the
+repository is reachable. `?model=<folder/>` and `?ort=<folder/>` are the page's options for this.
 
 ## Limits
 

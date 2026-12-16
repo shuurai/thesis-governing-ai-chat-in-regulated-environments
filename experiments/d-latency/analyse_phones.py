@@ -52,19 +52,23 @@ def main(folder: Path) -> None:
             share = (p50 / 1000) / (p50 / 1000 + model_s)
             d["engines"][name] = {
                 "stages_ms": {k.replace("_ms", ""): v for k, v in s.items()},
-                "model_mb": round(mb, 2), "files_verified": e["info"]["verified"],
+                "model_mb": round(mb, 2),
+                "files_checked_by": "browser (SHA-256)" if e["info"]["verified"]
+                else ("serve.py before serving (SHA-256)" if str(r.get("served_from", "")).startswith("http://") else "size only"),
                 "load_s": round(e["load_ms"] / 1000, 2), "first_message_ms": round(e["first_message_ms"], 1),
                 "share_of_median_end_to_end": share,
                 "within_150ms_p95": p95 <= LIMIT_P95_MS, "within_10pct": share <= LIMIT_SHARE, "within_25mb": mb <= LIMIT_MB,
             }
         devices.append(d)
-    ok = [d["engines"][PRIMARY] for d in devices if PRIMARY in d["engines"]]
-    full = [d for d in devices if d["messages"] == 500 and d["repeats"] >= 5]
+    for d in devices:
+        d["full_run"] = d["messages"] == 500 and d["repeats"] >= 5
+    full = [d for d in devices if d["full_run"]]
+    ok = [d["engines"][PRIMARY] for d in full if PRIMARY in d["engines"]]
     report = {
         "criteria": {"p95_ms": LIMIT_P95_MS, "share_of_median_end_to_end": LIMIT_SHARE, "model_mb": LIMIT_MB},
         "model_call_median_s": model_s, "model_call_source": model_src,
         "devices": devices,
-        "h4_all_criteria_met_on_every_device": bool(ok) and all(e["within_150ms_p95"] and e["within_10pct"] and e["within_25mb"] for e in ok),
+        "h4_all_criteria_met_on_every_device_full_runs": bool(ok) and all(e["within_150ms_p95"] and e["within_10pct"] and e["within_25mb"] for e in ok),
         "full_runs": len(full),
         "note": "H4 needs a mid-range iOS and a mid-range Android device; the analysis does not check which devices were used.",
     }
@@ -72,9 +76,10 @@ def main(folder: Path) -> None:
     for d in devices:
         for name, e in d["engines"].items():
             t = e["stages_ms"]["total"]
-            print(f"{d['device']:<40} {name:<12} on-device p50 {t['p50']:7.1f} ms  p95 {t['p95']:7.1f} ms  "
+            print(f"{d['device'] + ('' if d['full_run'] else ' (trial)'):<40} {name:<12} on-device p50 {t['p50']:7.1f} ms  p95 {t['p95']:7.1f} ms  "
                   f"share {100 * e['share_of_median_end_to_end']:4.1f}%  model {e['model_mb']} MB")
-    print(f"model call median {model_s:.2f} s ({model_src}); H4 met on every device: {report['h4_all_criteria_met_on_every_device']}")
+    print(f"model call median {model_s:.2f} s ({model_src}); full runs: {len(full)}; "
+          f"criteria met on every device (full runs, {PRIMARY}): {report['h4_all_criteria_met_on_every_device_full_runs']}")
 
 
 if __name__ == "__main__":
