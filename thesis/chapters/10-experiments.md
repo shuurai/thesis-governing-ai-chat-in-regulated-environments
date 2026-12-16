@@ -12,11 +12,6 @@ This chapter reports five experiments, one for each hypothesis stated in Section
 
 ## Setup and reproducibility {#sec:exp-setup}
 
-**[YOU WRITE]**
-
-::: guide
-**Draft**
-
 *The repository.* All code, data, prompts and results are public, in the repository of this thesis at <https://github.com/shuurai/thesis-governing-ai-chat-in-regulated-environments>. The experiments live under [`experiments/`](https://github.com/shuurai/thesis-governing-ai-chat-in-regulated-environments/tree/main/experiments), one folder per experiment, and the plan they follow is in [`docs/experiments-plan.md`](https://github.com/shuurai/thesis-governing-ai-chat-in-regulated-environments/blob/main/docs/experiments-plan.md).
 
 *Fixed in advance.* The success criteria for every hypothesis, the definition of the judge's score, and the procedure (three runs per condition, bootstrap confidence intervals) were committed before any experiment ran (Section \ref{sec:rq-criteria}; tag `v0.2-preregistration` and the dated commits after it). The commit history shows the order. Any change made before an experiment ran is recorded with its reason; none was made after.
@@ -32,7 +27,6 @@ This chapter reports five experiments, one for each hypothesis stated in Section
 The exact model versions, settings and dates are recorded in each run's manifest.
 
 *Records of each run.* Every run writes a manifest with the commit it ran from, the models and their settings, the prompts used, the random seeds, timings, token counts and cost. Raw model outputs and the summaries derived from them are committed alongside, in a `results/` folder in each experiment's directory. Every figure and table in this chapter can be rebuilt from those files without calling a model again.
-:::
 
 ## The synthetic dataset {#sec:exp-data}
 
